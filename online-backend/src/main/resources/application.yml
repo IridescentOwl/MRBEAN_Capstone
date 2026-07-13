@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: mrbean-backend
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/mrbean
+
+server:
+  port: 8080
+
+jwt:
+  secret: ChangeThisToAVeryLongRandomSecretKeyThatIsAtLeast32CharactersLong
+  expiration: 86400000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
