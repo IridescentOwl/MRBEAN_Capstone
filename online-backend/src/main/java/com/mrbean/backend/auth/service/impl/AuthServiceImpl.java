@@ -17,6 +17,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
@@ -75,6 +77,15 @@ public class AuthServiceImpl implements AuthService {
             );
         }
 
+        // Update device information only after successful authentication
+        user.setDeviceId(request.getDeviceId());
+        user.setDeviceModel(request.getDeviceModel());
+        user.setPlatform(request.getPlatform());
+        user.setAppVersion(request.getAppVersion());
+        user.setLastSeen(LocalDateTime.now());
+
+        userRepository.save(user);
+
         String token = jwtService.generateToken(
                 user,
                 request.getDeviceId()
@@ -106,4 +117,6 @@ public class AuthServiceImpl implements AuthService {
                 user
         );
     }
+
+
 }
