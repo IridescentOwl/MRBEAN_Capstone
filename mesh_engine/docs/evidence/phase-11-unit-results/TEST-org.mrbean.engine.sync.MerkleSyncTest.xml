@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.sync.MerkleSyncTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:49" hostname="DESKTOP-OOCERED" time="1.405">
+  <properties/>
+  <testcase name="forgedSignatureRejectedByRealRepositoryThroughMerklePath" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.396"/>
+  <testcase name="identicalLargeStoresExchangeOnlyRootLevelAndNoInventory" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.296"/>
+  <testcase name="prePhase9PeerTimesOutThenChecklistFallbackThenRetriesLater" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.005"/>
+  <testcase name="interruptedMerkleTraversalKeepsCommittedRecordsAndResumesWithoutDuplicates" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.117"/>
+  <testcase name="olderRoutineRecordsTheStoreCannotKeepAreRequestedOnlyOnce" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.141"/>
+  <testcase name="wrongTreeVersionIsRejectedNotSilentlyDowngraded" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.002"/>
+  <testcase name="largeAsymmetricStoresNegotiateMerkleAndConvergeBothDirections" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.209"/>
+  <testcase name="smallStoresAndDisabledCapabilityUseChecklist" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.013"/>
+  <testcase name="newInitiatorStillServesLegacyOpen" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.002"/>
+  <testcase name="equalSetsInDifferentInsertionOrderGiveEqualRootAndDifferentSetsDiffer" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.078"/>
+  <testcase name="tamperedNodeOrLeafAbortsWithoutDowngradeOrStoreChange" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.022"/>
+  <testcase name="conflictingContentIsRequestedFlaggedAndNeverOverwritten" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.021"/>
+  <testcase name="protectedRecordsTransferBeforeTreeTraversalOnShortContact" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.06"/>
+  <testcase name="newArrivalDuringTraversalIsDeferredToLaterRepair" classname="org.mrbean.engine.sync.MerkleSyncTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

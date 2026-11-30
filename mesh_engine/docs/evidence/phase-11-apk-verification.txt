@@ -1,0 +1,2 @@
+PASS: debug APK contains public lab trust assets only; no issuer/recipient/ingest private keys or host JDBC library
+APK SHA256: fc4f1ea96e3749e8a28225e6723f6d21bd4cd99f5c89c2543e68a8fc93ccf90c

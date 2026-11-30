@@ -27,9 +27,23 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>21</java.version>
+		<!-- 17: runs on the mesh engine's project-local JDK 17 and any newer JDK. -->
+		<java.version>17</java.version>
 	</properties>
+	<repositories>
+		<!-- Project-local repository holding the mesh engine core jar (scripts/update-engine-core.ps1). -->
+		<repository>
+			<id>mrbean-engine-lib</id>
+			<url>file:///${project.basedir}/engine-lib</url>
+		</repository>
+	</repositories>
 	<dependencies>
+		<!-- Mesh engine pure-Java core: envelope codec, signatures, decryption, receipts, grants (engine change E8). -->
+		<dependency>
+			<groupId>org.mrbean</groupId>
+			<artifactId>mrbean-engine-core</artifactId>
+			<version>0.11.1</version>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-mongodb</artifactId>
@@ -85,6 +99,33 @@
 		<dependency>
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- The phone's AccountManager (mesh_engine/client), tested against this server; org.json is what Android ships. -->
+		<dependency>
+			<groupId>org.mrbean</groupId>
+			<artifactId>mrbean-client</artifactId>
+			<version>0.11.1</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.json</groupId>
+			<artifactId>json</artifactId>
+			<version>20240303</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Simulated phones in the end-to-end test use the engine's RecordRepository on real SQLite (as engine host tests do). -->
+		<dependency>
+			<groupId>org.xerial</groupId>
+			<artifactId>sqlite-jdbc</artifactId>
+			<version>3.46.1.0</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Tests start a real throw-away MongoDB (downloaded once from mongodb.org); no local install needed. -->
+		<dependency>
+			<groupId>de.flapdoodle.embed</groupId>
+			<artifactId>de.flapdoodle.embed.mongo.spring3x</artifactId>
+			<version>4.24.0</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.storage.RepositoryTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-09T13:21:38" hostname="DESKTOP-OOCERED" time="0.682">
+  <properties/>
+  <testcase name="oldArrivalGetsNoFalseDurableAck" classname="org.mrbean.engine.storage.RepositoryTest" time="0.075"/>
+  <testcase name="protectedOnlySaturationRollsBackSequenceAndNoAck" classname="org.mrbean.engine.storage.RepositoryTest" time="0.027"/>
+  <testcase name="conflictMetadataIsBoundedByRetainedRecords" classname="org.mrbean.engine.storage.RepositoryTest" time="0.055"/>
+  <testcase name="sparseInventoryAndClockReversalDoNotHideGaps" classname="org.mrbean.engine.storage.RepositoryTest" time="0.031"/>
+  <testcase name="concurrentAllocationKeepsOneMonotonicCounter" classname="org.mrbean.engine.storage.RepositoryTest" time="0.138"/>
+  <testcase name="byteOnlySaturationRejectsAtomically" classname="org.mrbean.engine.storage.RepositoryTest" time="0.035"/>
+  <testcase name="lowerCapAndByteCapAreAtomic" classname="org.mrbean.engine.storage.RepositoryTest" time="0.028"/>
+  <testcase name="latestOnlySaturationRejectsNewSourceInsteadOfEvicting" classname="org.mrbean.engine.storage.RepositoryTest" time="0.024"/>
+  <testcase name="returnedOwnRecordCannotMakeLocalCounterReuseAnId" classname="org.mrbean.engine.storage.RepositoryTest" time="0.023"/>
+  <testcase name="sequenceExhaustionFailsWithoutWrapping" classname="org.mrbean.engine.storage.RepositoryTest" time="0.022"/>
+  <testcase name="failureAfterInsertRollsBackPruningAndCounterOnDisk" classname="org.mrbean.engine.storage.RepositoryTest" time="0.053"/>
+  <testcase name="longSequencesHaveNoDoublePrecisionRounding" classname="org.mrbean.engine.storage.RepositoryTest" time="0.019"/>
+  <testcase name="restartPersistsCounterGenerationAndLatestTen" classname="org.mrbean.engine.storage.RepositoryTest" time="0.056"/>
+  <testcase name="cappedPruningProtectsLatestAndImportant" classname="org.mrbean.engine.storage.RepositoryTest" time="0.049"/>
+  <testcase name="duplicatesAndConflictsAreDifferent" classname="org.mrbean.engine.storage.RepositoryTest" time="0.023"/>
+  <testcase name="generationsAndFingerprintsStaySeparate" classname="org.mrbean.engine.storage.RepositoryTest" time="0.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

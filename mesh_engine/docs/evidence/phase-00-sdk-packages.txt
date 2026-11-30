@@ -1,0 +1,6 @@
+build-tools;35.0.0 | https://dl.google.com/android/repository/build-tools_r35_windows.zip | sha1:af059bb67cf7786f45ee0db85e2d24985df1b4b6 | 59878107 bytes
+build-tools;35.0.0 | https://dl.google.com/android/repository/build-tools_r35_windows.zip | sha1:af059bb67cf7786f45ee0db85e2d24985df1b4b6 | 59878107 bytes
+platforms;android-35 | https://dl.google.com/android/repository/platform-35_r02.zip | sha1:0bb560a90a7a2cbd0dd8348224d518b638fe7949 | 64273788 bytes
+platform-tools | https://dl.google.com/android/repository/platform-tools_r37.0.1-win.zip | sha1:e03e78b1d80b396f1c3358e31251cb31740e1110 | 8044989 bytes
+emulator | https://dl.google.com/android/repository/emulator-windows_x64-16489710.zip | sha1:4a0780da28b6e80783baf2505cab21f35b8bee56 | 459469167 bytes
+system-images;android-35;default;x86_64 | https://dl.google.com/android/repository/sys-img/android/x86_64-35_r02.zip | sha1:2d857d170c0d1b827149565da34b3383e5306f7f | 782404023 bytes

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.security.NeighborSosAlertsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:36" hostname="DESKTOP-OOCERED" time="0.286">
+  <properties/>
+  <testcase name="relayCannotClaimAnotherOriginIsNearby" classname="org.mrbean.engine.security.NeighborSosAlertsTest" time="0.016"/>
+  <testcase name="SyncedClosureCancelsExistingAlertWithoutCreatingNewOne" classname="org.mrbean.engine.security.NeighborSosAlertsTest" time="0.033"/>
+  <testcase name="closedBeforeActiveNeverAlertsAndOldCopyCannotReopen" classname="org.mrbean.engine.security.NeighborSosAlertsTest" time="0.053"/>
+  <testcase name="ownAnnouncementsPreferClosureAndNeverRelayForeignEvent" classname="org.mrbean.engine.security.NeighborSosAlertsTest" time="0.035"/>
+  <testcase name="directOriginAlertsOnceAcrossReconnectAndRestart" classname="org.mrbean.engine.security.NeighborSosAlertsTest" time="0.014"/>
+  <testcase name="sqliteInboxSurvivesReopenAndClosureRemainsClosed" classname="org.mrbean.engine.security.NeighborSosAlertsTest" time="0.134"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

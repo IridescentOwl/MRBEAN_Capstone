@@ -1,0 +1,81 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true "-Duser.home=F:/projects/capstone/mrbean/mesh_engine/.tooling/user-home"
+> Task :engine:preBuild UP-TO-DATE
+> Task :engine:preDebugBuild UP-TO-DATE
+> Task :engine:generateDebugResValues UP-TO-DATE
+> Task :engine:generateDebugResources UP-TO-DATE
+> Task :engine:packageDebugResources UP-TO-DATE
+> Task :engine:parseDebugLocalResources UP-TO-DATE
+> Task :engine:generateDebugRFile UP-TO-DATE
+> Task :engine:javaPreCompileDebug UP-TO-DATE
+
+> Task :engine:compileDebugJavaWithJavac
+Note: F:\projects\capstone\mrbean\mesh_engine\engine\src\main\java\org\mrbean\engine\NativeEngineService.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :engine:bundleLibRuntimeToJarDebug
+> Task :engine:bundleLibCompileToJarDebug
+> Task :engine:preDebugUnitTestBuild UP-TO-DATE
+> Task :engine:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :engine:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :engine:compileDebugUnitTestJavaWithJavac UP-TO-DATE
+> Task :engine:processDebugJavaRes NO-SOURCE
+> Task :engine:processDebugUnitTestJavaRes NO-SOURCE
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true "-Duser.home=F:/projects/capstone/mrbean/mesh_engine/.tooling/user-home"
+
+> Task :engine:testDebugUnitTest
+
+> Task :harness:preBuild UP-TO-DATE
+> Task :harness:preDebugBuild UP-TO-DATE
+> Task :harness:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :harness:javaPreCompileDebug UP-TO-DATE
+> Task :engine:compileDebugLibraryResources UP-TO-DATE
+> Task :engine:writeDebugAarMetadata UP-TO-DATE
+> Task :harness:checkDebugAarMetadata UP-TO-DATE
+> Task :harness:generateDebugResValues UP-TO-DATE
+> Task :harness:mapDebugSourceSetPaths UP-TO-DATE
+> Task :harness:generateDebugResources UP-TO-DATE
+> Task :harness:mergeDebugResources UP-TO-DATE
+> Task :harness:packageDebugResources UP-TO-DATE
+> Task :harness:parseDebugLocalResources UP-TO-DATE
+> Task :harness:createDebugCompatibleScreenManifests
+> Task :engine:extractDeepLinksDebug UP-TO-DATE
+> Task :engine:processDebugManifest UP-TO-DATE
+> Task :harness:extractDeepLinksDebug UP-TO-DATE
+> Task :harness:processDebugMainManifest
+> Task :harness:processDebugManifest
+> Task :engine:mergeDebugShaders UP-TO-DATE
+> Task :engine:compileDebugShaders NO-SOURCE
+> Task :engine:generateDebugAssets UP-TO-DATE
+> Task :engine:mergeDebugAssets UP-TO-DATE
+> Task :harness:mergeDebugShaders UP-TO-DATE
+> Task :harness:compileDebugShaders NO-SOURCE
+> Task :harness:generateDebugAssets UP-TO-DATE
+> Task :harness:mergeDebugAssets UP-TO-DATE
+> Task :harness:compressDebugAssets UP-TO-DATE
+> Task :harness:processDebugJavaRes NO-SOURCE
+> Task :harness:mergeDebugJavaResource UP-TO-DATE
+> Task :harness:checkDebugDuplicateClasses UP-TO-DATE
+> Task :harness:desugarDebugFileDependencies UP-TO-DATE
+> Task :harness:mergeExtDexDebug UP-TO-DATE
+> Task :harness:processDebugManifestForPackage
+> Task :harness:mergeLibDexDebug
+> Task :engine:mergeDebugJniLibFolders UP-TO-DATE
+> Task :engine:mergeDebugNativeLibs NO-SOURCE
+> Task :engine:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :harness:mergeDebugJniLibFolders UP-TO-DATE
+> Task :harness:mergeDebugNativeLibs NO-SOURCE
+> Task :harness:stripDebugDebugSymbols NO-SOURCE
+> Task :harness:validateSigningDebug UP-TO-DATE
+> Task :harness:writeDebugAppMetadata UP-TO-DATE
+> Task :harness:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :harness:processDebugResources
+> Task :harness:compileDebugJavaWithJavac UP-TO-DATE
+> Task :harness:dexBuilderDebug UP-TO-DATE
+> Task :harness:mergeProjectDexDebug UP-TO-DATE
+> Task :harness:packageDebug
+> Task :harness:createDebugApkListingFileRedirect
+> Task :harness:assembleDebug
+[Incubating] Problems report is available at: file:///F:/projects/capstone/mrbean/mesh_engine/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 11s
+52 actionable tasks: 12 executed, 40 up-to-date

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.cluster.ClusterTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:33" hostname="DESKTOP-OOCERED" time="0.022">
+  <properties/>
+  <testcase name="staleHeartbeatUsesLocalElapsedTimeAndBoundedRecovery" classname="org.mrbean.engine.cluster.ClusterTest" time="0.009"/>
+  <testcase name="lateTwoPhoneContactConvergesAfterBothSelfElected" classname="org.mrbean.engine.cluster.ClusterTest" time="0.002"/>
+  <testcase name="leaderLossHasGraceThenSettlesAndSingletonRejoinsReturnedHead" classname="org.mrbean.engine.cluster.ClusterTest" time="0.001"/>
+  <testcase name="unconfirmedMalformedAndStaleSessionControlsFail" classname="org.mrbean.engine.cluster.ClusterTest" time="0.002"/>
+  <testcase name="wifiOnlyPeersJoinAndHeadIsCoordinator" classname="org.mrbean.engine.cluster.ClusterTest" time="0.001"/>
+  <testcase name="eitherRadioKeepsMembershipWhenOtherDisconnects" classname="org.mrbean.engine.cluster.ClusterTest" time="0.002"/>
+  <testcase name="twoEstablishedPartitionsDoNotForceMerge" classname="org.mrbean.engine.cluster.ClusterTest" time="0.002"/>
+  <testcase name="equalInputsChooseDeterministicTieRegardlessOfOrder" classname="org.mrbean.engine.cluster.ClusterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

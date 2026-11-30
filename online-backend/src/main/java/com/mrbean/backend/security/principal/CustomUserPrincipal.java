@@ -16,24 +16,17 @@ import java.util.List;
 public class CustomUserPrincipal implements Principal {
 
     private final String userId;
-
     private final String fullName;
-
     private final String email;
-
     private final Role role;
-
     private final AccountStatus accountStatus;
 
     @Override
     public String getName() {
-        return fullName;
+        return userId;
     }
 
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(
-                new SimpleGrantedAuthority("ROLE_" + role.name())
-        );
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
     }
-
 }

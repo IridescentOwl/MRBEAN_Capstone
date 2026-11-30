@@ -1,0 +1,3 @@
+﻿mrbean-engine-core and mrbean-client 0.11.1 built from F:\projects\capstone\mrbean\mesh_engine on 2026-10-25T21:52:10
+engine-core sha256=83fb758bb38c2de5968d1b5392afe6608fbdede45f83953c245c7b72a3d72c3f
+client sha256=c5b5311a71be3b990b97cc5cb8a70b01b4dfcd4ecf3260d7f1ab8161c658903c

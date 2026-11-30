@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.sampling.SamplingTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-09T10:51:07" hostname="DESKTOP-OOCERED" time="0.006">
+  <properties/>
+  <testcase name="intervalsSkipCatchupAndOverlap" classname="org.mrbean.engine.sampling.SamplingTest" time="0.001"/>
+  <testcase name="cachedFixAgeUsesElapsedNotWall" classname="org.mrbean.engine.sampling.SamplingTest" time="0.003"/>
+  <testcase name="unavailableIsNull" classname="org.mrbean.engine.sampling.SamplingTest" time="0.0"/>
+  <testcase name="futureElapsedFixRejected" classname="org.mrbean.engine.sampling.SamplingTest" time="0.0"/>
+  <testcase name="stopAndRestart" classname="org.mrbean.engine.sampling.SamplingTest" time="0.0"/>
+  <testcase name="invalidCoordinatesRejected" classname="org.mrbean.engine.sampling.SamplingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.mrbean.harness'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.mrbean.harness'
+        minSdk 23
+        targetSdk 35
+        versionCode 11
+        versionName '0.11.0-merkle-delivery-strategies-lab'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies {
+    implementation project(':engine')
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}

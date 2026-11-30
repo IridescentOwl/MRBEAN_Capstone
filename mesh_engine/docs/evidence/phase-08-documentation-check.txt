@@ -1,0 +1,2 @@
+PASS: all 48 literal harness controls documented in docs/debug-app.md
+PASS: 21 local Markdown references in current overview/new guides exist

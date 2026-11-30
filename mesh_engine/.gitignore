@@ -1,0 +1,10 @@
+.tooling/
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+__pycache__/
+*.pyc
+artifacts/
+docs/evidence/*.png

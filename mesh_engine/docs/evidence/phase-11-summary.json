@@ -1,0 +1,176 @@
+{
+  "date": "2026-10-12",
+  "version": "0.11.0-merkle-delivery-strategies-lab",
+  "status": "READY_FOR_USER_CHECK",
+  "phases": "9-11",
+  "tests": 139,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 1,
+  "skipped_note": "SimulationReportTest skips unless -Pmrbean.sim.out is set; it was run separately (docs/evaluation, 1047 s)",
+  "suites": [
+    {
+      "name": "org.mrbean.engine.MeshEngineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.cluster.ClusterTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.cluster.StrategyTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.delivery.HttpDeliveryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.delivery.ProbeCoordinatorTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sampling.SamplingTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.NeighborSosAlertsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.RescuerEncounterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SecurityTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SosEventTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sim.SimulationReportTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "name": "org.mrbean.engine.sim.SimulationSmokeTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.storage.RepositoryTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.MerkleSyncTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.PersistentSyncTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.SyncTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.AutomaticWifiContactsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.SocketFramesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.TransportTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "debug_lint_errors": 0,
+  "debug_lint_warnings": 52,
+  "lint_ids": [
+    "GradleDependency",
+    "InsecureBaseConfiguration",
+    "SetTextI18n",
+    "UnusedAttribute"
+  ],
+  "artifacts": {
+    "apk": {
+      "path": "artifacts/mrbean-foundations-debug.apk",
+      "sha256": "fc4f1ea96e3749e8a28225e6723f6d21bd4cd99f5c89c2543e68a8fc93ccf90c"
+    },
+    "aar": {
+      "path": "engine/build/outputs/aar/engine-debug.aar",
+      "sha256": "4f83dbaac0ae0f29f302bd9d16c5b907d5d827c4a1e101785bfc2e095449e70e"
+    },
+    "release_unsigned": {
+      "path": "harness/build/outputs/apk/release/harness-release-unsigned.apk",
+      "sha256": "c46c02e1a98ec91d39611068cfc54cc925539f3f47d0fe04a5603032bb33adf3",
+      "lab_assets": 0,
+      "network_security_config": false
+    }
+  },
+  "apk_verification": [
+    "PASS: debug APK contains public lab trust assets only; no issuer/recipient/ingest private keys or host JDBC library",
+    "APK SHA256: fc4f1ea96e3749e8a28225e6723f6d21bd4cd99f5c89c2543e68a8fc93ccf90c"
+  ],
+  "host_lab_server_smoke": "docs/evidence/phase-10-lab-ingest-smoke.txt",
+  "phone_checks": "NOT RUN (Phases 9-11)"
+}

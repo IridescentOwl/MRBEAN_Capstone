@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.transport.TransportTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-09T13:27:55" hostname="DESKTOP-OOCERED" time="0.925">
+  <properties/>
+  <testcase name="reorderedTruncatedOversizedAndBadVersionRejected" classname="org.mrbean.engine.transport.TransportTest" time="0.001"/>
+  <testcase name="reassemblyTimeoutAndDuplicateRejected" classname="org.mrbean.engine.transport.TransportTest" time="0.0"/>
+  <testcase name="changedChallengeSignatureAndVersionFail" classname="org.mrbean.engine.transport.TransportTest" time="0.381"/>
+  <testcase name="applicationMessagesAreSessionBoundSignedAndReplayProtected" classname="org.mrbean.engine.transport.TransportTest" time="0.06"/>
+  <testcase name="twoWayProofAndDeterministicSession" classname="org.mrbean.engine.transport.TransportTest" time="0.234"/>
+  <testcase name="fragmentationSupportsDefaultMtuAndMaximumMessage" classname="org.mrbean.engine.transport.TransportTest" time="0.004"/>
+  <testcase name="staleOrReplayedProofRejected" classname="org.mrbean.engine.transport.TransportTest" time="0.245"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

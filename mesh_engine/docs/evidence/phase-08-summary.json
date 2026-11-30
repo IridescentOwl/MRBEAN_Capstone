@@ -1,0 +1,135 @@
+{
+  "build": "0.9.0-cluster-lab",
+  "date": "2026-10-09",
+  "status": "READY_FOR_USER_CHECK",
+  "tests": 88,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "org.mrbean.engine.cluster.ClusterTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.MeshEngineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sampling.SamplingTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.RescuerEncounterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SecurityTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SosEventTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.storage.RepositoryTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.PersistentSyncTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.SyncTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.SocketFramesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.TransportTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "debug_lint": {
+    "errors": 0,
+    "warnings": 45,
+    "ids": [
+      "GradleDependency",
+      "SetTextI18n"
+    ]
+  },
+  "documented_controls": 48,
+  "artifacts": {
+    "apk": {
+      "path": "artifacts\\mrbean-phase-08-debug.apk",
+      "sha256": "f878dd1e577143940fb4f6c80d76a6c4a56d783239ce401f9fe3419d45ea6278",
+      "bytes": 216997
+    },
+    "aar": {
+      "path": "engine\\build\\outputs\\aar\\engine-debug.aar",
+      "sha256": "40c97865070c95ef4446d300e61b088ab49fb41a9dc7d04156a77326b176d10e",
+      "bytes": 168160
+    },
+    "instrumentation_apk": {
+      "path": "harness\\build\\outputs\\apk\\androidTest\\debug\\harness-debug-androidTest.apk",
+      "sha256": "4e5704b77b4fbb23b627a88ff30063a142346237d8afa7bcaec3414da9ece8a9",
+      "bytes": 1678554
+    }
+  },
+  "debug_package_private_key_and_jdbc_exclusion": "PASS",
+  "release_lab_asset_exclusion": "PASS",
+  "signature": "v1/v2 PASS",
+  "phone_phase_06_08": "NOT_RUN",
+  "G2": "CONFIRMED: head also future probe coordinator",
+  "git": "Uncommitted: index.lock denied by environment",
+  "earlier_user_report": {
+    "devices": [
+      "Nothing 3a Lite / Android16",
+      "Redmi Note 12 Pro / LineageOS Android15"
+    ],
+    "confirmed": [
+      "sampling",
+      "phone connection"
+    ],
+    "unconfirmed": [
+      "record transfer",
+      "normal automatic sync",
+      "negative privacy checks"
+    ]
+  }
+}

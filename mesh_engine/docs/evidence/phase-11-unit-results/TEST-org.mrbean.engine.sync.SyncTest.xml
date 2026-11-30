@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.sync.SyncTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:52" hostname="DESKTOP-OOCERED" time="0.049">
+  <properties/>
+  <testcase name="emptyAndDuplicateStoresHaveNoExtraRecords" classname="org.mrbean.engine.sync.SyncTest" time="0.002"/>
+  <testcase name="interruptedBleContactRepairsViaWifiWithoutDuplicatingRetainedRecords" classname="org.mrbean.engine.sync.SyncTest" time="0.008"/>
+  <testcase name="simultaneousInitiatorsResolveOneSession" classname="org.mrbean.engine.sync.SyncTest" time="0.002"/>
+  <testcase name="schedulerBoundsRotationNoPeerNoCatchupAndUrgentCoalescing" classname="org.mrbean.engine.sync.SyncTest" time="0.003"/>
+  <testcase name="prunedSnapshotRecordIsExplicitlyUnavailable" classname="org.mrbean.engine.sync.SyncTest" time="0.001"/>
+  <testcase name="noOverlapAndTimeoutAreBounded" classname="org.mrbean.engine.sync.SyncTest" time="0.001"/>
+  <testcase name="asymmetricPagedGappedReorderedSetsConverge" classname="org.mrbean.engine.sync.SyncTest" time="0.006"/>
+  <testcase name="lostAckKeepsCommitAndRetryDeduplicates" classname="org.mrbean.engine.sync.SyncTest" time="0.002"/>
+  <testcase name="snapshotMutationDeferredToRepair" classname="org.mrbean.engine.sync.SyncTest" time="0.002"/>
+  <testcase name="interruptedPageResumesFromExactRetainedView" classname="org.mrbean.engine.sync.SyncTest" time="0.012"/>
+  <testcase name="capacityAndStorageFailureNeverAckDurably" classname="org.mrbean.engine.sync.SyncTest" time="0.005"/>
+  <testcase name="conflictsArePreservedAndFlagged" classname="org.mrbean.engine.sync.SyncTest" time="0.003"/>
+  <testcase name="malformedPageAbortsAndRetainsStore" classname="org.mrbean.engine.sync.SyncTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

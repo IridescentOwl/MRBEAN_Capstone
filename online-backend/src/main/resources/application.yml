@@ -1,18 +1,33 @@
+# All secrets and machine-specific values come from environment variables (see .env.example and README.md).
 spring:
   application:
     name: mrbean-backend
-
   data:
     mongodb:
-      uri: mongodb://localhost:27017/mrbean
-
+      uri: ${MONGODB_URI:mongodb://localhost:27017/mrbean}
+      # Needed for the unique email / phone / record-ID indexes.
+      auto-index-creation: true
 server:
-  port: 8080
-
+  port: ${PORT:8080}
+  # Phones on the LAN reach the laptop by its IP address.
+  address: ${BIND_ADDRESS:0.0.0.0}
 jwt:
-  secret: ChangeThisToAVeryLongRandomSecretKeyThatIsAtLeast32CharactersLong
-  expiration: 86400000
-
+  # Required, at least 32 characters. Startup fails without it.
+  secret: ${JWT_SECRET:}
+  # 30 days: rescuers stay logged in through a deployment. Automatic upload never needs a token.
+  expiration: ${JWT_EXPIRATION_MS:2592000000}
+mrbean:
+  # Folder with issuer/recipient/ingest *-private.der and *-public.der (mesh_engine/.tooling/lab-authority).
+  keys-dir: ${MRBEAN_KEY_DIR:}
+  # Sent by phones as X-MRBEAN-Lab-Token; empty = not required.
+  upload-token: ${MRBEAN_UPLOAD_TOKEN:}
+  # Base URL handed to phones at login, e.g. http://192.168.1.20:8080/mrbean
+  public-url: ${MRBEAN_PUBLIC_URL:}
+  bootstrap-admin:
+    full-name: ${MRBEAN_ADMIN_NAME:MRBEAN Administrator}
+    email: ${MRBEAN_ADMIN_EMAIL:}
+    phone-number: ${MRBEAN_ADMIN_PHONE:}
+    password: ${MRBEAN_ADMIN_PASSWORD:}
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-09",
+  "profile": "TEST_ONLY",
+  "apk": "artifacts/mrbean-foundations-debug.apk",
+  "apkSha256": "9d6f2d1843d78b0de6f08db8a0b7e241b31879f9d8f25e6ec53a09791e56a9a0",
+  "aarSha256": "945ff49a63aad0312c4bedb47a926d4789b1ed59bfa0b007e52990f6fdc0a8bc",
+  "suites": [
+    {
+      "name": "org.mrbean.engine.MeshEngineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SecurityTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "org.mrbean.engine.storage.RepositoryTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "lint": [
+    {
+      "variant": "debug",
+      "errors": 0,
+      "warnings": 24,
+      "categories": [
+        {
+          "id": "GradleDependency",
+          "count": 2
+        },
+        {
+          "id": "SetTextI18n",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "variant": "release",
+      "errors": 0,
+      "warnings": 24,
+      "categories": [
+        {
+          "id": "GradleDependency",
+          "count": 2
+        },
+        {
+          "id": "SetTextI18n",
+          "count": 22
+        }
+      ]
+    }
+  ],
+  "deviceTests": "NOT RUN",
+  "deviceTestsCompiled": 4,
+  "phase3": "NOT IMPLEMENTED: physical phone verification required",
+  "provisioningCli": "PASS host file issuance only; no device provisioning claim"
+}

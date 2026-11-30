@@ -1,0 +1,18 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true "-Duser.home=F:/projects/capstone/mrbean/mesh_engine/.tooling/user-home"
+TEST_ONLY MRBEAN lab ingest listening on port 18080 base path /mrbean (phone URL: http://<this-laptop-LAN-IP>:18080/mrbean)
+Token required=false rejectEvery=0 dropResponseEvery=0 decryptSummary=true store=F:\projects\capstone\mrbean\mesh_engine\.tooling\lab-ingest
+2026-10-11T19:38:13.749827700Z HEALTH ok from /127.0.0.1:53744
+2026-10-11T19:38:14.126699800Z STORED ROUTINE profile=TEST_ONLY_RSA_AES_V1 id=0466748b8cf5
+2026-10-11T19:38:14.147004600Z STORED ROUTINE profile=TEST_ONLY_RSA_AES_V1 id=47809c0d1ce7
+2026-10-11T19:38:14.165797100Z STORED IMPORTANT profile=TEST_ONLY_SOS_V1 id=2302a3476dce
+2026-10-11T19:38:14.188801900Z DUPLICATE id=0466748b8cf5 -> same stored receipt
+2026-10-11T19:38:14.205807300Z DUPLICATE id=47809c0d1ce7 -> same stored receipt
+2026-10-11T19:38:14.227814600Z DUPLICATE id=2302a3476dce -> same stored receipt
+
+--- LabIngestSmoke client output (2026-10-12, host loopback, synthetic TEST_ONLY data) ---
+probe=SUCCESS
+item=0466748b8cf5 first=ACCEPTED retry=ACCEPTED stableReceipt=true
+item=47809c0d1ce7 first=ACCEPTED retry=ACCEPTED stableReceipt=true
+item=2302a3476dce first=ACCEPTED retry=ACCEPTED stableReceipt=true
+Lab summary (loopback): Stored encrypted records=3, Protected=1, SOS 2302a347... ACTIVE closureAssertions=0 (upload did not close it); decrypted HQ view listed the synthetic SOS text and latest routine seq=2.
+Smoke records were deleted from .tooling/lab-ingest afterwards. This is a host loopback check, not a phone or deployed-backend result.

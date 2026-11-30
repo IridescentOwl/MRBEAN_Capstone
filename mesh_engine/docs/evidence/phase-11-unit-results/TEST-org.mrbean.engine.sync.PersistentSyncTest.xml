@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.sync.PersistentSyncTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:51" hostname="DESKTOP-OOCERED" time="1.455">
+  <properties/>
+  <testcase name="protectedSosAndStandaloneClosurePropagateAcrossPersistentRelays" classname="org.mrbean.engine.sync.PersistentSyncTest" time="0.628"/>
+  <testcase name="encryptedSqliteCommitFailureAndRestartRepairPreserveIdsAndCounters" classname="org.mrbean.engine.sync.PersistentSyncTest" time="0.827"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

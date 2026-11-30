@@ -1,0 +1,11 @@
+# MongoDB for the MRBEAN server. Start:  docker compose up -d mongo
+services:
+  mongo:
+    image: mongo:7.0.14
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mrbean-mongo:/data/db
+volumes:
+  mrbean-mongo:

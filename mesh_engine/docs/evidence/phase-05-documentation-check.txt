@@ -1,0 +1,1 @@
+All 37 harness controls are documented in docs/debug-app.md

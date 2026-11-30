@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.cluster.StrategyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:33" hostname="DESKTOP-OOCERED" time="0.093">
+  <properties/>
+  <testcase name="legacyVersion2HeartbeatIsReadAsCustomBaseline" classname="org.mrbean.engine.cluster.StrategyTest" time="0.002"/>
+  <testcase name="differentStrategiesNeverAffiliateButStayBridgeContacts" classname="org.mrbean.engine.cluster.StrategyTest" time="0.005"/>
+  <testcase name="mobicLeastMobileWinsAndContentionIntervalAvoidsBriefReclustering" classname="org.mrbean.engine.cluster.StrategyTest" time="0.021"/>
+  <testcase name="gdmacHysteresisIgnoresSmallWeightGainsButFollowsLargeOnesAfterHold" classname="org.mrbean.engine.cluster.StrategyTest" time="0.036"/>
+  <testcase name="passiveFirstDeclarationWinsOverLaterBetterBattery" classname="org.mrbean.engine.cluster.StrategyTest" time="0.003"/>
+  <testcase name="wifiOnlyNeighborsAreEligibleForEveryStrategy" classname="org.mrbean.engine.cluster.StrategyTest" time="0.008"/>
+  <testcase name="heedIteratesProbabilityDoublingAndJoinsLeastLoadedHead" classname="org.mrbean.engine.cluster.StrategyTest" time="0.004"/>
+  <testcase name="everyStrategyConvergesTwoStaticPhonesToOneHeadAndRecoversFromHeadLoss" classname="org.mrbean.engine.cluster.StrategyTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

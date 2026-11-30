@@ -1,0 +1,36 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true "-Duser.home=F:/projects/capstone/mrbean/mesh_engine/.tooling/user-home"
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :engine:preBuild UP-TO-DATE
+> Task :engine:preDebugBuild UP-TO-DATE
+> Task :engine:mergeDebugJniLibFolders UP-TO-DATE
+> Task :engine:mergeDebugNativeLibs NO-SOURCE
+> Task :engine:stripDebugDebugSymbols NO-SOURCE
+> Task :engine:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :engine:generateDebugResValues UP-TO-DATE
+> Task :engine:generateDebugResources UP-TO-DATE
+> Task :engine:packageDebugResources UP-TO-DATE
+> Task :engine:parseDebugLocalResources UP-TO-DATE
+> Task :engine:generateDebugRFile UP-TO-DATE
+> Task :engine:extractDebugAnnotations UP-TO-DATE
+> Task :engine:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :engine:mergeDebugShaders UP-TO-DATE
+> Task :engine:compileDebugShaders NO-SOURCE
+> Task :engine:generateDebugAssets UP-TO-DATE
+> Task :engine:mergeDebugAssets UP-TO-DATE
+> Task :engine:javaPreCompileDebug UP-TO-DATE
+> Task :engine:compileDebugJavaWithJavac UP-TO-DATE
+> Task :engine:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :engine:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :engine:prepareDebugArtProfile UP-TO-DATE
+> Task :engine:prepareLintJarForPublish UP-TO-DATE
+> Task :engine:processDebugManifest UP-TO-DATE
+> Task :engine:processDebugJavaRes NO-SOURCE
+> Task :engine:mergeDebugJavaResource UP-TO-DATE
+> Task :engine:syncDebugLibJars UP-TO-DATE
+> Task :engine:writeDebugAarMetadata UP-TO-DATE
+> Task :engine:bundleDebugAar
+> Task :engine:assembleDebug
+
+BUILD SUCCESSFUL in 8s
+22 actionable tasks: 1 executed, 21 up-to-date

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.security.SecurityTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-09T13:27:51" hostname="DESKTOP-OOCERED" time="1.028">
+  <properties/>
+  <testcase name="authorizedReadAndOriginRead" classname="org.mrbean.engine.security.SecurityTest" time="0.101"/>
+  <testcase name="authenticatedCiphertextStillRejectsInvalidGcmTag" classname="org.mrbean.engine.security.SecurityTest" time="0.016"/>
+  <testcase name="canonicalCodecRoundTripsAndRejectsTruncationOrTrailingBytes" classname="org.mrbean.engine.security.SecurityTest" time="0.012"/>
+  <testcase name="copiedCredentialWithoutDeviceKeyIsRejected" classname="org.mrbean.engine.security.SecurityTest" time="0.031"/>
+  <testcase name="issuerMismatchAndChangedCredentialDenied" classname="org.mrbean.engine.security.SecurityTest" time="0.018"/>
+  <testcase name="survivorAndUiRoleFlagCannotRead" classname="org.mrbean.engine.security.SecurityTest" time="0.013"/>
+  <testcase name="equalPlaintextHasIndependentNoncesAndCiphertext" classname="org.mrbean.engine.security.SecurityTest" time="0.017"/>
+  <testcase name="relayDiskAndDiagnosticsContainNoPayloadPlaintext" classname="org.mrbean.engine.security.SecurityTest" time="0.455"/>
+  <testcase name="forgedAndMissingProofDenied" classname="org.mrbean.engine.security.SecurityTest" time="0.035"/>
+  <testcase name="recipientPrivateKeyMismatchDenied" classname="org.mrbean.engine.security.SecurityTest" time="0.017"/>
+  <testcase name="proofsAreScopedSingleUseAndExpireIndependently" classname="org.mrbean.engine.security.SecurityTest" time="0.08"/>
+  <testcase name="persistentAuthorizationHasNoDateExpiryAndClearRemovesAccess" classname="org.mrbean.engine.security.SecurityTest" time="0.106"/>
+  <testcase name="signaturesCiphertextAndIdentityAreVerifiedBeforePersistence" classname="org.mrbean.engine.security.SecurityTest" time="0.055"/>
+  <testcase name="copiedOrTamperedVaultFailsWrappingProtection" classname="org.mrbean.engine.security.SecurityTest" time="0.044"/>
+  <testcase name="mismatchedPrivateDeviceKeyFailsPossession" classname="org.mrbean.engine.security.SecurityTest" time="0.011"/>
+  <testcase name="envelopeArraysAreDefensivelyCopiedAndMalformedPayloadRejected" classname="org.mrbean.engine.security.SecurityTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

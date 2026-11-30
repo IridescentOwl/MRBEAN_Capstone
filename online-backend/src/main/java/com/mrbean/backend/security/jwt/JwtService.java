@@ -9,80 +9,51 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
-import java.util.Map;
 
+/**
+ * HS256 login tokens for the app's server calls (rescuer views, grant download). Automatic upload does not use
+ * them: uploads are authenticated by each record's own signature, so an expired token never blocks delivery.
+ */
 @Service
 public class JwtService {
 
-    @Value("${jwt.secret}")
-    private String secret;
-
-    @Value("${jwt.expiration}")
-    private long expiration;
-
-    private SecretKey getSigningKey() {
-        return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    public record IssuedToken(String value, Instant expiresAt) {
     }
 
-    public String generateToken(User user, String deviceId) {
+    private final SecretKey signingKey;
+    private final long expiration;
 
-        return Jwts.builder()
+    public JwtService(
+            @Value("${jwt.secret:}") String secret,
+            @Value("${jwt.expiration}") long expiration) {
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("JWT_SECRET must be set to at least 32 characters (environment variable JWT_SECRET).");
+        }
+        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.expiration = expiration;
+    }
 
+    public IssuedToken generateToken(User user) {
+        Instant now = Instant.now();
+        Instant expiresAt = now.plusMillis(expiration);
+        String token = Jwts.builder()
                 .subject(user.getId())
-
-                .claims(Map.of(
-
-                        "name", user.getFullname(),
-
-                        "email", user.getEmail(),
-
-                        "role", user.getRole().name(),
-
-                        "deviceId", deviceId
-
-                ))
-
-                .issuedAt(new Date())
-
-                .expiration(
-                        new Date(System.currentTimeMillis() + expiration)
-                )
-
-                .signWith(getSigningKey())
-
+                .claim("role", user.getRole().name())
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(expiresAt))
+                .signWith(signingKey)
                 .compact();
-
+        return new IssuedToken(token, expiresAt);
     }
 
+    /** Verifies signature and expiry; throws JwtException when either fails. */
     public Claims extractClaims(String token) {
-
         return Jwts.parser()
-
-                .verifyWith(getSigningKey())
-
+                .verifyWith(signingKey)
                 .build()
-
                 .parseSignedClaims(token)
-
                 .getPayload();
-
     }
-
-    public boolean isTokenExpired(String token) {
-
-        return extractClaims(token)
-
-                .getExpiration()
-
-                .before(new Date());
-
-    }
-
-    public boolean isTokenValid(String token) {
-
-        return !isTokenExpired(token);
-
-    }
-
 }

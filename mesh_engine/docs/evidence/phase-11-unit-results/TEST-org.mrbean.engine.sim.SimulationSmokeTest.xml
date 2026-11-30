@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.sim.SimulationSmokeTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:40" hostname="DESKTOP-OOCERED" time="8.25">
+  <properties/>
+  <testcase name="everyStrategyFormsHeadsAndCoordinationNeverIncreasesProbesAboveBaseline" classname="org.mrbean.engine.sim.SimulationSmokeTest" time="0.644"/>
+  <testcase name="sameSeedSameResultsAndMeshNeverWorseThanDirectContact" classname="org.mrbean.engine.sim.SimulationSmokeTest" time="7.605"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

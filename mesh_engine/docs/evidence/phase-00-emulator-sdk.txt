@@ -1,0 +1,2 @@
+emulator: 438 MB from https://dl.google.com/android/repository/emulator-windows_x64-16489710.zip
+emulator: verified and installed

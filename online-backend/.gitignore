@@ -33,3 +33,6 @@ build/
 .vscode/
 
 .env
+
+# Local build caches kept off C: (scripts/env.ps1)
+.tooling/

@@ -1,0 +1,88 @@
+% Section III - Proposed Framework, content updated to match docs/implemented_architecture.md
+% (same structure, figures and equation count as the original; prose humanized with QuillBot, then checked)
+\section{Proposed Framework}
+
+\subsection{High-level Framework}\label{AA}
+
+\begin{figure*}[ht]
+    \centering
+    \centering
+    \includegraphics[width=\textwidth]{figures/Framework.png}
+    \caption{Framework of MRBEAN}
+    \label{fig:framework}
+\end{figure*}
+
+The proposed MRBEAN framework is a decentralized, infrastructure-free mesh communication platform for Android smartphones, designed for post-disaster situations in which cellular and IP networks are unavailable. Its architecture emphasizes reach, data integrity and battery conservation over high data throughput. The framework follows a delay-tolerant, store-carry-forward model: each phone captures small, high-value telemetry (battery level, last known position and, on request, an SOS message), and phones exchange copies of these records whenever they come into contact, so that information is carried with people as they move around. At the physical layer, the baseline is Bluetooth Low Energy (BLE) on the widely supported LE 1M PHY, and Wi-Fi Direct is added on capable devices for faster exchanges between groups; no special hardware or Coded PHY support is required. To coordinate the participating devices without making the data flow dependent on any single node, the system is arranged in a two-level modular hierarchy:
+
+\begin{itemize}
+    \item \textbf{The Survivor Module:} A self-contained ad hoc mesh that runs by default on every civilian phone. It stores and forwards encrypted records and uses dynamic clustering to organize Internet probing.
+    \item \textbf{The Rescuer Module:} An interface on first-responder devices that collects and decrypts survivor data from the mesh offline, while any phone that comes back online uploads the records to a central backend.
+\end{itemize}
+
+The software architecture is split into two parts, one that controls the hardware and the other that interacts with the user. The native Android (Java) engine runs as a foreground service and handles the intensive operations, such as radio state machines, signing and encryption, local storage and synchronization, without blocking the UI thread. A Flutter-based frontend provides the mapping and user interface, and a Spring Boot backend stores uploaded data for emergency managers when connectivity is available.
+
+
+\subsection{Survivor Module}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/ClusterForm&LeaderElection.png}
+    \caption{Cluster Formation \& Leader selection.}
+    \label{fig:cluster}
+\end{figure}
+
+The Survivor Module is the main ad hoc infrastructure and runs directly on isolated civilian devices. Every phone is a survivor by default and does not need an account. Every minute, it logs an encrypted status update with its battery level and last known location, and it creates an SOS record when its owner requests help. Each phone keeps copies of the records it receives, keeping the ten most recent routine records per person and never deleting SOS records. It shares records with every neighbor at an independent random interval of 120--180~s, or immediately when a new contact, a new SOS or a rescuer appears. To keep every stranded device from repeatedly searching for an Internet connection, the module arranges nearby phones into a dynamic clustering topology with two operational roles, Members and Cluster Heads (CHs).
+ Cluster heads are in charge of their local group. A head checks Internet reachability every minute on behalf of its members, and a member stops probing after ten failed attempts as long as its head is still covering it, which saves battery across the cluster. Clusters do not own or gate data; records are exchanged with all neighbors regardless of role. Role transitions are managed by an autonomous leader election in the native Java engine, driven by signed heartbeats sent every 15~s over BLE and Wi-Fi Direct links. To determine the most suitable head, the system calculates a viability score for each device using the following weighted metric:
+
+\begin{equation}
+    Score = 1000 \cdot \frac{w_b B + w_s S + w_t T}{w_b + w_s + w_t}
+\end{equation}
+
+In this formulation, $B$ is the residual battery level, quantized into 10\% bands and normalized to $[0, 1]$. It has the largest weight ($w_b = 60$) because a coordinator with an exhausted battery forces the cluster to re-elect. $S$ is the cellular signal quality ($w_s = 25$), which favors devices that are more likely to reach the Internet. The current Android implementation cannot yet read it reliably, so this term is omitted and the remaining weights are renormalized. Finally, $T$ measures link stability, the time a device has been connected, in 30~s bands up to 120~s ($w_t = 15$), so that briefly visible devices are not selected. Each heartbeat contains the sender's proposed head, election term and score. A device picks the highest-scoring candidate among itself and its direct neighbors that have announced themselves as heads, and breaks ties by preferring the smallest key fingerprint. If the head is lost, members wait 10~s, add a random delay of 0--5~s and settle for 5~s before re-electing, and a healthy cluster is kept stable for at least 120~s. The engine also includes four alternative election strategies (G-DMAC, MOBIC, passive clustering and a HEED-inspired variant), which are compared in Section~IV.
+
+\subsection{Merkle Tree State Synchronization}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/MerkleTreeSync.png}
+    \caption{Synchronization with Merkle Tree.}
+    \label{fig:merkleTree}
+\end{figure}
+
+Since BLE links between phones transfer only a few kilobytes per second, naive replication of whole databases and message flooding would waste the radio time available during short encounters. To keep stores convergent over a delay-tolerant and highly fragmented network, the framework uses a hash-based reconciliation protocol in which two phones exchange only the records that one of them is missing. Each record is an immutable, signed and encrypted envelope with a 64-character SHA-256 identifier derived from its source and sequence number. Each phone arranges its record identifiers and content hashes in a fixed-shape Merkle tree: records are placed into $16\times16$ buckets by the first two hexadecimal digits of their identifier, each bucket is hashed into a leaf, 16 leaves are hashed into each intermediate node, and 16 intermediate nodes are hashed into a single 32-byte root hash. Because the partition is fixed, the same set of records always produces the same root, regardless of insertion order. A simpler paged checklist of identifiers is cheaper for small stores, so the protocol selects the Merkle tree only when the larger inventory exceeds 4\,096 bytes (about 30 records).
+
+Data reconciliation between connected nodes proceeds via a multi-step handshake:
+
+\begin{enumerate}
+    \item \textbf{Session Opening \& Root Exchange:} Once the devices have completed a signed handshake over a BLE GATT link or a Wi-Fi Direct socket, the initiator announces its capabilities and inventory size, and the responder chooses Merkle or checklist mode. The two devices then exchange their root hashes.
+
+    \item \textbf{Early Termination:} If the root hashes match, the two stores are identical, and that direction of the session is complete after a single exchange; the link stays up for future contacts and urgent traffic.
+
+    \item \textbf{Branch Traversal:} If the roots differ, SOS identifiers are compared first in priority pages. The devices then request only the children of mismatched nodes, recompute each received hash against its parent, and descend to the differing buckets.
+
+    \item \textbf{Targeted Delta Transfer:} The receiver then requests the missing records one by one, each as a complete signed and encrypted envelope of no more than 8~KB, over BLE or Wi-Fi Direct.
+
+    \item \textbf{State Update \& Role Swap:} The receiver validates each record, commits it to its local SQLite store, and returns a durable acknowledgment only after the commit. The devices then switch roles for the other direction, and the next session starts from a new snapshot of each store.
+
+\end{enumerate}
+
+\subsection{Rescuer Module \& Hardware Bridging}
+The Rescuer Module is the data egress interface of the framework and works independently of the cluster topology. It is built for the phones of first responders and incident commanders. A phone can become a rescuer only after an issuing authority has granted it a device-bound credential, and this role cannot be conferred by any user-interface setting. The Survivor Module handles the storage and propagation of records within the mesh, while the Rescuer Module handles the collection, decryption and delivery of survivor data.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/RescuerWorkflow.png}
+    \caption{Rescuer Workflow.}
+    \label{fig:rescuer}
+\end{figure}
+
+The two modules are linked by local physical bridging. As emergency personnel move across the disaster area, a rescuer phone that comes within BLE or Wi-Fi Direct range of any survivor phone, whether it is a member or a cluster head, presents its credential bound to that session. The survivor phone verifies it and immediately begins a synchronization that sends SOS records first. Survivor phones already hold each other's records, so one contact gives the rescuer information about many survivors it never met. The rescuer then reads the records offline, page by page. Each item requires a new signed proof from the rescuer's device before it is decrypted.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/RadioStrategy.png}
+    \caption{Radio Strategy.}
+    \label{fig:radio}
+\end{figure}
+
+Once data is collected, the framework completes the uplink opportunistically, as there is no cellular or IP routing in the immediate disaster zone. Any phone, rescuer or survivor, that gets a working Internet connection acts as a gateway. A connection is accepted only if the server signs a fresh random challenge, so captive portals and fake networks are rejected. The gateway sends pending records in batches of eight to the backend, which responds with a signed receipt for each record. These receipts then propagate through the mesh so that other phones know which records have reached headquarters. Receipts never delete records or close an SOS. The uplink is transport-independent and can use deployable cell-on-wheels, satellite links such as Starlink, or surviving cellular infrastructure at the edge of the disaster area.

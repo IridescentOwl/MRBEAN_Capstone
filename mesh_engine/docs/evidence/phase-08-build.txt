@@ -1,0 +1,241 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true "-Duser.home=F:/projects/capstone/mrbean/mesh_engine/.tooling/user-home"
+> Task :engine:preBuild UP-TO-DATE
+> Task :engine:preDebugBuild UP-TO-DATE
+> Task :engine:generateDebugResValues UP-TO-DATE
+> Task :engine:generateDebugResources UP-TO-DATE
+> Task :engine:packageDebugResources UP-TO-DATE
+> Task :engine:parseDebugLocalResources UP-TO-DATE
+> Task :engine:generateDebugRFile UP-TO-DATE
+> Task :engine:javaPreCompileDebug UP-TO-DATE
+
+> Task :engine:compileDebugJavaWithJavac
+Note: F:\projects\capstone\mrbean\mesh_engine\engine\src\main\java\org\mrbean\engine\NativeEngineService.java uses or overrides a deprecated API.
+
+Note: Recompile with -Xlint:deprecation for details.
+> Task :engine:bundleLibRuntimeToJarDebug
+> Task :engine:preDebugUnitTestBuild UP-TO-DATE
+> Task :engine:bundleLibCompileToJarDebug
+> Task :engine:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :engine:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :engine:compileDebugUnitTestJavaWithJavac
+> Task :engine:processDebugJavaRes NO-SOURCE
+> Task :engine:processDebugUnitTestJavaRes NO-SOURCE
+
+> Task :engine:testDebugUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true "-Duser.home=F:/projects/capstone/mrbean/mesh_engine/.tooling/user-home"
+
+> Task :harness:preBuild UP-TO-DATE
+> Task :harness:preDebugBuild UP-TO-DATE
+> Task :harness:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :harness:javaPreCompileDebug UP-TO-DATE
+> Task :engine:compileDebugLibraryResources UP-TO-DATE
+> Task :engine:writeDebugAarMetadata UP-TO-DATE
+> Task :harness:checkDebugAarMetadata UP-TO-DATE
+> Task :harness:generateDebugResValues UP-TO-DATE
+> Task :harness:mapDebugSourceSetPaths UP-TO-DATE
+> Task :harness:generateDebugResources UP-TO-DATE
+> Task :harness:mergeDebugResources UP-TO-DATE
+> Task :harness:packageDebugResources UP-TO-DATE
+> Task :harness:parseDebugLocalResources UP-TO-DATE
+> Task :harness:createDebugCompatibleScreenManifests
+> Task :engine:extractDeepLinksDebug UP-TO-DATE
+> Task :engine:processDebugManifest UP-TO-DATE
+> Task :harness:extractDeepLinksDebug UP-TO-DATE
+> Task :harness:processDebugMainManifest
+> Task :harness:processDebugManifest
+> Task :engine:mergeDebugShaders UP-TO-DATE
+> Task :engine:compileDebugShaders NO-SOURCE
+> Task :engine:generateDebugAssets UP-TO-DATE
+> Task :engine:mergeDebugAssets UP-TO-DATE
+> Task :harness:mergeDebugShaders UP-TO-DATE
+> Task :harness:compileDebugShaders NO-SOURCE
+> Task :harness:generateDebugAssets UP-TO-DATE
+> Task :harness:mergeDebugAssets UP-TO-DATE
+> Task :harness:compressDebugAssets UP-TO-DATE
+> Task :harness:processDebugJavaRes NO-SOURCE
+> Task :harness:mergeDebugJavaResource UP-TO-DATE
+> Task :harness:checkDebugDuplicateClasses UP-TO-DATE
+> Task :harness:desugarDebugFileDependencies UP-TO-DATE
+> Task :harness:mergeExtDexDebug UP-TO-DATE
+> Task :harness:processDebugManifestForPackage
+> Task :harness:mergeLibDexDebug
+> Task :engine:mergeDebugJniLibFolders UP-TO-DATE
+> Task :engine:mergeDebugNativeLibs NO-SOURCE
+> Task :engine:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :harness:mergeDebugJniLibFolders UP-TO-DATE
+> Task :harness:mergeDebugNativeLibs NO-SOURCE
+> Task :harness:stripDebugDebugSymbols NO-SOURCE
+> Task :harness:validateSigningDebug UP-TO-DATE
+> Task :harness:writeDebugAppMetadata UP-TO-DATE
+> Task :harness:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :harness:preDebugAndroidTestBuild SKIPPED
+> Task :harness:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :harness:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :harness:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :harness:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :harness:generateDebugAndroidTestResources UP-TO-DATE
+> Task :harness:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :harness:processDebugAndroidTestManifest UP-TO-DATE
+> Task :harness:processDebugResources
+> Task :harness:processDebugAndroidTestResources UP-TO-DATE
+> Task :harness:compileDebugJavaWithJavac
+> Task :harness:dexBuilderDebug
+> Task :harness:mergeProjectDexDebug
+> Task :harness:bundleDebugClassesToCompileJar
+> Task :harness:compileDebugAndroidTestJavaWithJavac
+> Task :harness:mergeDebugAndroidTestShaders UP-TO-DATE
+> Task :harness:compileDebugAndroidTestShaders NO-SOURCE
+> Task :harness:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :harness:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :harness:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :harness:processDebugAndroidTestJavaRes NO-SOURCE
+> Task :harness:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :harness:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :harness:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :harness:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :harness:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :harness:dexBuilderDebugAndroidTest
+> Task :harness:mergeProjectDexDebugAndroidTest UP-TO-DATE
+> Task :harness:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :harness:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :harness:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :harness:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :harness:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :harness:packageDebugAndroidTest UP-TO-DATE
+> Task :harness:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :harness:assembleDebugAndroidTest UP-TO-DATE
+> Task :engine:stripDebugDebugSymbols NO-SOURCE
+> Task :engine:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :engine:extractDebugAnnotations
+> Task :engine:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :engine:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :engine:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :engine:prepareDebugArtProfile UP-TO-DATE
+> Task :engine:prepareLintJarForPublish UP-TO-DATE
+> Task :engine:mergeDebugJavaResource UP-TO-DATE
+> Task :engine:syncDebugLibJars
+> Task :engine:bundleDebugLocalLintAar
+> Task :harness:packageDebug
+> Task :harness:createDebugApkListingFileRedirect
+> Task :harness:assembleDebug
+> Task :engine:createFullJarDebug
+> Task :engine:preDebugAndroidTestBuild UP-TO-DATE
+> Task :engine:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :engine:writeDebugLintModelMetadata UP-TO-DATE
+> Task :engine:generateDebugAndroidTestLintModel
+> Task :engine:extractProguardFiles UP-TO-DATE
+> Task :engine:generateDebugLintModel
+> Task :engine:generateDebugUnitTestLintModel
+> Task :engine:lintAnalyzeDebugAndroidTest
+> Task :engine:lintAnalyzeDebugUnitTest
+> Task :harness:generateDebugAndroidTestLintModel
+> Task :harness:extractProguardFiles UP-TO-DATE
+> Task :harness:generateDebugLintReportModel
+> Task :harness:preDebugUnitTestBuild UP-TO-DATE
+> Task :harness:generateDebugUnitTestLintModel
+> Task :harness:lintAnalyzeDebugAndroidTest
+> Task :harness:lintAnalyzeDebugUnitTest
+> Task :engine:bundleDebugAar
+> Task :engine:assembleDebug
+> Task :engine:preReleaseBuild UP-TO-DATE
+> Task :engine:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :engine:mergeReleaseNativeLibs NO-SOURCE
+> Task :engine:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :harness:preReleaseBuild UP-TO-DATE
+> Task :harness:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :harness:mergeReleaseNativeLibs NO-SOURCE
+> Task :harness:stripReleaseDebugSymbols NO-SOURCE
+> Task :harness:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :harness:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :engine:generateReleaseResValues UP-TO-DATE
+> Task :engine:generateReleaseResources UP-TO-DATE
+> Task :engine:packageReleaseResources UP-TO-DATE
+> Task :engine:parseReleaseLocalResources UP-TO-DATE
+> Task :engine:generateReleaseRFile UP-TO-DATE
+> Task :engine:javaPreCompileRelease UP-TO-DATE
+> Task :engine:lintAnalyzeDebug
+
+> Task :engine:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :engine:bundleLibRuntimeToJarRelease
+> Task :harness:lintAnalyzeDebug
+
+> Task :harness:lintReportDebug
+Wrote HTML report to file:///F:/projects/capstone/mrbean/mesh_engine/harness/build/reports/lint-results-debug.html
+
+> Task :harness:lintDebug
+> Task :harness:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :engine:bundleLibCompileToJarRelease
+> Task :harness:javaPreCompileRelease UP-TO-DATE
+> Task :engine:compileReleaseLibraryResources UP-TO-DATE
+> Task :engine:writeReleaseAarMetadata UP-TO-DATE
+> Task :harness:checkReleaseAarMetadata UP-TO-DATE
+> Task :harness:generateReleaseResValues UP-TO-DATE
+> Task :harness:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :harness:generateReleaseResources UP-TO-DATE
+> Task :harness:mergeReleaseResources UP-TO-DATE
+> Task :harness:packageReleaseResources UP-TO-DATE
+> Task :harness:parseReleaseLocalResources UP-TO-DATE
+> Task :harness:createReleaseCompatibleScreenManifests
+> Task :engine:extractDeepLinksRelease UP-TO-DATE
+> Task :engine:processReleaseManifest
+> Task :harness:extractDeepLinksRelease UP-TO-DATE
+> Task :harness:processReleaseMainManifest
+> Task :harness:processReleaseManifest
+> Task :harness:processReleaseManifestForPackage
+> Task :harness:desugarReleaseFileDependencies UP-TO-DATE
+> Task :harness:mergeReleaseStartupProfile UP-TO-DATE
+> Task :harness:mergeExtDexRelease UP-TO-DATE
+> Task :engine:prepareReleaseArtProfile UP-TO-DATE
+> Task :harness:mergeReleaseArtProfile UP-TO-DATE
+> Task :engine:mergeReleaseShaders UP-TO-DATE
+> Task :engine:compileReleaseShaders NO-SOURCE
+> Task :engine:generateReleaseAssets UP-TO-DATE
+> Task :engine:mergeReleaseAssets UP-TO-DATE
+> Task :harness:mergeReleaseShaders UP-TO-DATE
+> Task :harness:compileReleaseShaders NO-SOURCE
+> Task :harness:generateReleaseAssets UP-TO-DATE
+> Task :harness:mergeReleaseAssets UP-TO-DATE
+> Task :harness:compressReleaseAssets UP-TO-DATE
+> Task :harness:processReleaseResources
+> Task :harness:extractReleaseVersionControlInfo
+> Task :harness:compileReleaseJavaWithJavac
+> Task :harness:dexBuilderRelease
+> Task :harness:mergeReleaseGlobalSynthetics UP-TO-DATE
+> Task :engine:generateReleaseLintVitalModel
+> Task :harness:mergeDexRelease
+> Task :harness:compileReleaseArtProfile
+> Task :engine:processReleaseJavaRes NO-SOURCE
+> Task :engine:createFullJarRelease
+> Task :engine:generateReleaseLintModel
+> Task :harness:generateReleaseLintVitalReportModel
+> Task :engine:stripReleaseDebugSymbols NO-SOURCE
+> Task :engine:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :engine:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :engine:extractReleaseAnnotations
+> Task :engine:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :engine:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :engine:mergeReleaseJavaResource UP-TO-DATE
+> Task :engine:syncReleaseLibJars
+> Task :engine:bundleReleaseLocalLintAar
+> Task :engine:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :harness:processReleaseJavaRes NO-SOURCE
+> Task :harness:mergeReleaseJavaResource UP-TO-DATE
+> Task :engine:lintVitalAnalyzeRelease
+> Task :harness:optimizeReleaseResources
+> Task :harness:collectReleaseDependencies UP-TO-DATE
+> Task :harness:sdkReleaseDependencyData UP-TO-DATE
+> Task :harness:writeReleaseAppMetadata UP-TO-DATE
+> Task :harness:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :harness:lintVitalAnalyzeRelease
+> Task :harness:lintVitalReportRelease
+> Task :harness:lintVitalRelease
+> Task :harness:packageRelease
+> Task :harness:createReleaseApkListingFileRedirect
+> Task :harness:assembleRelease
+[Incubating] Problems report is available at: file:///F:/projects/capstone/mrbean/mesh_engine/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 16s
+179 actionable tasks: 66 executed, 113 up-to-date

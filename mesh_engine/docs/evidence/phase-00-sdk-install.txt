@@ -1,0 +1,5 @@
+emulator: 438 MB from https://dl.google.com/android/repository/emulator-windows_x64-16489710.zip
+emulator: 100 MB
+emulator: 200 MB
+emulator: 300 MB
+emulator: 400 MB

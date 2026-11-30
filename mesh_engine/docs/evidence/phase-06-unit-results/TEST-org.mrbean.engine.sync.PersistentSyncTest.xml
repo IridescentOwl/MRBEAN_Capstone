@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.sync.PersistentSyncTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-09T13:21:38" hostname="DESKTOP-OOCERED" time="0.537">
+  <properties/>
+  <testcase name="encryptedSqliteCommitFailureAndRestartRepairPreserveIdsAndCounters" classname="org.mrbean.engine.sync.PersistentSyncTest" time="0.537"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,32 +1,27 @@
 package com.mrbean.backend.auth.dto;
 
-import jakarta.validation.constraints.Email;
+import com.mrbean.backend.device.dto.DeviceLinkRequest;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import lombok.*;
-import com.mrbean.backend.shared.enums.Platform;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class LoginRequest {
 
-    @NotBlank
-    private String email;
+    /** Email address or phone number. */
+    @NotBlank(message = "Email or phone number is required")
+    private String identifier;
 
-    @NotBlank
+    @NotBlank(message = "Password is required")
     private String password;
 
-    @NotBlank
-    private String deviceId;
-
-    @NotBlank
-    private String deviceModel;
-
-    @NotNull
-    private Platform platform;
-
-    @NotBlank
-    private String appVersion;
-
+    /** Optional: link (or re-confirm) this phone's engine keys. */
+    @Valid
+    private DeviceLinkRequest device;
 }

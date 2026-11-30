@@ -1,0 +1,399 @@
+% ===================================================================
+% Section IV - Implementation and Performance Evaluation (prose humanized with QuillBot, then checked against the verified original)
+% Source of every number: docs/evaluation/ (evaluation.md, simulation-results.md,
+% statistics.json, phone-calibration-results.md) in the mesh_engine repository.
+% Required in the preamble (in addition to the existing packages):
+%   \usepackage{algorithm}
+%   \usepackage{pgfplots}
+%   \pgfplotsset{compat=1.17}
+% New bibliography keys used here: see references_additions.bib
+% ===================================================================
+
+\section{Implementation and Performance Evaluation}
+This section presents the implementation and performance evaluation of the proposed framework. The evaluation combines a discrete-event simulation, which executes the source code of the engine itself, with a measurement on commodity smartphones. The phases are as follows.
+
+\subsection{Implementation Stack}
+MRBEAN is implemented as three software tiers: a native mesh engine on each phone, a Flutter front-end and an online backend for the period after connectivity returns.
+
+\subsubsection{Mesh Engine}
+The engine is a native Android library written in Java (source level 8) with a minimum platform of Android~6.0 (API level 23) and a target of API level 35. It ships with no third-party libraries; all networking, cryptography and storage are handled through the Android framework. The evaluated build is version 0.11.0. The engine is divided into the following components.
+
+\begin{enumerate}
+    \item \textit{Foreground service:} Sampling, radios, synchronization timers, clustering and delivery run on a single serial worker thread owned by a user-started foreground service. Database and key operations run on a separate single-owner executor, so no radio or storage work runs on the user interface thread.
+    \item \textit{Record layer:} Each phone writes one routine record per minute (battery level and last known location with its age and accuracy) and an SOS record on request. The payload is encrypted with AES-256-GCM, and the content key is wrapped for the originating phone and the rescuer recipient. The envelope is signed with an RSA-2048 key in the Android Keystore. Relaying phones only ever see the envelope, never the payload.
+    \item \textit{Storage:} Records are stored in SQLite using \texttt{SQLiteOpenHelper}. Each source keeps its ten most recent routine records; a global limit bounds the store, and SOS records and the most recent record from each source are never pruned. A record is acknowledged to the sender only after it is committed.
+    \item \textit{Radios:} Bluetooth Low Energy uses a GATT server and client over the LE 1M PHY with a requested MTU of 185 bytes and polled reads; Wi-Fi Direct uses DNS-SD service discovery and TCP sockets. Both carry the same 12-byte-header fragments within a session authenticated by a signed nonce handshake with per-message counters.
+    \item \textit{Reconciliation:} Two phones exchange either a paged checklist of record identifiers or a Merkle tree of SHA-256 hashes partitioned by identifier prefix into $16\times16$ buckets. The mode is negotiated for each session: Merkle is chosen when the larger inventory exceeds 4\,096 bytes (about 30 records). SOS records are always exchanged first.
+    \item \textit{Clustering and probing:} Heartbeats sent every 15~s drive one of five interchangeable head-election strategies. The elected head checks every 60~s for Internet reachability, so that followers can stop probing after ten failed attempts.
+\end{enumerate}
+
+The engine parameters that are relevant for the evaluation are listed in Table~\ref{tab:params}. The engine is covered by 149 automated tests that run on the host with a real SQLite database and real cryptographic primitives. A native debug harness application starts and stops the engine, raises SOS requests and exposes all diagnostics used in this section.
+
+\subsubsection{Frontend}
+The user-facing application is built for Android with Flutter (Flutter~3.44 or later, Dart~3.12 or later). It uses \texttt{flutter\_map} with \texttt{latlong2} for map display, Hive for local persistence, \texttt{flutter\_secure\_storage} for credentials and Provider for state management.
+
+\subsubsection{Online Backend}
+The backend is a Spring Boot~3.5 service in Java~21 with MongoDB storage. It provides account registration and login with stateless JSON Web Token (JWT) authentication and three roles (survivor, rescuer and administrator). An authenticated cluster leader sends a batch of survivor entries with location, a severity estimate and a timestamp to a synchronization endpoint, which updates the stored survivor and cluster state. Dashboard endpoints let responders list the clusters and the survivors in each cluster.
+
+\subsubsection{Integration Status}
+In the evaluated build, the front-end and the backend are not connected to the mesh engine yet. The front-end does not yet call the engine through a platform channel, and the backend accepts plaintext survivor entries instead of the engine's signed, encrypted records. Thus, all results in this section were produced using the mesh engine and its debug harness. The engine's gateway path was exercised against a lab ingest server that implements the engine's own upload contract.
+
+\begin{table}[htbp]
+\caption{Engine Parameters Used in the Evaluation}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l l}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Routine record interval & 60 s \\
+Routine history per source & 10 records \\
+Routine synchronization delay & uniform 120--180 s per cycle \\
+Urgent synchronization & new contact, new SOS, rescuer \\
+Session limit / inactivity / cooldown & 20 s / 10 s / 30 s \\
+Maximum BLE links per phone & 8 \\
+Cluster heartbeat / head timeout & 15 s / 60 s \\
+Head probe interval / follower budget & 60 s / 10 failures \\
+Record size (routine / SOS) & 1\,787 B / 3\,417 B \\
+\hline
+\end{tabular}
+\label{tab:params}
+\end{table}
+
+\subsection{Experimental Setup}
+A field experiment with dozens of phones, a rescue boat and repeatable movement was beyond the resources of this work, and a single field run cannot isolate the effect of the mesh from where people happened to stand. Therefore, the evaluation uses a simulation testbed for the system-level questions and a smartphone testbed to check the radio assumption of the simulation.
+
+\subsubsection{Simulation Testbed}
+The simulator creates each phone from the engine's own classes: an in-memory SQLite record store, the reconciliation protocol, the synchronization scheduler, the five cluster controllers and the probe coordinator. Protocol messages are the actual byte sequences produced by the engine. Only the physical world is modeled: positions, movement, radio links and battery level. Records are synthetic but padded to the precise sizes of real encrypted records, measured once with the engine's cryptography.
+
+\textit{a) Scenario:} The area measures $800\times800$~m and contains five shelters, each at least 150~m from the others, with six survivors per shelter. Each survivor is a walker with probability 0.2; walkers move between randomly chosen shelters at 0.6--1.2~m/s and pause for 2--5~min (random waypoint \cite{camp2002survey}). Six randomly chosen survivors each raise one SOS between minutes 5 and 50. One rescuer phone on a boat arrives at minute 60, moves at 2~m/s, stops at the two nearest shelters for 3~min and leaves. Each run lasts 150~min.
+
+\textit{b) Link model:} A link exists when two phones are within 40~m (BLE) or, if not, within 80~m (Wi-Fi Direct) and neither phone already belongs to a Wi-Fi Direct group. A link can be used only after 4~s (BLE) or 25~s (Wi-Fi Direct). A message of $b$ bytes occupies the link for
+\begin{equation}
+    T(b) = o + \frac{b + 280}{r}
+    \label{eq:link}
+\end{equation}
+where 280 bytes is the signed-session framing, $o$ is the per-message overhead (80~ms for BLE, 10~ms for Wi-Fi Direct) and $r$ is the throughput (5\,000~B/s for BLE, 500\,000~B/s for Wi-Fi Direct).
+
+\textit{c) Compared configurations:} The baseline (\textsc{Mesh}) is the full engine with a store cap of 512 records. \textsc{Direct-only} disables survivor-to-survivor relaying, so the rescuer only collects from phones it meets. Other variants use a cap of 64 or 15 records, checklist-only reconciliation, BLE only, or a boat that visits all five shelters. The sensitivity analysis varies one factor at a time: BLE throughput, BLE and Wi-Fi Direct range, the fraction of walkers and the number of survivors. All five cluster strategies (custom weighted score, G-DMAC \cite{basagni1999dmac}, MOBIC \cite{basu2001mobic}, passive clustering \cite{gerla2000passive} and a HEED-inspired variant \cite{younis2004heed}) run in parallel on each phone, so they see the same contacts.
+
+\textit{d) Replication:} There are 230 runs in total: each main configuration is run with seeds 1--10, each sensitivity cell with seeds 1--5, and four scripted 12-phone clustering scenarios with seeds 1--10. A seed fixes geography, movement, batteries and SOS times, so variants with the same seed are directly comparable. The whole experiment took 2\,094~s on an AMD Ryzen~5 5600H host (16~GB RAM, Java 17, six worker threads). Algorithm~\ref{alg:sim} explains the procedure.
+
+\begin{algorithm}[htbp]
+\caption{Paired Simulation Experiment}
+\label{alg:sim}
+\begin{algorithmic}[1]
+\REQUIRE Engine build, variants $\mathcal{V}$, seeds $s = 1,\dots,10$
+\ENSURE Per-run metrics and paired comparisons
+\STATE \textbf{Step 1: Build Scenario}
+\STATE Draw shelters, survivors, walkers, batteries, SOS times and the boat route from seed $s$
+\STATE \textbf{Step 2: Instantiate Phones}
+\STATE For each phone create a record store, reconciliation protocol, scheduler, five cluster controllers and a probe coordinator
+\STATE \textbf{Step 3: Advance the Clock}
+\FOR{$t = 0$ \TO 150 min in steps of 1 s}
+    \STATE Move phones; create or drop links using (\ref{eq:link})
+    \STATE Deliver due messages to the receiving engine
+    \STATE Create records; run timers, heartbeats and probes
+\ENDFOR
+\STATE \textbf{Step 4: Measure} at the departure of the rescuer
+\STATE \textbf{Step 5: Repeat} Steps 1--4 for every $v \in \mathcal{V}$ with the same $s$
+\STATE \textbf{Step 6: Analyze} per-seed differences between variants
+\RETURN Metrics, confidence intervals and test results
+\end{algorithmic}
+\end{algorithm}
+
+\textit{e) Verification:} Ten automated tests compare the simulator with hand-calculated values. They cover link creation exactly at the range limit, the setup delay, the transfer time of (\ref{eq:link}), walker speed, relay attribution on a three-phone line, the fairness of the \textsc{Direct-only} baseline, metric bounds, identical trajectories across variants, the MOBIC mobility input and bit-for-bit reproducibility. Two complete earlier runs were discarded after defects were found and fixed; only the final run is reported.
+
+\subsubsection{Smartphone Testbed}
+The radio assumption of (\ref{eq:link}) was checked on two commodity phones, a Redmi Note~12 Pro 5G (LineageOS, Android~15) and a Nothing Phone~(3a) Lite (Android~16). The phones ran the evaluated build in the debug profile, 1~m apart, with Bluetooth on and Wi-Fi off. Before each synchronization, a varying number of encrypted records was added on one phone so that the session sizes differed. For each completed session, the engine logged the duration and the messages and bytes exchanged. The procedure is described in Algorithm~\ref{alg:phone}.
+
+\begin{algorithm}[htbp]
+\caption{Smartphone Link-Model Check}
+\label{alg:phone}
+\begin{algorithmic}[1]
+\REQUIRE Two phones running the engine, store cap 200
+\ENSURE Agreement between measured and modelled durations
+\STATE \textbf{Step 1: Prepare Phones}
+\STATE Clear application data; start the service; confirm the BLE session
+\STATE \textbf{Step 2: Run Sessions}
+\FOR{each session $j$}
+    \STATE Add $n_j$ records on phone A; start a synchronization on A only
+    \STATE Wait until the session completes or times out
+\ENDFOR
+\STATE \textbf{Step 3: Select Sessions}
+\STATE Keep initiator-side sessions completed in both directions
+\STATE \textbf{Step 4: Predict Durations}
+\STATE Apply (\ref{eq:link}) with the simulation parameters to the logged messages $m_j$ and bytes $b_j$
+\STATE \textbf{Step 5: Compare}
+\STATE Compute the ratio $\rho_j$, $R^2$ and the fitted throughput
+\RETURN Link-model agreement
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Performance Metrics}
+All simulation metrics are measured when the rescuer leaves the area. Let $N$ be the number of survivors and $\mathcal{S}_R$ the set of survivors with at least one record stored on the rescuer phone.
+
+\subsubsection{Coverage}
+\begin{equation}
+    C = \frac{|\mathcal{S}_R|}{N} \times 100.
+\end{equation}
+Coverage is the percentage of survivors about whom the rescuer has any information. The same ratio, limited to survivors whose shelter the boat did not visit, is denoted $C_u$.
+
+\subsubsection{SOS Delivery Ratio (SDR)}
+\begin{equation}
+    \text{SDR} = \frac{N_{\text{del}}}{N_{\text{att}}} \times 100
+\end{equation}
+where $N_{\text{att}}$ is the number of SOS requests raised and $N_{\text{del}}$ the number stored on the rescuer phone. Attempts are counted even when the originating phone could not store them.
+
+\subsubsection{Fresh Coverage}
+\begin{equation}
+    F_{30} = \frac{|\{\, i \in \mathcal{S}_R : a_i \le 30~\text{min} \,\}|}{N} \times 100
+\end{equation}
+where $a_i$ is the age of the newest record of survivor $i$ on the rescuer phone. It reflects how current the collected picture is.
+
+\subsubsection{Synchronization Cost and Data Reduction Ratio (DRR)}
+\begin{equation}
+    \kappa = \frac{B_{\text{sync}}}{R_{\text{sync}}}, \qquad
+    \text{DRR} = \left( 1 - \frac{B_{\text{hyb}}}{B_{\text{chk}}} \right) \times 100
+\end{equation}
+where $B_{\text{sync}}$ is the total number of protocol bytes, $R_{\text{sync}}$ the number of records newly stored by reconciliation, and $B_{\text{hyb}}$ and $B_{\text{chk}}$ the bytes used by hybrid and by checklist-only reconciliation on the same seeds.
+
+\subsubsection{Probe Rate and Probe Reduction (PR)}
+\begin{equation}
+    P = \frac{N_{\text{probe}}}{H}, \qquad
+    \text{PR} = \left( 1 - \frac{P}{60} \right) \times 100
+\end{equation}
+where $H$ is the number of phone-hours. Without coordination every phone probes once per minute, i.e. 60 times per phone-hour.
+
+\subsubsection{Role Stability and Head Battery Advantage}
+\begin{equation}
+    \chi = \frac{N_{\text{change}}}{H}, \qquad
+    \Delta B = \bar{B}_{\text{head}} - \bar{B}_{\text{all}}
+\end{equation}
+where $N_{\text{change}}$ counts changes of the head a phone follows, and $\Delta B$ is the mean battery level of heads minus that of all phones, in percentage points.
+
+\subsubsection{Link-Model Agreement}
+\begin{equation}
+    \rho_j = \frac{T^{\text{obs}}_j}{T^{\text{pred}}_j}, \qquad
+    R^2 = 1 - \frac{\sum_j (T^{\text{obs}}_j - T^{\text{pred}}_j)^2}{\sum_j (T^{\text{obs}}_j - \bar{T}^{\text{obs}})^2}
+\end{equation}
+where $T^{\text{pred}}_j = m_j\,o + (b_j + 280\,m_j)/r$ is the duration that (\ref{eq:link}) predicts for a session with $m_j$ messages and $b_j$ bytes.
+
+\subsection{Statistical Analysis}
+Results are reported as means with two-sided 95\% confidence intervals,
+\begin{equation}
+    \bar{x} \pm t_{0.975,\,n-1} \frac{s}{\sqrt{n}}.
+\end{equation}
+Twelve comparisons were fixed before the final run. Each uses the per-seed differences $d_s$ between two variants and the exact two-sided Wilcoxon signed-rank test \cite{wilcoxon1945}, with statistic
+\begin{equation}
+    W^{+} = \sum_{d_s > 0} \operatorname{rank}(|d_s|).
+\end{equation}
+The twelve $p$-values are adjusted with the Holm--Bonferroni procedure \cite{holm1979},
+\begin{equation}
+    \tilde{p}_{(i)} = \max_{j \le i} \min\{1,\,(m - j + 1)\,p_{(j)}\}
+\end{equation}
+with $m = 12$. With ten seeds the smallest attainable exact $p$ is 0.002, which becomes 0.023 after adjustment. The five strategies are compared with the Friedman test \cite{friedman1937}, treating seeds as blocks, followed by pairwise Wilcoxon tests with Holm adjustment.
+
+\subsection{Empirical Results}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, width=0.47\textwidth, height=4.6cm, bar width=9pt,
+    ymin=0, ymax=105, ylabel={\%}, enlarge x limits=0.18,
+    symbolic x coords={C, Cu, SDR, F30},
+    xticklabels={$C$, $C_u$, SDR, $F_{30}$}, xtick=data,
+    legend style={at={(0.5,1.03)}, anchor=south, font=\scriptsize, legend columns=2},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={black}]
+\addplot+[fill=blue!55, draw=blue!70!black] coordinates {
+    (C,99.0) += (0,1.0) -= (0,2.3)
+    (Cu,98.3) += (0,1.7) -= (0,3.7)
+    (SDR,93.3) += (0,6.7) -= (0,8.3)
+    (F30,44.7) += (0,8.9) -= (0,9.0)};
+\addplot+[fill=gray!45, draw=gray!70!black] coordinates {
+    (C,40.3) += (0,5.5) -= (0,5.4)
+    (Cu,12.8) += (0,5.6) -= (0,5.7)
+    (SDR,38.3) += (0,13.9) -= (0,13.8)
+    (F30,40.3) += (0,5.5) -= (0,5.4)};
+\legend{Mesh, Direct-only}
+\end{axis}
+\node[font=\small] at (3.6,-0.9) {(a)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, width=0.47\textwidth, height=4.6cm, bar width=9pt,
+    ymin=0, ymax=105, ylabel={\%}, enlarge x limits=0.3,
+    symbolic x coords={15, 64, 512}, xtick=data,
+    xlabel={Store cap (records per phone)},
+    legend style={at={(0.5,1.03)}, anchor=south, font=\scriptsize, legend columns=2},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={black}]
+\addplot+[fill=blue!55, draw=blue!70!black] coordinates {
+    (15,48.0) += (0,1.7) -= (0,1.7)
+    (64,99.3) += (0,0.7) -= (0,1.5)
+    (512,99.0) += (0,1.0) -= (0,2.3)};
+\addplot+[fill=red!45, draw=red!70!black] coordinates {
+    (15,10.0) += (0,8.3) -= (0,8.3)
+    (64,95.0) += (0,5.0) -= (0,8.0)
+    (512,93.3) += (0,6.7) -= (0,8.3)};
+\legend{$C$, SDR}
+\end{axis}
+\node[font=\small] at (3.6,-1.2) {(b)};
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, width=0.47\textwidth, height=4.6cm, bar width=7pt,
+    ymin=0, ymax=70, ylabel={Per phone-hour}, enlarge x limits=0.14,
+    symbolic x coords={Custom, G-DMAC, MOBIC, Passive, HEED},
+    xtick=data,
+    legend style={at={(0.5,1.03)}, anchor=south, font=\scriptsize, legend columns=2},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={black}]
+\addplot+[fill=blue!55, draw=blue!70!black] coordinates {
+    (Custom,22.61) += (0,2.65) -= (0,2.64)
+    (G-DMAC,25.46) += (0,3.61) -= (0,3.62)
+    (MOBIC,25.21) += (0,3.94) -= (0,3.94)
+    (Passive,22.40) += (0,3.00) -= (0,3.01)
+    (HEED,21.41) += (0,2.75) -= (0,2.76)};
+\addplot+[fill=orange!60, draw=orange!80!black] coordinates {
+    (Custom,4.34) += (0,1.35) -= (0,1.35)
+    (G-DMAC,4.68) += (0,1.82) -= (0,1.82)
+    (MOBIC,7.22) += (0,2.92) -= (0,2.92)
+    (Passive,5.03) += (0,1.72) -= (0,1.73)
+    (HEED,3.96) += (0,1.19) -= (0,1.20)};
+\draw[dashed, thick, black!70] (axis cs:Custom,60) -- (axis cs:HEED,60) node[pos=0.5, below, font=\scriptsize] {uncoordinated probing (60)};
+\legend{Probes $P$, Role changes $\chi$}
+\end{axis}
+\node[font=\small] at (3.6,-0.9) {(c)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.47\textwidth, height=4.6cm,
+    xmin=0, xmax=20, ymin=0, ymax=20,
+    xlabel={Predicted duration (s)}, ylabel={Measured duration (s)},
+    legend style={at={(0.02,0.97)}, anchor=north west, font=\scriptsize},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[only marks, mark=*, mark size=1.6pt, blue!70!black] coordinates {
+    (4.56,5.65) (7.54,8.59) (7.23,7.95) (10.89,13.71) (7.57,8.38)
+    (1.03,1.45) (1.03,1.42) (1.25,1.13) (2.21,2.67)};
+\addplot[only marks, mark=triangle*, mark size=2.2pt, red!70!black] coordinates {
+    (16.84,16.90) (18.71,18.42) (13.46,13.30) (14.47,15.04)
+    (19.08,18.34) (14.12,14.30) (10.64,10.37)};
+\addplot[dashed, black!60, domain=0:20] {x};
+\legend{Checklist, Merkle, $y = x$}
+\end{axis}
+\node[font=\small] at (3.6,-1.2) {(d)};
+\end{tikzpicture}
+\caption{Evaluation results. (a) Mesh versus direct-only collection (mean and 95\% CI, ten seeds). (b) Effect of the store cap. (c) Offline probes and head changes per phone-hour for the five cluster strategies. (d) Measured versus predicted BLE session durations on two smartphones.}
+\label{fig:results}
+\end{figure*}
+
+\subsubsection{Reach of the Mesh}
+Table~\ref{tab:main} and Fig.~\ref{fig:results}(a) compare the mesh with direct-only collection when the boat reaches two of the five shelters. The rescuer was in direct radio contact with 43.7\% of survivors, and direct collection obtained data from 40.3\%. Relaying raised the rescuer's coverage of survivors to 99.0\%, an increase of 58.7 percentage points (pp). The largest increase was among survivors in shelters that the boat never reached (98.3\% versus 12.8\%). The SOS delivery ratio increased from 38.3\% to 93.3\%. Of the 5.6 SOS delivered per run, 5.3 came from a phone other than the originating one; when the boat arrived, each SOS was already stored on 69.1\% of the survivors' phones on average.
+
+\begin{table}[htbp]
+\caption{Mesh Versus Direct-Only Collection (Mean [95\% CI], $n = 10$)}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Metric} & \textbf{Mesh} & \textbf{Direct} & \textbf{Difference} & $\tilde{p}$ \\
+\hline
+$C$ (\%) & 99.0 & 40.3 & +58.7 [52.2, 65.1] & 0.023 \\
+$C_u$ (\%) & 98.3 & 12.8 & +85.6 [79.0, 92.1] & 0.023 \\
+SDR (\%) & 93.3 & 38.3 & +55.0 [37.2, 72.8] & 0.023 \\
+$F_{30}$ (\%) & 44.7 & 40.3 & +4.3 [$-$2.6, 11.3] & 0.602 \\
+Median age (min) & 31.4 & 8.1 & -- & -- \\
+SOS latency (min) & 4.0 & 8.2 & -- & -- \\
+\hline
+\end{tabular}
+\label{tab:main}
+\end{table}
+
+The gain is in reach, not in freshness. Relayed data is carried for some time before it reaches the rescuer, so the newest record per survivor was typically 31.4~min old, compared with 8.1~min for survivors met directly. The proportion of survivors with data no older than 30~min did not differ significantly ($\tilde{p} = 0.602$). When the boat reaches all five shelters, direct collection already reaches 88.7\% of survivors. The mesh still reaches 100\% (+11.3~pp, $\tilde{p} = 0.023$) and delivers every SOS, but direct collection then yields fresher data (82.0\% versus 50.7\% of survivors with data no older than 30~min).
+
+\subsubsection{Storage Cap}
+The effect of the per-phone store cap is shown in Fig.~\ref{fig:results}(b). With a cap of 15 records, phones fill up with the protected latest records of other survivors, so most survivors cannot store their own SOS (1.8 of 6 stored); coverage falls by 51.0~pp and SOS delivery by 83.3~pp (both $\tilde{p} = 0.023$). Between 64 and 512 records no difference was detectable (+0.3~pp, $\tilde{p} = 1.0$). At no more than 3.4~kB per record, 512 records take less than 2~MB.
+
+\subsubsection{Wi-Fi Direct}
+Turning off Wi-Fi Direct reduced coverage from 99.0\% to 59.0\% ($-40.0$~pp, $\tilde{p} = 0.023$) and fresh coverage to 12.7\%. Because the shelters are at least 150~m apart, BLE alone relies entirely on walkers, whereas the longer range of Wi-Fi Direct lets walkers in transit hand data over earlier.
+
+\subsubsection{Reconciliation Mode}
+Table~\ref{tab:sync} compares hybrid reconciliation with checklist-only reconciliation on the same seeds. Hybrid mode transmitted 15.4\% fewer bytes (DRR $= 15.4\%$) but stored 35.9\% fewer records, each of which cost 34.8\% more bytes. In this workload every phone produces a new record every minute, so neighboring stores are hardly ever nearly identical. A Merkle comparison then needs several short round trips before records move, and the 20~s session limit cuts sessions short. Consequently, checklist-only reconciliation delivered fresher data to the rescuer (median age 20.1~min versus 31.4~min). The benefit of the Merkle tree, confirming identical stores with a single exchange, is real but rarely applies at this level of churn.
+
+\begin{table}[htbp]
+\caption{Hybrid Versus Checklist-Only Reconciliation (All Phones, Per Run)}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c}
+\hline
+\textbf{Metric} & \textbf{Hybrid} & \textbf{Checklist} & $\tilde{p}$ \\
+\hline
+Protocol bytes (MB) & 105.6 & 124.9 & 0.023 \\
+Records stored by sync & 22\,056 & 34\,399 & 0.023 \\
+Bytes per stored record $\kappa$ & 4\,876 & 3\,617 & -- \\
+Median age at rescuer (min) & 31.4 & 20.1 & 0.023 \\
+$F_{30}$ (\%) & 44.7 & 77.3 & -- \\
+\hline
+\end{tabular}
+\label{tab:sync}
+\end{table}
+
+\subsubsection{Sensitivity}
+Table~\ref{tab:sens} shows the coverage gain of the mesh over direct-only collection when one parameter is varied at a time. The gain is insensitive to BLE throughput over a fourfold range and to BLE range. It does depend on movement: without walkers, the shelters remain isolated islands and the gain drops to 4.7~pp, while 10\% walkers restore the full benefit. A shorter Wi-Fi Direct range reduces the gain and makes it less stable.
+
+\begin{table}[htbp]
+\caption{Coverage Gain of the Mesh Under Parameter Changes (pp, Mean [95\% CI], $n = 5$; Baseline +60.7)}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l c}
+\hline
+\textbf{Factor} & \textbf{Level} & \textbf{Gain} \\
+\hline
+BLE throughput & 2\,500 / 10\,000 B/s & +60.7 / +59.3 \\
+BLE range & 25 / 60 m & +62.7 / +56.7 \\
+Wi-Fi Direct range & 50 / 120 m & +42.7 / +56.0 \\
+Walker fraction & 0 & +4.7 [$-$0.1, 9.4] \\
+ & 0.1 / 0.4 & +58.7 / +58.7 \\
+Survivors & 15 / 60 & +58.7 / +67.0 \\
+\hline
+\end{tabular}
+\label{tab:sens}
+\end{table}
+
+\subsubsection{Cluster Strategies}
+Table~\ref{tab:strategies} and Fig.~\ref{fig:results}(c) compare the five strategies in the flood scenario. The Friedman test shows significant differences for every metric ($p < 0.001$). Compared with uncoordinated probing, all strategies reduce offline probing by 58--64\%. The HEED-inspired strategy produced the fewest heads, the fewest role changes and the least probing. G-DMAC and the custom weighted score assigned the coordinator role to phones with clearly more battery (+15.4 and +11.2~pp). MOBIC changed roles the most, since walking survivors make relative mobility noisy. Control traffic was the same for all strategies (1\,798 messages per phone-hour). No single strategy is best on every axis; the choice is a trade-off between energy-aware placement (custom, G-DMAC) and stability with frugal probing (HEED-inspired).
+
+\begin{table}[htbp]
+\caption{Cluster Strategies in the Flood Scenario (Mean, $n = 10$)}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l c c c c c}
+\hline
+\textbf{Strategy} & \textbf{Heads} & $\chi$ & $\Delta B$ & $P$ & \textbf{PR (\%)} \\
+\hline
+Custom weighted & 9.16 & 4.34 & +11.2 & 22.6 & 62 \\
+G-DMAC & 10.39 & 4.68 & +15.4 & 25.5 & 58 \\
+MOBIC & 9.57 & 7.22 & +1.7 & 25.2 & 58 \\
+Passive & 8.82 & 5.03 & +1.4 & 22.4 & 63 \\
+HEED-inspired & 8.36 & 3.96 & +6.8 & 21.4 & 64 \\
+\hline
+\end{tabular}
+\label{tab:strategies}
+\end{table}
+
+\subsubsection{Smartphone Link-Model Check}
+Of the 20 synchronization sessions started on the two phones, 16 were completed in both directions. Session sizes ranged from 7 to 90 messages and from 0.4 to 34~kB; nine used checklist and seven Merkle reconciliation. The other four were Merkle sessions on stores of 55--88 records that reached the 20~s session limit and finished on the next contact. Fig.~\ref{fig:results}(d) plots the measured durations against the durations predicted by (\ref{eq:link}) with the simulation parameters, without any fitting. The prediction accounts for 97.7\% of the variance ($R^2 = 0.977$). The median ratio $\rho$ was 1.07 (range 0.90--1.40): 1.21 for checklist and 0.99 for Merkle sessions. With $o$ held at 80~ms, the best-fitting throughput is 4\,819~B/s, within 4\% of the simulated value and within the range of the sensitivity analysis. A free two-parameter fit yielded a negative per-message overhead, which is physically impossible. We therefore claim only the total-duration agreement, not separate values of $r$ and $o$.
+
+\subsection{Threats to Validity}
+The simulation uses a unit-disc radio model without walls, water, interference or contention, and assumes that every phone stays on and running during the whole scenario. Battery level is used only as an input to head selection; energy consumption, transmission range and packet delivery under obstruction were not measured. The smartphone check covers one pair of phones at one distance over BLE, and Wi-Fi Direct throughput and link setup times are still modeled values. Therefore, the results are functional comparisons under the stated assumptions, not field measurements.

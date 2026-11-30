@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.security.SosEventTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-09T13:27:53" hostname="DESKTOP-OOCERED" time="0.458">
+  <properties/>
+  <testcase name="progressiveQueryIsBoundedStableAndChecksRevocation" classname="org.mrbean.engine.security.SosEventTest" time="0.184"/>
+  <testcase name="createIsEncryptedAndOriginCloses" classname="org.mrbean.engine.security.SosEventTest" time="0.024"/>
+  <testcase name="closureBeforeCreationAndRestartCannotReopenAndDuplicatesAreSafe" classname="org.mrbean.engine.security.SosEventTest" time="0.069"/>
+  <testcase name="queryDeadlineDoesNotExpireCredential" classname="org.mrbean.engine.security.SosEventTest" time="0.037"/>
+  <testcase name="validRescuerClosesButWrongIssuerAndReplayFail" classname="org.mrbean.engine.security.SosEventTest" time="0.068"/>
+  <testcase name="unrelatedSurvivorCannotClose" classname="org.mrbean.engine.security.SosEventTest" time="0.012"/>
+  <testcase name="protectedSaturationCannotAcknowledgeClosureOrPruneCreation" classname="org.mrbean.engine.security.SosEventTest" time="0.054"/>
+  <testcase name="mutationIsRejected" classname="org.mrbean.engine.security.SosEventTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

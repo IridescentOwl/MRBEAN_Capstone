@@ -1,0 +1,14 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'org.mrbean.engine'
+    compileSdk 35
+    defaultConfig { minSdk 23 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    // Phase 11: -Pmrbean.sim.out=FOLDER enables SimulationReportTest (host-only evaluation; never in the APK).
+    testOptions { unitTests.all { systemProperty 'mrbean.sim.out', (project.findProperty('mrbean.sim.out') ?: ''); maxHeapSize = '6g'; systemProperty 'mrbean.sim.threads', (project.findProperty('mrbean.sim.threads') ?: '6') } }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.xerial:sqlite-jdbc:3.46.1.0'
+    testRuntimeOnly 'org.slf4j:slf4j-nop:2.0.16'
+}

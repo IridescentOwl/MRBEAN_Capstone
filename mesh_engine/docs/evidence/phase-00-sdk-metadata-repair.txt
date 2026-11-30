@@ -1,0 +1,2 @@
+build-tools;35.0.0: 57 MB from https://dl.google.com/android/repository/build-tools_r35_windows.zip
+build-tools;35.0.0: verified and installed

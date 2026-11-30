@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG/TEST_ONLY: the Phase 10 laptop lab ingest endpoint uses plain HTTP on a local network.
+     Envelopes stay encrypted and receipts/health proofs are signed, so this exposes metadata only.
+     Release builds do not include this file and keep Android's default cleartext block. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

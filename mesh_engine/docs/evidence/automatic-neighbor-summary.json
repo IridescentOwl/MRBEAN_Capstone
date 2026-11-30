@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-10",
+  "version": "0.10.0-auto-neighbor-sos-lab",
+  "status": "READY_FOR_USER_CHECK",
+  "tests": 101,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "org.mrbean.engine.cluster.ClusterTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.MeshEngineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sampling.SamplingTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.NeighborSosAlertsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.RescuerEncounterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SecurityTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.security.SosEventTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.storage.RepositoryTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.PersistentSyncTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.sync.SyncTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.AutomaticWifiContactsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.SocketFramesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.mrbean.engine.transport.TransportTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "debug_lint_errors": 0,
+  "debug_lint_warnings": 45,
+  "lint_ids": [
+    "GradleDependency",
+    "SetTextI18n"
+  ],
+  "documented_controls": 49,
+  "artifacts": {
+    "apk": {
+      "path": "artifacts\\mrbean-foundations-debug.apk",
+      "sha256": "ff6b9717a0a3c5900a0d420cde4e412d2e79d3b3faeb0862c388f50b2af838b6"
+    },
+    "aar": {
+      "path": "engine\\build\\outputs\\aar\\engine-debug.aar",
+      "sha256": "2452980f679eca40a55f8241fb8add79f3ce3876a998669c761ddb6f971718e6"
+    }
+  },
+  "release_static_build_and_lab_asset_exclusion": "PASS",
+  "debug_signature_private_key_and_jdbc_exclusion": "PASS",
+  "new_phone_tests": "NOT_RUN",
+  "prior_user_report": "Previous build manual Wi-Fi connects; different head IDs on two phones",
+  "git": "Working tree uncommitted; existing environment index.lock denial"
+}

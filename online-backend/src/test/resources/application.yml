@@ -1,0 +1,25 @@
+# Test configuration: replaces src/main/resources/application.yml on the test classpath.
+# MongoDB is a throw-away embedded instance (flapdoodle); no URI so the embedded host/port are used.
+spring:
+  application:
+    name: mrbean-backend-test
+  data:
+    mongodb:
+      database: mrbean-test
+      auto-index-creation: true
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.14
+jwt:
+  secret: test-only-secret-key-that-is-long-enough-for-hs256-signing
+  expiration: 3600000
+mrbean:
+  # keys-dir is generated per test run (IntegrationTestBase); upload token on, to test the header.
+  upload-token: test-upload-token
+  public-url: http://test.invalid:8080/mrbean
+logging:
+  level:
+    org.mongodb.driver: warn
+    de.flapdoodle: warn

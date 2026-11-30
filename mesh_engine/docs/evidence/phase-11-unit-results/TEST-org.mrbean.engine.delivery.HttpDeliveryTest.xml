@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.mrbean.engine.delivery.HttpDeliveryTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:24:34" hostname="DESKTOP-OOCERED" time="1.311">
+  <properties/>
+  <testcase name="lostResponseRetriesSameIdsToOneStoredItemAndStableReceipt" classname="org.mrbean.engine.delivery.HttpDeliveryTest" time="0.6"/>
+  <testcase name="partialBatchAcceptanceKeepsRejectedItemPendingAndCountsAttempt" classname="org.mrbean.engine.delivery.HttpDeliveryTest" time="0.148"/>
+  <testcase name="staleGatewayStopsBeforeUploadAndReceiptsPropagateToReplicas" classname="org.mrbean.engine.delivery.HttpDeliveryTest" time="0.151"/>
+  <testcase name="sosUploadedFirstAndBackendAcceptanceDoesNotCloseIt" classname="org.mrbean.engine.delivery.HttpDeliveryTest" time="0.304"/>
+  <testcase name="probeAcceptsOnlySignedMrbeanHealthAndClassifiesFailures" classname="org.mrbean.engine.delivery.HttpDeliveryTest" time="0.036"/>
+  <testcase name="forgedReceiptNeverRetiresWorkAndAuthRejectionIsDistinct" classname="org.mrbean.engine.delivery.HttpDeliveryTest" time="0.071"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

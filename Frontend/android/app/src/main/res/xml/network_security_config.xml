@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEMO ONLY: plain HTTP to the MRBEAN laptop server on the local network. Records stay encrypted and signed,
+     health replies and receipts are signed, grants are sealed to the phone; only the upload token and login
+     traffic are visible. Use HTTPS (and remove cleartextTrafficPermitted) for any real deployment. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

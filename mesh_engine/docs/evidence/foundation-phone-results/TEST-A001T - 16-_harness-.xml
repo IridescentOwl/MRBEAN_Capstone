@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="org.mrbean.harness.HarnessLifecycleTest" tests="4" failures="0" errors="0" skipped="0" time="4.445" timestamp="2026-10-09T10:25:14" hostname="localhost">
+  <properties>
+    <property name="device" value="A001T - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":harness" />
+  </properties>
+  <testcase name="buttonsAndStartupProfiles" classname="org.mrbean.harness.HarnessLifecycleTest" time="1.599" />
+  <testcase name="configurationCannotChangeWhileRunning" classname="org.mrbean.harness.HarnessLifecycleTest" time="0.89" />
+  <testcase name="sqliteRestartAndFailureKeepCountersAndRetainedRecords" classname="org.mrbean.harness.NativeFoundationTest" time="0.189" />
+  <testcase name="androidKeystoreSignOaepAndGcmInteroperateWithEnvelope" classname="org.mrbean.harness.NativeFoundationTest" time="0.407" />
+</testsuite>
