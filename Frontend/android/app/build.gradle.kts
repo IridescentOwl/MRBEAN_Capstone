@@ -24,8 +24,7 @@ android {
         applicationId = "com.example.mrbean_disaster_management"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        // The mesh engine library needs API 23 (Android 6.0).
-        minSdk = maxOf(23, flutter.minSdkVersion)
+        minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -42,11 +41,4 @@ android {
 
 flutter {
     source = "../.."
-}
-
-// Mesh engine + on-phone account manager, copied into app/libs by mesh_engine/scripts/export-for-flutter.ps1.
-// org.json (used by the account manager) is part of Android itself.
-dependencies {
-    implementation(files("libs/mrbean-engine.aar"))
-    implementation(files("libs/mrbean-client.jar"))
 }
