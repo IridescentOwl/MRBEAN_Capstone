@@ -29,15 +29,19 @@ public final class MainActivity extends Activity {
     private TextView securityStatus;
     private TextView nativeStatus;
     private final ExecutorService importWorker=Executors.newSingleThreadExecutor();
+    private final ExecutorService backendWorker=Executors.newSingleThreadExecutor();
+    private org.mrbean.engine.MeshApi meshApi;
+    private TextView backendStatus;
     private static final int GRANT_IMPORT=201, RECORD_IMPORT=202;
     private HarnessApplication app() { return (HarnessApplication) getApplication(); }
     @Override public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        meshApi=new org.mrbean.engine.MeshApi(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         int padding = (int) (20 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, padding + 24, padding, padding + 24);
-        TextView heading = new TextView(this); heading.setText("MRBEAN engine · 0.11 Merkle / delivery / strategies lab"); heading.setTextSize(24); content.addView(heading);
+        TextView heading = new TextView(this); heading.setText("MRBEAN engine · 0.12 online backend integration lab"); heading.setTextSize(24); content.addView(heading);
         status = new TextView(this); status.setTextSize(17); content.addView(status);
         start = button(content, "Start engine", () -> request(true));
         stop = button(content, "Stop engine", () -> request(false));
@@ -78,15 +82,13 @@ public final class MainActivity extends Activity {
             if(!NativeEngineService.running) { nativeStatus.setText("Start native service first."); return; }
             startService(new Intent(this,NativeEngineService.class).setAction(NativeEngineService.SYNC)); nativeStatus.setText("Debug sync requested; inspect progress in 2 s. This is not routine timer evidence.");
         });
-        TextView sosHeading=new TextView(this); sosHeading.setText("Phase 6 - SOS / TEST_ONLY authority"); sosHeading.setTextSize(20); content.addView(sosHeading);
-        EditText helpText=new EditText(this); helpText.setHint("Help text (max 128 characters)"); helpText.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(128)}); content.addView(helpText);
+        TextView sosHeading=new TextView(this); sosHeading.setText("Phase 6 - SOS (location only, no open/close)"); sosHeading.setTextSize(20); content.addView(sosHeading);
         button(content,"Create SOS with current real observation",()->{
             if(!NativeEngineService.running) { nativeStatus.setText("Start native service first."); return; }
-            startService(new Intent(this,NativeEngineService.class).setAction(NativeEngineService.SOS).putExtra("help",helpText.getText().toString())); nativeStatus.setText("SOS requested; inspect native service for durable result.");
+            NativeEngineService.sos(this); nativeStatus.setText("SOS requested; direct neighbors get "+org.mrbean.engine.security.NeighborSosAlerts.ALERTS+" alerts, "+org.mrbean.engine.security.NeighborSosAlerts.ALERT_INTERVAL_MS/1000+" s apart. Inspect native service for the durable result.");
         });
         button(content,"Inspect direct-neighbor SOS alerts",()->security(DebugSecurity.Action.INSPECT_NEIGHBOR_SOS,null));
-        button(content,"Inspect SOS states / closure assertions",()->security(DebugSecurity.Action.INSPECT_SOS,null));
-        button(content,"Close selected SOS as origin or lab rescuer",()->security(DebugSecurity.Action.CLOSE_SOS,null));
+        button(content,"Inspect SOS events / alerts sent",()->{ security(DebugSecurity.Action.INSPECT_SOS,null); nativeStatus.setText(NativeEngineService.sosAlertDiagnostics); });
         button(content,"Begin authorized rescuer collection (8 items)",()->security(DebugSecurity.Action.BEGIN_QUERY,null));
         button(content,"Next authorized rescuer collection page",()->security(DebugSecurity.Action.NEXT_QUERY,null));
         TextView wifiHeading=new TextView(this); wifiHeading.setText("Phase 7 - Wi-Fi Direct / explicit contact"); wifiHeading.setTextSize(20); content.addView(wifiHeading);
@@ -113,6 +115,29 @@ public final class MainActivity extends Activity {
         button(content,"DEBUG clear lab ingest endpoint",()->security(DebugSecurity.Action.CLEAR_INGEST,null));
         button(content,"Inspect probes / gateway / upload",()->nativeStatus.setText(NativeEngineService.deliveryDiagnostics()+"\n"+NativeEngineService.clusterDiagnostics));
         button(content,"Inspect delivery queue / receipts",()->security(DebugSecurity.Action.INSPECT_DELIVERY,null));
+        TextView backendHeading=new TextView(this); backendHeading.setText("Phase 12 - Online backend (real MRBEAN server)"); backendHeading.setTextSize(20); content.addView(backendHeading);
+        EditText serverRoot=field(content,"Server root: http://LAPTOP-IP:8080 (no /mrbean)");
+        EditText accountName=field(content,"Full name (register only)");
+        EditText accountEmail=field(content,"Email (register, or log in with it)");
+        EditText accountPhone=field(content,"Phone number (register, or log in with it)");
+        EditText accountPassword=field(content,"Password (8+ characters)"); accountPassword.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        button(content,"Save server address",()->{
+            String url=serverRoot.getText().toString().trim();
+            if(!url.matches("https?://[A-Za-z0-9.:\\[\\]_-]{1,200}")) { backendStatus.setText("SERVER_URL_INVALID: use http://LAPTOP-IP:8080"); return; }
+            new BackendBridge.PreferencesSession(this).put(BackendBridge.SERVER,url); backendStatus.setText("Saved server "+url+". Now register or log in.");
+        });
+        button(content,"Register account (links this phone, sets automatic upload)",()->account(manager->manager.register(new org.json.JSONObject().put("fullName",accountName.getText().toString().trim()).put("email",accountEmail.getText().toString().trim()).put("phoneNumber",accountPhone.getText().toString().trim()).put("password",accountPassword.getText().toString()).toString())));
+        button(content,"Log in (email, or phone if email empty, + password)",()->{ String email=accountEmail.getText().toString().trim(); String identifier=email.isEmpty()?accountPhone.getText().toString().trim():email; account(manager->manager.login(identifier,accountPassword.getText().toString())); });
+        button(content,"Refresh role from server (RESCUER gets offline key)",()->account(org.mrbean.client.AccountManager::refresh));
+        button(content,"Show session stored on this phone",()->account(org.mrbean.client.AccountManager::sessionJson));
+        button(content,"Show engine status (MeshApi)",()->meshApi.status(this::showBackend));
+        button(content,"Show this phone's engine identity (public keys)",()->meshApi.identity(this::showBackend));
+        button(content,"Rescuer offline: decrypt everything on this phone",()->meshApi.rescuerSnapshot(this::showBackend));
+        button(content,"Rescuer online: server SOS queue",()->account(manager->manager.rescuer("sos")));
+        button(content,"Rescuer online: server survivors",()->account(manager->manager.rescuer("survivors")));
+        button(content,"Rescuer online: server stats",()->account(manager->manager.rescuer("stats")));
+        button(content,"Log out (automatic upload keeps running)",()->account(manager->manager.logout(false)));
+        backendStatus=new TextView(this); backendStatus.setTextIsSelectable(true); backendStatus.setText("Save the server address, then register (first time) or log in. Upload then runs on its own whenever this phone reaches the server."); content.addView(backendStatus);
         TextView strategyHeading=new TextView(this); strategyHeading.setText("Phase 11 - Cluster strategy comparison"); strategyHeading.setTextSize(20); content.addView(strategyHeading);
         EditText strategyIndex=new EditText(this); strategyIndex.setInputType(android.text.InputType.TYPE_CLASS_NUMBER); strategyIndex.setHint("0 Custom, 1 G-DMAC, 2 MOBIC, 3 Passive, 4 HEED-inspired"); content.addView(strategyIndex);
         button(content,"DEBUG select cluster strategy (restart service to apply)",()->security(DebugSecurity.Action.SET_STRATEGY,strategyIndex.getText().toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
@@ -150,13 +175,33 @@ public final class MainActivity extends Activity {
                 try(java.io.FileOutputStream out=new java.io.FileOutputStream(file)) { out.write((snapshot+repo.diagnostics()).getBytes(java.nio.charset.StandardCharsets.UTF_8)); } return file.getAbsolutePath();
             },(path,error)->runOnUiThread(()->{ if(!isDestroyed()) nativeStatus.setText(error==null?"Metadata-only export: "+path:error); }));
         });
-        securityStatus=new TextView(this); securityStatus.setTextIsSelectable(true); securityStatus.setText("SOS: creates a persistent encrypted emergency request. Direct neighbors see an alert; private help/location require authorized read. Close only after the request is resolved.\nNo lab operation yet. Default survivor has no recipient private key.\nReal G1/issuer integration is OPEN."); content.addView(securityStatus);
+        securityStatus=new TextView(this); securityStatus.setTextIsSelectable(true); securityStatus.setText("SOS: one encrypted record with the current location and battery (no text, no open/close). It spreads to the whole mesh; direct neighbors are alerted a fixed number of times. Location requires authorized read.\nNo lab operation yet. Default survivor has no recipient private key.\nReal G1/issuer integration is OPEN."); content.addView(securityStatus);
         TextView limits = new TextView(this);
         limits.setText("Phase 1 fixtures use a separate database. Native sampling collects REAL battery/location encrypted to the TEST_ONLY lab recipient.\nStart engine tests lifecycle; Start native sampling service enables real collection.\nProcess restart defaults to DEBUG and STOPPED. Stop native service before changing profile.");
         content.addView(limits);
         ScrollView scroll = new ScrollView(this); scroll.setFillViewport(true); scroll.addView(content); setContentView(scroll); render();
     }
     private void wifiCommand(String action,String address) { if(!NativeEngineService.running) { nativeStatus.setText("Start native service first."); return; } startService(new Intent(this,NativeEngineService.class).setAction(action).putExtra("address",address)); nativeStatus.setText("Wi-Fi action requested; inspect peers for actual outcome."); }
+    private interface BackendWork { String run(org.mrbean.client.AccountManager manager) throws Exception; }
+    /** Phase 12: AccountManager calls block on network and engine, so they run on their own worker thread. */
+    private void account(BackendWork work) {
+        backendStatus.setText("Working...");
+        backendWorker.execute(()->{
+            String text;
+            try { text=pretty(work.run(BackendBridge.accounts(this,meshApi))); }
+            catch(org.mrbean.client.AccountManager.AccountException failure) { text="Error "+failure.code+(failure.status>0?" (HTTP "+failure.status+")":"")+": "+failure.getMessage(); }
+            catch(IllegalStateException notConfigured) { text="Save the server address first ("+notConfigured.getMessage()+")"; }
+            catch(Exception failure) { text="Error "+failure.getClass().getSimpleName(); }
+            final String shown=text; runOnUiThread(()->{ if(!isFinishing()&&!isDestroyed()) backendStatus.setText(shown); });
+        });
+    }
+    /** Authorized plaintext (rescuer snapshot) is shown only on screen, never logged or exported. */
+    private void showBackend(String json,String error) { final String shown=error==null?pretty(json):"Error "+error; runOnUiThread(()->{ if(!isFinishing()&&!isDestroyed()) backendStatus.setText(shown); }); }
+    private static String pretty(String json) {
+        if(json==null) return "null";
+        try { return json.trim().startsWith("[")?new org.json.JSONArray(json).toString(2):new org.json.JSONObject(json).toString(2); } catch(org.json.JSONException notJson) { return json; }
+    }
+    private EditText field(LinearLayout parent,String hint) { EditText field=new EditText(this); field.setHint(hint); field.setSingleLine(true); parent.addView(field); return field; }
     private Button button(LinearLayout parent, String title, Runnable action) {
         Button button = new Button(this); button.setText(title); button.setOnClickListener(view -> action.run()); parent.addView(button); return button;
     }
@@ -235,5 +280,5 @@ public final class MainActivity extends Activity {
             finally { if(bytes!=null) java.util.Arrays.fill(bytes,(byte)0); }
         });
     }
-    @Override protected void onDestroy() { importWorker.shutdown(); super.onDestroy(); }
+    @Override protected void onDestroy() { importWorker.shutdown(); backendWorker.shutdown(); super.onDestroy(); }
 }

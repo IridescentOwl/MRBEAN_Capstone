@@ -23,6 +23,12 @@ public class RepositoryTest {
         String generation=source.generation; repo.close(); repo=open(); source=repo.localSource("sourceA","fixture-key");
         assertEquals(generation,source.generation); assertEquals(12,repo.counter(source)); assertTrue(generate(Envelope.Kind.ROUTINE).durable()); assertEquals(13,repo.counter(source));
     }
+    /** Integration E3: the default cap no longer drops other survivors' records in groups larger than 15. */
+    @Test public void defaultCapKeepsAFortyPhoneGroup() {
+        assertEquals(512,RecordRepository.DEFAULT_RECORD_CAP);
+        for(int n=0;n<40;n++) assertEquals(RecordRepository.Outcome.STORED,repo.insert(record(new SourceStream("peer"+n,"fixture-peer"+n,"g"),1)).outcome);
+        assertEquals(40,repo.count()); assertTrue(repo.diagnostics().contains("cap=512"));
+    }
     @Test public void duplicatesAndConflictsAreDifferent() {
         Envelope r=record(source,1); assertTrue(repo.insert(r).durable()); assertEquals(RecordRepository.Outcome.DUPLICATE,repo.insert(r).outcome); assertEquals(1,repo.count());
         Envelope changed=Envelope.synthetic(source,1,Envelope.Kind.ROUTINE,"changed"); assertEquals(RecordRepository.Outcome.CONFLICT,repo.insert(changed).outcome); assertEquals(1,repo.conflictCount()); assertEquals(r.contentHash(),repo.find(r.id()).contentHash());

@@ -5,14 +5,23 @@ import android.content.pm.PackageManager;
 import android.location.*;
 import android.os.*;
 import java.util.List;
-/** Cache-first location; bounded network-provider refresh (300 s / 10 s). No GPS force or fake fix. */
+/** Cache-first location; bounded network-provider refresh (300 s / 10 s). Integration E4: in a blackout the network
+ * provider usually has no Wi-Fi/cell data, so the same 300 s round also asks GPS for at most 60 s, stopping at the first
+ * fix of <= 100 m (requires fine permission). Never a fake fix. */
 public final class AndroidSampler implements AutoCloseable {
     private final Context context; private final Handler handler; private final LocationManager manager;
-    private Observation.Fix cached; private long nextRefresh; private boolean listening,closed;
-    private final Runnable timeout=this::cancelRefresh;
+    public static final long GPS_WINDOW=60000; public static final float GPS_GOOD_METERS=100f;
+    private Observation.Fix cached; private long nextRefresh; private boolean listening,gpsListening,closed;
+    private final Runnable timeout=this::cancelNetwork,gpsTimeout=this::cancelGps;
     private final LocationListener listener=new LocationListener() {
-        @Override public void onLocationChanged(Location location) { accept(location); cancelRefresh(); }
-        @Override public void onProviderDisabled(String provider) { cancelRefresh(); }
+        @Override public void onLocationChanged(Location location) { accept(location); cancelNetwork(); if(good(location)) cancelGps(); }
+        @Override public void onProviderDisabled(String provider) { cancelNetwork(); }
+        @Override public void onProviderEnabled(String provider) { }
+        @Override public void onStatusChanged(String provider,int status,Bundle extras) { }
+    };
+    private final LocationListener gpsListener=new LocationListener() {
+        @Override public void onLocationChanged(Location location) { accept(location); if(good(location)) cancelGps(); }
+        @Override public void onProviderDisabled(String provider) { cancelGps(); }
         @Override public void onProviderEnabled(String provider) { }
         @Override public void onStatusChanged(String provider,int status,Bundle extras) { }
     };
@@ -28,8 +37,11 @@ public final class AndroidSampler implements AutoCloseable {
             List<String> providers=manager.getProviders(true);
             for(String provider:providers) accept(manager.getLastKnownLocation(provider));
             state=cached==null?"UNAVAILABLE":"CACHED";
-            if(now>=nextRefresh&&!listening&&providers.contains(LocationManager.NETWORK_PROVIDER)) {
-                nextRefresh=now+300000; listening=true; manager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,0,0,listener,handler.getLooper()); handler.postDelayed(timeout,10000);
+            boolean network=providers.contains(LocationManager.NETWORK_PROVIDER),gps=providers.contains(LocationManager.GPS_PROVIDER)&&context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED;
+            if(now>=nextRefresh&&!listening&&!gpsListening&&(network||gps)) {
+                nextRefresh=now+300000;
+                if(network) { listening=true; manager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,0,0,listener,handler.getLooper()); handler.postDelayed(timeout,10000); }
+                if(gps) { gpsListening=true; manager.requestLocationUpdates(LocationManager.GPS_PROVIDER,0,0,gpsListener,handler.getLooper()); handler.postDelayed(gpsTimeout,GPS_WINDOW); }
             }
         } catch(SecurityException denied) { state="PERMISSION_DENIED"; cancelRefresh(); }
         catch(RuntimeException unavailable) { state=cached==null?"UNAVAILABLE":"CACHED"; cancelRefresh(); }
@@ -41,6 +53,9 @@ public final class AndroidSampler implements AutoCloseable {
         if(location==null||!location.hasAccuracy()) return;
         try { Observation.Fix fix=new Observation.Fix(location.getLatitude(),location.getLongitude(),location.getAccuracy(),location.getTime(),location.getElapsedRealtimeNanos()/1000000); if(fix.elapsedMillis<=SystemClock.elapsedRealtime()&&(cached==null||fix.elapsedMillis>cached.elapsedMillis)) cached=fix; } catch(IllegalArgumentException ignored) { }
     }
-    private void cancelRefresh() { handler.removeCallbacks(timeout); if(listening&&manager!=null) { listening=false; try { manager.removeUpdates(listener); } catch(RuntimeException ignored) { } } }
+    private static boolean good(Location location) { return location!=null&&location.hasAccuracy()&&location.getAccuracy()<=GPS_GOOD_METERS; }
+    private void cancelRefresh() { cancelNetwork(); cancelGps(); }
+    private void cancelNetwork() { handler.removeCallbacks(timeout); if(listening&&manager!=null) { listening=false; try { manager.removeUpdates(listener); } catch(RuntimeException ignored) { } } }
+    private void cancelGps() { handler.removeCallbacks(gpsTimeout); if(gpsListening&&manager!=null) { gpsListening=false; try { manager.removeUpdates(gpsListener); } catch(RuntimeException ignored) { } } }
     @Override public void close() { closed=true; cancelRefresh(); }
 }

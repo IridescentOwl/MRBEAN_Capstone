@@ -101,6 +101,29 @@ public class SecurityTest {
         Envelope another=Crypto.seal(source,1,record.kind,PRIVATE,signer,origin.getPublic(),recipient.getPublic());
         assertEquals(record.id(),another.id()); assertNotEquals(record.contentHash(),another.contentHash()); assertArrayEquals(PRIVATE,Crypto.open(another,recipient.getPrivate(),recipient.getPublic()));
     }
+    // Integration E2 / E5 (2026-10-24): server-issued grants travel sealed to the rescuer phone; structured rescuer pages.
+    @Test public void sealedGrantOpensOnlyOnItsPhoneForItsDeviceKey() throws Exception {
+        String deviceId=Crypto.fingerprint(device.getPublic()); byte[] bundle=grant(),box=RescuerVault.sealGrant(origin.getPublic(),deviceId,bundle);
+        assertTrue(RescuerVault.isSealedGrant(box)); assertFalse(RescuerVault.isSealedGrant(bundle)); assertFalse(contains(box,recipient.getPrivate().getEncoded()));
+        byte[] opened=Crypto.openSealed(origin.getPrivate(),origin.getPublic(),RescuerVault.grantContext(deviceId),box); assertArrayEquals(bundle,opened);
+        vault.importGrant(opened); assertArrayEquals(PRIVATE,read(vault,record));
+        assertThrows(GeneralSecurityException.class,()->Crypto.openSealed(foreign.getPrivate(),foreign.getPublic(),RescuerVault.grantContext(deviceId),box));
+        assertThrows(GeneralSecurityException.class,()->Crypto.openSealed(origin.getPrivate(),origin.getPublic(),RescuerVault.grantContext(Crypto.fingerprint(foreign.getPublic())),box));
+        byte[] tampered=box.clone(); tampered[tampered.length-1]^=1; assertThrows(GeneralSecurityException.class,()->Crypto.openSealed(origin.getPrivate(),origin.getPublic(),RescuerVault.grantContext(deviceId),tampered));
+    }
+    @Test public void structuredRescuerPageCarriesSosEventAndPlaintext() throws Exception {
+        RecordRepository repo=new RecordRepository(JdbcDatabase.memory(),r->SosEvent.validate(r,recipient.getPublic()));
+        try {
+            Envelope sos=SosEvent.create(source,2,"{\"batteryPercent\":12}".getBytes(java.nio.charset.StandardCharsets.UTF_8),signer,origin.getPublic(),recipient.getPublic());
+            assertTrue(repo.insert(record).durable()); assertTrue(repo.insert(sos).durable());
+            RescuerQuery query=new RescuerQuery(); assertThrows(GeneralSecurityException.class,()->query.begin(repo,vault,elapsed));
+            vault.importGrant(grant()); query.begin(repo,vault,elapsed); RescuerQuery.Page page=query.nextItems(repo,vault,elapsed);
+            assertTrue(page.finished()); assertEquals(2,page.total); RescuerQuery.Item first=page.items.get(0),second=page.items.get(1);
+            assertTrue(first.sos); assertEquals(sos.id(),first.eventId); assertEquals("{\"batteryPercent\":12}",first.plaintext); assertEquals("IMPORTANT",first.kind);
+            assertFalse(second.sos); assertNull(second.eventId); assertEquals(new String(PRIVATE,java.nio.charset.StandardCharsets.UTF_8),second.plaintext); assertEquals(source.fingerprint,second.sourceFingerprint); assertEquals(1,second.sequence);
+        } finally { repo.close(); }
+    }
+    private static boolean contains(byte[] haystack,byte[] needle) { outer: for(int i=0;i+needle.length<=haystack.length;i++) { for(int j=0;j<needle.length;j++) if(haystack[i+j]!=needle[j]) continue outer; return true; } return false; }
     private static final class FileStore implements RescuerVault.Store {
         private final Path path; FileStore(Path path) { this.path=path; }
         public byte[] read() throws IOException { return Files.exists(path)?Files.readAllBytes(path):null; }

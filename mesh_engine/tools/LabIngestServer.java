@@ -67,7 +67,7 @@ public final class LabIngestServer {
     private byte[] item(byte[] bytes) {
         String id="0000000000000000000000000000000000000000000000000000000000000000",hash=id;
         try {
-            Envelope record=EnvelopeCodec.decode(bytes); id=record.id(); hash=record.contentHash(); SosEvent.validate(record,issuer,recipient);
+            Envelope record=EnvelopeCodec.decode(bytes); id=record.id(); hash=record.contentHash(); SosEvent.validate(record,recipient);
             Path saved=store.resolve("records").resolve(id+".bin"),receiptFile=store.resolve("receipts").resolve(id+".bin");
             if(Files.exists(saved)) {
                 if(!Bytes.hash(Files.readAllBytes(saved)).equals(hash)) return answer(id,hash,1,"CONFLICT",new byte[0]);

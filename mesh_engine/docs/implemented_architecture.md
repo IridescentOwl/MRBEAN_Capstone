@@ -1,5 +1,7 @@
 # MRBEAN native Android mesh engine — implemented architecture
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 Version: as built in `0.11.0-merkle-delivery-strategies-lab` · Document date: 2026-10-14
 Counterpart of: `MRBEAN_Base_Architecture_Specification.md` v1.0 (2026-10-08, copy in `docs/references/`)
 Audience: anyone auditing what was actually built against the specification, including reviewers of the research paper ([evaluation/evaluation.md](evaluation/evaluation.md)).
@@ -67,14 +69,16 @@ The harness is a test console (58 buttons/actions), not a production frontend. E
 
 | ID | Topic | State | As implemented meanwhile |
 |---|---|---|---|
-| G1 | Recipient/key provisioning model | **OPEN** | Single lab recipient key pair; public part in debug assets; private part only in desktop `.tooling/lab-authority` and inside device-bound grants issued to lab rescuers. Profile `TEST_ONLY_RSA_AES_V1`. Release build contains no lab assets |
+| G1 | Recipient/key provisioning model | **CONFIRMED 2026-10-24 (least change)** | Single recipient key pair kept; public part in app assets; private part on the online server (`MRBEAN_KEY_DIR`) and inside device-bound grants, which the server seals to the rescuer phone's origin key ([system-architecture.md](system-architecture.md) §4). Profile `TEST_ONLY_RSA_AES_V1`. Harness release build contains no lab assets |
 | G2 | Head also coordinates probes | **CONFIRMED** (user, 2026-10-09) | `ClusterController.leading()` = probe coordinator; gateway independent |
-| G3 | Global cap, saturation, closure-evidence retention | **OPEN** (evidence supplied) | Default cap 15 records / 131 072 B / 8 192 B per record; DEBUG control 15–512; simulation: 15 blocks most survivors' own SOS at 30 survivors, 64 ≈ 512; recommendation 512 awaiting user. Closures never compacted |
+| G3 | Global cap, saturation, closure-evidence retention | **ASSUMED 2026-10-24** (evidence-backed; owner may override) | Default cap **512 records / 4 MiB** / 8 192 B per record (was 15 / 131 072 B); DEBUG control 15–512; simulation: 15 blocks most survivors' own SOS at 30 survivors, 64 ≈ 512. Closures never compacted |
 | G4 | Reopen / concurrent SOS changes | **OPEN** | New help request = new event ID; any verified closure makes the event CLOSED; all closure assertions retained and counted |
 | G5 | Earlier follower delegation | **CONFIRMED** baseline | Ten failures, then pause only under fresh accepted current-head coverage |
 | I1 | Repository/devices | Resolved | This repository; devices listed above |
-| I2 | Credential issuer / trust root | **OPEN** | Lab issuer key pinned from debug assets |
-| I3 | MRBEAN backend contract | **OPEN** | Lab HTTP contract and laptop server (`LabIngestServer`); real endpoint NOT RUN |
+| I2 | Credential issuer / trust root | **CONFIRMED 2026-10-24** | The online server is the issuer (same pinned issuer key, private half on the server) |
+| I3 | MRBEAN backend contract | **CONFIRMED 2026-10-24** | Real backend implements the lab HTTP contract unchanged (§8.2); `LabIngestServer` stays the reference; real endpoint NOT RUN yet |
+
+**Integration batch (2026-10-24), E1–E8.** Typed `MeshApi`, sealed grants, cap 512, bounded GPS refresh, structured rescuer pages, `MeshApplication`, service helpers and status fields, and the server core jar. See [integration-plan.md](integration-plan.md) and [engine-api.md](engine-api.md). These change §5.3, §8.4 and §9 below where noted. Phone checks (V4) are not run yet.
 
 Decision register with all delegated defaults: [decisions.md](decisions.md).
 
@@ -318,7 +322,7 @@ Body 41 carries one of the origin's own SOS records (creation or closure); the r
 | sync progress, gateway status, diagnostics export | static diagnostic strings on `NativeEngineService`; metadata exports; metrics CSV | PARTIAL (no typed event stream) |
 | no `isRescuer=true` input | No role flag exists; authorization from the vault only | IMPLEMENTED |
 
-A production-grade typed API for an external frontend (I/O contract "Frontend I/O") remains **OPEN**.
+~~A production-grade typed API for an external frontend remains OPEN.~~ **Closed 2026-10-24:** `MeshApi` provides start/stop, identity, server configuration, sealed grant import, status, SOS create/close and the structured rescuer snapshot, all allowed in NORMAL ([engine-api.md](engine-api.md)).
 
 ## 9. Configuration baseline
 
@@ -328,7 +332,7 @@ A production-grade typed API for an external frontend (I/O contract "Frontend I/
 |---|---|---|---|
 | Observation interval / history | 60 s / 10 | 60 s / 10 | XML + `ObservationClock`, `RecordRepository` |
 | Routine diffusion | 120–180 s random | 120–180 s random | `DiffusionScheduler` |
-| Location refresh / timeout | 300 s / 10 s | 300 s / 10 s (network provider) | `AndroidSampler` |
+| Location refresh / timeout | 300 s / 10 s | 300 s / 10 s (network provider) + GPS ≤ 60 s in the same round, stop at first fix ≤ 100 m (E4, deviation from "no GPS force") | `AndroidSampler` |
 | Startup discovery boost | 120 s | 120 s (BLE and Wi-Fi) | transports |
 | BLE boost / normal / constrained | 10/20, 5/30, 5/60 s | 10/20, 5/30 s; constrained not implemented | `BleTransport` |
 | Wi-Fi boost / normal / constrained | 15/60, 15/180, 10/300 s | 15/60, 15/180 s; constrained not implemented | `WifiDirectTransport` |
@@ -409,7 +413,7 @@ Build evidence for 0.11: debug lint 0 errors (52 warnings, listed in `docs/evide
 | D5 | §1, §6 signal as head factor | Android adapter reports signal unavailable | No reliable cross-device signal API used | Strategies use battery/stability only |
 | D6 | §7 rescuer progressive order "latest location per source first" | Authorized read pages: IMPORTANT first, then by record ID | — | Rescuer may page through older history before newer for some sources; ages are shown per item |
 | D7 | §5 `CONFLICT_PENDING` to authorized consumers | Conflicts visible in diagnostics, closures counted; no named state | G4 open | Ambiguity visible but not typed |
-| D8 | §8 typed engine API | Lifecycle API typed; other operations through `DebugSecurity` actions, service intents and diagnostic strings | No external frontend supplied | Frontend integration still required |
+| D8 | §8 typed engine API | **Closed 2026-10-24:** typed `MeshApi` (JSON results, error codes, both profiles), see [engine-api.md](engine-api.md); debug actions remain for the harness. Progress is polled through `status()`, not pushed as an event stream | Flutter bridge polls | Frontend still to be built |
 | D9 | §8 progress grace 20 s | Covered by 90 s progress-stale rule | Simplification | Slightly slower suspicion of stalled probing |
 | D10 | §3 one storage entity per concept | Closure proofs in `records`; credential in vault file | Natural fit | None |
 | A1 | Addition | Direct-neighbour SOS awareness (body 41, notification, public inbox) | User-authorised (2026-10-10) | Shares SOS existence/state with direct neighbours |
@@ -418,7 +422,7 @@ Build evidence for 0.11: debug lint 0 errors (52 warnings, listed in `docs/evide
 | A4 | Addition | DEBUG synthetic load, store cap, crossover, ingest endpoint, strategy selection controls | Phase 9–11 testing | DEBUG only |
 | A5 | Addition | Host evaluation simulator (`engine/src/test/.../sim`) | Research evaluation | Not in APK |
 
-Known limitations beyond the spec's own exclusions: no boot restart or indefinite background guarantee (user-started foreground service, `START_NOT_STICKY`); no link-level encryption (inventories/public control data readable over the air); all security TEST_ONLY until G1/I2; store cap default unsafe for large groups until G3 is decided; Merkle crossover default disadvantageous under high churn (see evaluation §4.4).
+Known limitations beyond the spec's own exclusions: no boot restart or indefinite background guarantee (user-started foreground service, `START_NOT_STICKY`); no link-level encryption (inventories/public control data readable over the air); all security remains at the TEST_ONLY profile level (G1/I2 confirmed as the least-change model: one shared recipient key, no revocation); store cap default raised to 512 (G3 assumed); Merkle crossover default disadvantageous under high churn (see evaluation §4.4).
 
 ## Appendix A — Application message catalogue (inside the signed session)
 

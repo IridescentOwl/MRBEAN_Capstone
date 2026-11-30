@@ -1,5 +1,7 @@
 # Phase 2 laboratory security contract
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 ## Status and trust boundary
 
 This is **TEST_ONLY_RSA_AES_V1**. G1 recipient/provisioning policy and I2 real issuer remain OPEN. Lab fixture success does not select a production authority/team-key policy. No real online login, rescuer identity verification, hardware attestation or production enrollment is implemented.

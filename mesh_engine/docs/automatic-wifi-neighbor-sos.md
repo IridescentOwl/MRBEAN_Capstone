@@ -1,5 +1,7 @@
 # Automatic contacts and direct-neighbor SOS — 0.10
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 ## What an SOS means
 
 An SOS is a persistent emergency request, not a chat message or an automatic call to emergency services. On survivor A, type test help text and press **Create SOS with current real observation**. The engine stores a protected signed/encrypted event containing the text and current battery/cached-location observation. Require `STORED durable=true` before treating it as saved. Missing location stays unavailable. A new request gets a new event ID.

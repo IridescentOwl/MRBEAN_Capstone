@@ -61,7 +61,7 @@ final class AndroidDelivery {
                 worker.post(()->{
                     if(closed) return; probes.completed(SystemClock.elapsedRealtime(),outcome);
                     metrics.append("probes","role,outcome,failures,gateway",(wasLeading?"HEAD":"FOLLOWER")+","+outcome+","+probes.failures()+","+probes.gatewayAvailable(SystemClock.elapsedRealtime()));
-                    if(result!=null) { lastUpload=result.summary(); metrics.append("delivery","batches,accepted,new_receipts,rejected,ambiguous,stop",result.batches+","+result.accepted+","+result.newReceipts+","+result.rejected+","+result.ambiguous+","+result.stop); if(result.newReceipts>0) announceReceipts(); }
+                    if(result!=null) { lastUpload=result.summary(); NativeEngineService.lastUpload=lastUpload; metrics.append("delivery","batches,accepted,new_receipts,rejected,ambiguous,stop",result.batches+","+result.accepted+","+result.newReceipts+","+result.rejected+","+result.ambiguous+","+result.stop); if(result.newReceipts>0) announceReceipts(); }
                 });
             });
         }

@@ -3,45 +3,64 @@ import org.junit.*;
 import org.junit.rules.TemporaryFolder;
 import org.mrbean.engine.records.*;
 import org.mrbean.engine.storage.*;
+import java.io.*;
 import java.security.*;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 import static org.junit.Assert.*;
 public class SosEventTest {
     @Rule public TemporaryFolder folder=new TemporaryFolder();
     static KeyPair issuer,a,b,origin,recipient,device;
     static SourceStream sa,sb;
-    static final byte[] PRIVATE="TEST_ONLY help at private location".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    /** An SOS carries only the observation JSON (no help text). */
+    static final byte[] PRIVATE="{\"schema\":1,\"batteryPercent\":41,\"location\":{\"latitude\":13.0831,\"longitude\":80.2711}}".getBytes(StandardCharsets.UTF_8);
     @BeforeClass public static void setup() throws Exception { issuer=Crypto.rsa(); a=Crypto.rsa(); b=Crypto.rsa(); origin=Crypto.rsa(); recipient=Crypto.rsa(); device=Crypto.rsa(); sa=new SourceStream("A",Crypto.fingerprint(a.getPublic()),"g"); sb=new SourceStream("B",Crypto.fingerprint(b.getPublic()),"g"); }
     Envelope create() throws Exception {return SosEvent.create(sa,1,PRIVATE,a,origin.getPublic(),recipient.getPublic());}
-    void validate(Envelope r) { SosEvent.validate(r,issuer.getPublic(),recipient.getPublic()); }
-    @Test public void createIsEncryptedAndOriginCloses() throws Exception {
-        Envelope created=create(); validate(created); assertFalse(new String(created.canonicalBytes(),java.nio.charset.StandardCharsets.UTF_8).contains("private location")); assertArrayEquals(PRIVATE,Crypto.open(created,origin.getPrivate(),origin.getPublic()));
-        Envelope closed=SosEvent.close(created,sa,2,a,origin.getPublic(),recipient.getPublic(),null); validate(closed); assertEquals(created.id(),SosEvent.parse(closed).eventId); assertTrue(SosEvent.parse(closed).closed);
+    void validate(Envelope r) { SosEvent.validate(r,recipient.getPublic()); }
+    /** The closure layout used before 2026-10-25 (action byte 1), built by hand: must now be refused everywhere. */
+    static Envelope legacyClosure(Envelope event,SourceStream actor,long sequence,KeyPair signing) throws Exception {
+        DataInputStream in=new DataInputStream(new ByteArrayInputStream(event.payload())); in.readInt(); byte[] certificate=Crypto.field(in,2560);
+        Envelope inner=Crypto.seal(actor,sequence,Envelope.Kind.IMPORTANT,"TEST_ONLY CLOSED".getBytes(StandardCharsets.UTF_8),signing,origin.getPublic(),recipient.getPublic());
+        byte[] payload=Bytes.encode(out->{out.writeInt(1); Bytes.field(out,certificate); out.writeBoolean(true); Bytes.field(out,new byte[0]); Bytes.field(out,inner.canonicalBytes());});
+        Envelope unsigned=new Envelope(inner.source,inner.sequence,Envelope.Kind.IMPORTANT,SosEvent.PROFILE,inner.recipientId,payload,signing.getPublic().getEncoded(),new byte[0]);
+        return new Envelope(inner.source,inner.sequence,Envelope.Kind.IMPORTANT,SosEvent.PROFILE,inner.recipientId,payload,signing.getPublic().getEncoded(),Crypto.sign(signing.getPrivate(),unsigned.signedBytes()));
     }
-    @Test public void unrelatedSurvivorCannotClose() throws Exception { assertThrows(GeneralSecurityException.class,()->SosEvent.close(create(),sb,1,b,origin.getPublic(),recipient.getPublic(),null)); }
-    @Test public void validRescuerClosesButWrongIssuerAndReplayFail() throws Exception {
-        Credential grant=Credential.issue("test",device.getPublic(),recipient.getPublic(),issuer.getPrivate());
-        Envelope closed=SosEvent.close(create(),sb,1,b,origin.getPublic(),recipient.getPublic(),scope->RescuerEncounter.issue(grant,device,scope)); validate(closed);
-        Credential wrong=Credential.issue("test",device.getPublic(),recipient.getPublic(),b.getPrivate()); Envelope forged=SosEvent.close(create(),sb,2,b,origin.getPublic(),recipient.getPublic(),scope->RescuerEncounter.issue(wrong,device,scope)); assertThrows(IllegalArgumentException.class,()->validate(forged));
-        byte[] replay=RescuerEncounter.issue(grant,device,SosEvent.closureScope(create().id(),sb,1)); Envelope reused=SosEvent.close(create(),sb,2,b,origin.getPublic(),recipient.getPublic(),scope->replay); assertThrows(IllegalArgumentException.class,()->validate(reused));
+    @Test public void createIsEncryptedAndReadableByOwnerAndRecipientOnly() throws Exception {
+        Envelope created=create(); validate(created);
+        assertFalse(new String(created.canonicalBytes(),StandardCharsets.ISO_8859_1).contains("13.0831"));
+        assertArrayEquals(PRIVATE,Crypto.open(created,origin.getPrivate(),origin.getPublic()));
+        assertArrayEquals(PRIVATE,Crypto.open(created,recipient.getPrivate(),recipient.getPublic()));
+        assertThrows(GeneralSecurityException.class,()->Crypto.open(created,b.getPrivate(),b.getPublic()));
+        SosEvent event=SosEvent.parse(created); assertEquals(created.id(),event.eventId); assertEquals(sa.fingerprint,event.originFingerprint); assertEquals(Envelope.Kind.IMPORTANT,created.kind);
     }
-    @Test public void closureBeforeCreationAndRestartCannotReopenAndDuplicatesAreSafe() throws Exception {
-        Path path=folder.newFile().toPath(); Envelope created=create(),closed=SosEvent.close(created,sa,2,a,origin.getPublic(),recipient.getPublic(),null);
-        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(path),this::validate)) { assertTrue(repo.insert(closed).durable()); assertTrue(repo.insert(created).durable()); assertEquals(RecordRepository.Outcome.DUPLICATE,repo.insert(closed).outcome); assertTrue(SosEvent.inventory(repo.records()).contains("CLOSED")); assertEquals(2,repo.count()); }
-        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(path),this::validate)) { assertTrue(SosEvent.inventory(repo.records()).contains("CLOSED")); assertEquals(2,repo.count()); }
+    @Test public void retiredClosureIsRefusedAndIgnoredIfAlreadyStored() throws Exception {
+        Envelope created=create(),closure=legacyClosure(created,sa,2,a);
+        assertThrows(IllegalArgumentException.class,()->validate(closure)); assertFalse(SosEvent.current(closure)); assertTrue(SosEvent.current(created));
+        assertEquals(1,SosEvent.events(java.util.Arrays.asList(closure,created)).size());
+        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),this::validate)) { assertFalse(repo.insert(closure).durable()); assertTrue(repo.insert(created).durable()); assertEquals(1,repo.count()); }
     }
-    @Test public void protectedSaturationCannotAcknowledgeClosureOrPruneCreation() throws Exception {
-        Path path=folder.newFile().toPath(); Envelope created=create(),closed=SosEvent.close(created,sa,2,a,origin.getPublic(),recipient.getPublic(),null);
-        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(path),this::validate)) { repo.setLimits(1,32768,8192); assertTrue(repo.insert(created).durable()); assertFalse(repo.insert(closed).durable()); assertNotNull(repo.find(created.id())); assertFalse(SosEvent.inventory(repo.records()).contains("CLOSED")); }
+    @Test public void sosForAnotherRecipientIsRefused() throws Exception {
+        Envelope foreign=SosEvent.create(sa,1,PRIVATE,a,origin.getPublic(),b.getPublic());
+        assertThrows(IllegalArgumentException.class,()->validate(foreign));
+    }
+    @Test public void duplicatesAreSafeAndSurviveRestart() throws Exception {
+        Path path=folder.newFile().toPath(); Envelope created=create();
+        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(path),this::validate)) { assertTrue(repo.insert(created).durable()); assertEquals(RecordRepository.Outcome.DUPLICATE,repo.insert(created).outcome); assertTrue(SosEvent.inventory(repo.records()).contains(created.id())); }
+        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(path),this::validate)) { assertEquals(1,repo.count()); assertTrue(SosEvent.inventory(repo.records()).contains(created.id())); }
+    }
+    @Test public void protectedSaturationKeepsTheSos() throws Exception {
+        try(RecordRepository repo=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),this::validate)) {
+            repo.setLimits(1,32768,8192); Envelope created=create(); assertTrue(repo.insert(created).durable());
+            assertFalse(repo.insert(Crypto.seal(sb,1,Envelope.Kind.ROUTINE,PRIVATE,b,origin.getPublic(),recipient.getPublic())).durable()); assertNotNull(repo.find(created.id()));
+        }
     }
     @Test public void mutationIsRejected() throws Exception { Envelope r=create(); byte[] payload=r.payload(); payload[payload.length-1]^=1; Envelope changed=new Envelope(r.source,r.sequence,r.kind,r.profile,r.recipientId,payload,r.publicKey(),r.signature()); assertThrows(IllegalArgumentException.class,()->validate(changed)); }
-    @Test public void failedClosureTransactionDoesNotAdvanceCounterOrCloseEvent() throws Exception {
+    @Test public void failedSosTransactionDoesNotAdvanceCounter() throws Exception {
         try(RecordRepository repo=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),this::validate)) {
             SourceStream local=repo.localSource("A",Crypto.fingerprint(a.getPublic()));
             RecordRepository.Factory creation=(stream,n)->{try{return SosEvent.create(stream,n,PRIVATE,a,origin.getPublic(),recipient.getPublic());}catch(Exception e){throw new IllegalArgumentException(e);}};
-            RecordRepository.Result result=repo.generate(local,creation); assertTrue(result.durable()); Envelope event=repo.find(result.recordId);
-            repo.failNextTransactionForDebug(); RecordRepository.Result closed=repo.generate(local,(stream,n)->{try{return SosEvent.close(event,stream,n,a,origin.getPublic(),recipient.getPublic(),null);}catch(Exception e){throw new IllegalArgumentException(e);}});
-            assertFalse(closed.durable()); assertEquals(1,repo.counter(local)); assertFalse(SosEvent.inventory(repo.records()).contains("CLOSED")); assertNotNull(repo.find(event.id()));
+            assertTrue(repo.generate(local,creation).durable());
+            repo.failNextTransactionForDebug(); assertFalse(repo.generate(local,creation).durable()); assertEquals(1,repo.counter(local)); assertEquals(1,SosEvent.events(repo.records()).size());
         }
     }
     private RescuerVault vault() throws Exception {

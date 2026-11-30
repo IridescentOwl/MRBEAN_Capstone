@@ -1,5 +1,7 @@
 # Phase 10 — optional internet path: probes, gateways and durable delivery
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 Status: IMPLEMENTED, host-tested (unit + real loopback lab server), READY_FOR_USER_CHECK on phones. Version 0.11.
 
 ## The disaster story this supports

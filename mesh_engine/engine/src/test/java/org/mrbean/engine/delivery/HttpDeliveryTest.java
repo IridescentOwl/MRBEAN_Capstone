@@ -51,7 +51,7 @@ public final class HttpDeliveryTest {
         public void close() throws IOException { socket.close(); }
     }
     HttpDeliveryAdapter adapter(String base,String token) throws Exception { return new HttpDeliveryAdapter(base,token,ingest.getPublic(),url->(HttpURLConnection)url.openConnection()); }
-    RecordRepository repository() throws IOException { RecordRepository repo=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),r->SosEvent.validate(r,issuer.getPublic(),recipient.getPublic())); repo.setLimits(64,1<<20,8192); return repo; }
+    RecordRepository repository() throws IOException { RecordRepository repo=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),r->SosEvent.validate(r,recipient.getPublic())); repo.setLimits(64,1<<20,8192); return repo; }
     SourceStream source() throws GeneralSecurityException { return new SourceStream("LAB_SURVIVOR",Crypto.fingerprint(signer.getPublic()),"g"); }
     Envelope routine(long n) throws GeneralSecurityException { return Crypto.seal(source(),n,Envelope.Kind.ROUTINE,("TEST_ONLY routine "+n).getBytes(StandardCharsets.UTF_8),signer,origin.getPublic(),recipient.getPublic()); }
     static DeliveryRunner.Store store(RecordRepository repo,PublicKey key) { return new DeliveryRunner.Store() {
@@ -96,12 +96,12 @@ public final class HttpDeliveryTest {
             assertEquals(DeliveryAdapter.ItemStatus.REJECTED,denied.get(0).status); assertEquals("AUTH_REJECTED",denied.get(0).reason); assertEquals(1,repo.pendingDeliveryCount());
         }
     }
-    @Test public void sosUploadedFirstAndBackendAcceptanceDoesNotCloseIt() throws Exception {
+    @Test public void sosUploadedFirstAndStaysRetainedAfterReceipt() throws Exception {
         try(Lab lab=new Lab(); RecordRepository repo=repository()) {
-            for(long n=1;n<=9;n++) repo.insert(routine(n)); Envelope sos=SosEvent.create(source(),10,"TEST_ONLY trapped on roof".getBytes(StandardCharsets.UTF_8),signer,origin.getPublic(),recipient.getPublic()); repo.insert(sos);
+            for(long n=1;n<=9;n++) repo.insert(routine(n)); Envelope sos=SosEvent.create(source(),10,"{\"batteryPercent\":9}".getBytes(StandardCharsets.UTF_8),signer,origin.getPublic(),recipient.getPublic()); repo.insert(sos);
             assertEquals("protected first, then newest routine",sos.id(),repo.pendingDelivery(8).get(0).id()); assertEquals(9,repo.pendingDelivery(8).get(1).sequence);
             DeliveryRunner.upload(adapter(lab.base(),""),store(repo,ingest.getPublic()),()->true);
-            assertTrue(repo.hasReceipt(sos.id(),sos.contentHash())); assertTrue(SosEvent.inventory(repo.records()).contains(" ACTIVE")); assertFalse(SosEvent.inventory(repo.records()).contains("CLOSED"));
+            assertTrue(repo.hasReceipt(sos.id(),sos.contentHash())); assertNotNull(repo.find(sos.id())); assertTrue(SosEvent.inventory(repo.records()).contains(sos.id()));
         }
     }
     @Test public void staleGatewayStopsBeforeUploadAndReceiptsPropagateToReplicas() throws Exception {

@@ -1,5 +1,7 @@
 # MRBEAN native mesh engine
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 > **Audit note (2026-10-14):** the complete, code-verified description of what is built — section by section against the specification, with exact formats, parameters, deviations and verification status — is [implemented_architecture.md](implemented_architecture.md). This page is the shorter historical overview kept from the phase batches. For a plain-language tour of all phases, read [engine_walkthrough.md](engine_walkthrough.md).
 
 Authoritative inputs: `MRBEAN_Base_Architecture_Specification.md` and `MRBEAN_Phased_Implementation_Plan.md` supplied from Downloads (version 1.0, 2026-10-08).
@@ -21,7 +23,7 @@ Hardware capabilities report PackageManager declarations, not functioning radios
 | Strategy/coordinator baseline | Custom direct-neighbor strategy, maintained-link heartbeat, G2 coupled coordinator; phone checks pending | 8 |
 | Merkle/hybrid mode | Deterministic partition tree, negotiated per session inside `ChecklistSync`, SOS-first priority, legacy fallback, per-session metrics ([contract](merkle-hybrid-sync.md)); phone checks pending | 9 |
 | Gateway/delivery/receipt adapter | `ProbeCoordinator` (G2/G5), signed-proof HTTP lab adapter, derived durable queue, signed receipts propagated over the mesh, laptop lab server ([contract](delivery-gateway.md)); phone checks pending | 10 |
-| Five strategies/demo package | Custom, G-DMAC, MOBIC, passive, HEED-inspired adapters on a generalised controller; evaluation simulator; final demo guide ([strategies](cluster-strategies.md), [evaluation](evaluation/evaluation.md), [demo](final-demo-guide.md)) | 11 |
+| Five strategies/demo package | Custom, G-DMAC, MOBIC, passive, HEED-inspired adapters on a generalised controller; evaluation simulator; final demo guide ([strategies](cluster-strategies.md), [evaluation](evaluation/evaluation.md), [demo](final-demo-guide.md); current 0.12 demo: [demo-guide.md](demo-guide.md)) | 11 |
 
 NativeEngineService owns sampling/BLE/diffusion on its HandlerThread, and shares the one encrypted repository/security worker with lab controls. The earlier lifecycle smoke controls remain independent and do not start native execution. Platform-free sampling/timer/frame/handshake/checklist logic has deterministic tests. One serialized owner per mutable subsystem; never wait for network callbacks within a database transaction. No frontend, map or backend deployment is included.
 

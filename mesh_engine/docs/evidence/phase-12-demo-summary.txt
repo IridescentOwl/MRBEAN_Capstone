@@ -1,0 +1,15 @@
+Phase 12 single-phone demo, 2026-10-25 00:20-00:50 IST. Metadata and outcomes only; no decrypted plaintext (project rule).
+Phone: Nothing Phone (3a) Lite (A001T), Android 16, debug app 0.12.0-online-backend-lab, profile NORMAL, driven through its real UI over adb.
+Laptop server: http://172.16.39.134:8080 (campus Wi-Fi "EACCESS-M3"), real lab keys, MongoDB 7.0.14 on F:.
+
+1. Register from the phone (Phase 12) -> role SURVIVOR, serverConfigured=true, offlineRescuerAccess=false.     PASS
+2. Automatic upload (no button) -> MeshApi status: pendingUpload=0, receipts=94, role=HEAD.                    PASS
+   Server: survivor "Demo Survivor A" linked, real battery/charging/GPS fix; plus one UNLINKED survivor whose
+   78 records the phone had collected over the mesh from the Redmi in earlier sessions and uploaded for it.     PASS (relay upload on real hardware)
+3. SOS with help text created at 00:40:58 -> on the server ~36 s later with name, phone, location, battery.    PASS
+4. Account set to RESCUER (set-role.ps1) -> phone "Refresh role" -> offlineRescuerAccess=true;
+   server log: grant issued for this phone's device key; phone opened it with its AndroidKeyStore origin key.   PASS
+5. Rescuer offline decrypt on the phone -> 91/91 records decrypted (13 own incl. 3 SOS, 78 from the Redmi).     PASS
+6. Rescuer online SOS queue from the phone -> 3 active SOS for Demo Survivor A incl. the new help text.        PASS
+Not covered here: two-phone BLE/Wi-Fi Direct hand-off with the backend (needs the Redmi on USB / nearby).
+Screenshot: phase-12-demo-phone.png

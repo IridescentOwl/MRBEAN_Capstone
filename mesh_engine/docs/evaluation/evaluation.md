@@ -67,7 +67,7 @@ A phone experiment with 30+ phones, a boat and repeatable movement is beyond thi
 - **Control messages** (cluster heartbeats and probe-coordination status) arrive after 100 ms and do not use the data channel, because the simulator runs all five strategies at once whereas a phone runs one (threat T3).
 
 ### 3.4 Record sizes
-Sizes were measured by encrypting realistic content with the engine's real lab cryptography: a routine record is **1 787 bytes**, an SOS record **3 417 bytes**. Simulated records are padded to exactly these sizes. Signature checking is not executed inside the simulation (it is covered by the engine's unit tests).
+Sizes were measured by encrypting realistic content with the engine's real lab cryptography: a routine record is **1 787 bytes**, an SOS record **3 262 bytes** (observation only, since 2026-10-25; 3 417 bytes with the earlier 128-character help text). Simulated records are padded to exactly these sizes. Signature checking is not executed inside the simulation (it is covered by the engine's unit tests).
 
 ### 3.5 Compared configurations
 | Name | What differs from the baseline |
@@ -101,7 +101,7 @@ Measured when the rescuer departs (*D*). *Coverage*: fraction of the 30 survivor
 | A8 | Phones always on, carried, running the engine; battery never runs out | Upper bound on participation | Not varied (threat T7) |
 | A9 | One rescuer, arrives at minute 60, 2 m/s, 3-minute stops at 2 of 5 shelters | A boat cannot reach every street | All-shelters variant |
 | A10 | One routine record per survivor per minute; 6 SOS between minutes 5 and 50 | Engine's observation interval; occasional emergencies | Fixed |
-| A11 | Record sizes 1 787 / 3 417 bytes | Measured from real crypto | Fixed |
+| A11 | Record sizes 1 787 / 3 262 bytes (SOS was 3 417 before 2026-10-25) | Measured from real crypto | Fixed |
 | A12 | Engine limits as shipped: 8 BLE links, one sync session at a time, 20 s per session, 10 s inactivity, 30 s cooldown, 120–180 s diffusion, cap 512 | Properties of the design under test | Cap varied (15 / 64 / 512) |
 | A13 | Battery: uniform 30–100 % start, linear 0.15 %/min drain for all phones | Only used to see *which* phones become heads | Not a consumption model (threat T9) |
 | A14 | No internet for the whole run | Worst-case disaster | Probe savings are conditional on this |
@@ -263,6 +263,18 @@ python scripts\evaluation-charts.py
 ```
 
 Reported run: 230 runs (80 main, 110 sensitivity, 40 scripted cluster), 2 094 s wall time on 6 threads (AMD Ryzen 5 5600H, 12 logical processors), Azul Zulu JDK 17.0.20.1, Windows 10, Gradle 8.11.1, sqlite-jdbc 3.46.1.0, Python 3 standard library. Git HEAD c9a1165 plus uncommitted changes; `run-manifest.json` records SHA-256 hashes of all 53 engine and simulator source files (combined `326e9d1b…`), and they were checked to match the sources after the run. Identical seeds and sources give bit-identical results. All raw per-run data, the analysis output and the figures are in this folder.
+
+**Reproduction after the integration batch (2026-10-24).** The engine gained integration changes E1–E8 ([../integration-plan.md](../integration-plan.md)): API, sealed grants, default cap, GPS refresh, service helpers. None of them is used by the simulator, which sets its own store cap. The full 230-run evaluation was rerun on the changed sources. Outcomes:
+- Every result column of `raw-flood-runs.csv` and `raw-strategy-runs.csv` is identical to the reported run. Only `runtime_s` (wall-clock time per run) differs.
+- `simulation-results.md`, `statistics.json` and all seven figures are unchanged, apart from the provenance lines.
+- `run-manifest.json` now records the new source hashes (55 source files, was 53, combined `aa1e5844…`).
+- That rerun's wall time (22 124 s) includes host sleep and is not a performance figure. The 2 094 s above remains the representative wall time.
+
+**Rerun after the SOS change (2026-10-25).** An SOS now carries only the observation: no help text and no open/close ([../decisions.md](../decisions.md)). The measured SOS record is therefore **3 262 bytes** (was 3 417); routine records are unchanged at 1 787 bytes. The full 230-run evaluation was rerun (2 001 s, 6 threads). Outcomes:
+- Coverage, SOS delivery and 30-minute freshness are identical in every scenario except BLE-only, where coverage rose from 59.0 % to 59.3 % (unvisited shelters 55.0 % → 55.6 %). The smaller SOS fits the slow radio slightly better.
+- Byte counts and SOS latency changed by under 1 % (e.g. H10 sync-byte difference 19.26 M → 19.28 M).
+- All 12 hypothesis conclusions are unchanged, with the same Holm-adjusted p-values. The numbers quoted in the text above come from the earlier run and still hold to the stated precision, apart from BLE-only coverage and the SOS size (updated in §3.4).
+- `simulation-results.md`, `statistics.json`, the figures and `run-manifest.json` (combined hash `0ded367a…`) now come from this run.
 
 ## 9. References
 

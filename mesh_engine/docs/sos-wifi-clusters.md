@@ -1,5 +1,7 @@
 # Phases 6–8 implementation contracts
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 ## SOS and authorized collection
 
 `SosEvent` adds profile TEST_ONLY_SOS_V1. Immutable IMPORTANT outer envelope signs version1 payload: length-prefixed creation certificate, action byte0/1, optional public rescuer proof, inner canonical encrypted envelope. The inner remains TEST_ONLY_RSA_AES_V1 with existing dual origin/recipient wraps; its signature, ID, signer, recipient and kind must match the outer. No recursive nesting. Existing routine format remains compatible; all peers need the new APK to accept SOS.

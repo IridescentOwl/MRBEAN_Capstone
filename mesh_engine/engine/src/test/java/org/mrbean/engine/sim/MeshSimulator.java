@@ -28,8 +28,8 @@ public final class MeshSimulator {
         if(routineBytes>0) return; KeyPair s=Crypto.rsa(),o=Crypto.rsa(),r=Crypto.rsa(); SourceStream src=new SourceStream("MEASURE",Crypto.fingerprint(s.getPublic()),"g");
         byte[] observation=("{\"schema\":1,\"data\":\"REAL_DEVICE_OBSERVATION\",\"security\":\"TEST_ONLY_LAB_RECIPIENT\",\"createdMillis\":1760000000000,\"batteryPercent\":57,\"charging\":false,\"locationState\":\"CACHED\",\"location\":{\"latitude\":25.7616798,\"longitude\":-80.1917902,\"accuracyMeters\":18.00,\"fixTimeMillis\":1759999990000,\"fixAgeMillis\":120000}}").getBytes(StandardCharsets.UTF_8);
         routineBytes=Crypto.seal(src,1,Envelope.Kind.ROUTINE,observation,s,o.getPublic(),r.getPublic()).encodedSize();
-        byte[] help=new byte[128]; Arrays.fill(help,(byte)'x'); byte[] sos=Bytes.encode(out->{ out.write("TEST_ONLY REAL SOS REQUEST\n".getBytes(StandardCharsets.UTF_8)); out.write(help); out.write(observation); });
-        sosBytes=SosEvent.create(src,2,sos,s,o.getPublic(),r.getPublic()).encodedSize();
+        // An SOS carries only the observation (no help text since 2026-10-25).
+        sosBytes=SosEvent.create(src,2,observation,s,o.getPublic(),r.getPublic()).encodedSize();
     }
     static Envelope synthetic(SourceStream stream,long sequence,Envelope.Kind kind,int target,String tag) {
         Envelope probe=Envelope.synthetic(stream,sequence,kind,tag); int pad=Math.max(0,target-probe.encodedSize());

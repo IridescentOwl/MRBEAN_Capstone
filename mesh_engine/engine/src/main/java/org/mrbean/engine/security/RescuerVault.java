@@ -71,4 +71,11 @@ public final class RescuerVault {
         finally { Arrays.fill(provisioning,(byte)0); }
     }
     public static byte[] bundle(Credential credential,PrivateKey recipient) { return Bytes.encode(out->{ Bytes.field(out,credential.encode()); Bytes.field(out,recipient.getEncoded()); }); }
+    /** Integration E2: a grant carries the recipient private key, so the server seals it to the rescuer phone's origin key
+     * before sending it over any link. Context binds the box to the grant's device key. Used by the server and the phone. */
+    public static byte[] grantContext(String deviceFingerprint) { Bytes.token(deviceFingerprint); return Bytes.encode(out->{ Bytes.text(out,"MRBEAN-GRANT-BOX-1"); Bytes.text(out,deviceFingerprint); }); }
+    public static byte[] sealGrant(PublicKey origin,String deviceFingerprint,byte[] bundle) throws GeneralSecurityException { return Crypto.sealTo(origin,grantContext(deviceFingerprint),bundle); }
+    public static boolean isSealedGrant(byte[] bytes) {
+        try { DataInputStream in=new DataInputStream(new ByteArrayInputStream(bytes)); return "MRBEAN-SEALED-BOX-1".equals(Crypto.text(in,64)); } catch(IOException | RuntimeException notBox) { return false; }
+    }
 }

@@ -74,6 +74,31 @@ public final class Crypto {
         } catch(IOException failure) { throw new GeneralSecurityException("INVALID_PAYLOAD"); }
         finally { if(aes!=null) Arrays.fill(aes,(byte)0); }
     }
+    /** Integration E2: single-recipient box (RSA-OAEP wrapped AES-256-GCM) for material sent over untrusted links,
+     * e.g. a server-issued rescuer grant sealed to the rescuer phone's hardware-backed origin key. Context is authenticated. */
+    public static byte[] sealTo(PublicKey key,byte[] context,byte[] plaintext) throws GeneralSecurityException {
+        checkKey(key); if(plaintext.length>16384||context.length>1024) throw new GeneralSecurityException("INVALID_SEAL_INPUT");
+        byte[] aes=random(32),iv=random(12);
+        try {
+            Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.ENCRYPT_MODE,new SecretKeySpec(aes,"AES"),new GCMParameterSpec(128,iv)); cipher.updateAAD(boxContext(key,context));
+            final byte[] ciphertext=cipher.doFinal(plaintext),wrapped=wrap(key,aes);
+            return Bytes.encode(out->{ Bytes.text(out,BOX); Bytes.text(out,fingerprint(key)); Bytes.field(out,wrapped); Bytes.field(out,iv); Bytes.field(out,ciphertext); });
+        } finally { Arrays.fill(aes,(byte)0); }
+    }
+    public static byte[] openSealed(PrivateKey key,PublicKey publicKey,byte[] context,byte[] box) throws GeneralSecurityException {
+        if(box.length>20480) throw new GeneralSecurityException("SEALED_TOO_LARGE"); byte[] aes=null;
+        try {
+            DataInputStream in=new DataInputStream(new ByteArrayInputStream(box));
+            if(!BOX.equals(text(in,64))||!fingerprint(publicKey).equals(text(in,64))) throw new GeneralSecurityException("SEALED_RECIPIENT_MISMATCH");
+            byte[] wrapped=field(in,512),iv=field(in,12),ciphertext=field(in,16400); if(iv.length!=12||in.read()!=-1) throw new GeneralSecurityException("INVALID_SEALED_STRUCTURE");
+            Cipher rsa=Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding"); rsa.init(Cipher.DECRYPT_MODE,key,OAEP); aes=rsa.doFinal(wrapped);
+            if(aes.length!=32) throw new GeneralSecurityException("INVALID_CONTENT_KEY");
+            Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.DECRYPT_MODE,new SecretKeySpec(aes,"AES"),new GCMParameterSpec(128,iv)); cipher.updateAAD(boxContext(publicKey,context)); return cipher.doFinal(ciphertext);
+        } catch(IOException failure) { throw new GeneralSecurityException("INVALID_SEALED_STRUCTURE"); }
+        finally { if(aes!=null) Arrays.fill(aes,(byte)0); }
+    }
+    private static final String BOX="MRBEAN-SEALED-BOX-1";
+    private static byte[] boxContext(PublicKey key,byte[] context) { return Bytes.encode(out->{ Bytes.text(out,BOX); Bytes.text(out,fingerprint(key)); Bytes.field(out,context); }); }
     public static byte[] field(DataInputStream input,int limit) throws IOException { int size=input.readInt(); if(size<0 || size>limit) throw new IOException("FIELD_TOO_LARGE"); byte[] bytes=new byte[size]; input.readFully(bytes); return bytes; }
     public static String text(DataInputStream input,int limit) throws IOException { return new String(field(input,limit),java.nio.charset.StandardCharsets.UTF_8); }
     private static Payload parsePayload(byte[] bytes) throws IOException {

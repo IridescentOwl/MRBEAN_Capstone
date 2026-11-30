@@ -6,14 +6,16 @@ android {
         applicationId 'org.mrbean.harness'
         minSdk 23
         targetSdk 35
-        versionCode 11
-        versionName '0.11.0-merkle-delivery-strategies-lab'
+        versionCode 12
+        versionName '0.12.0-online-backend-lab'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
 }
 dependencies {
     implementation project(':engine')
+    // Phase 12: the on-phone account manager (login, device linking, sealed rescuer grant); org.json is part of Android.
+    implementation project(':client')
     androidTestImplementation 'androidx.test:runner:1.6.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 }

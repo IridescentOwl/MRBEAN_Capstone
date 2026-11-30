@@ -29,9 +29,16 @@ public final class NativeEngineService extends Service {
     private ClusterController cluster; private Integer latestBattery; private long nextHeartbeat;
     public static volatile String clusterDiagnostics="Cluster STOPPED";
     public static volatile String neighborSosDiagnostics="No direct-neighbor SOS observed";
-    private boolean announcingSos,sosUrgentPending; private int sosAnnouncementCursor;
+    /** Own SOS alerts to direct neighbors: fixed count and interval (NeighborSosAlerts); due times kept in memory. */
+    public static volatile String sosAlertDiagnostics="No own SOS alert sent";
+    private boolean alertingSos; private long nextSosAlertCheck; private final Map<String,Long> sosAlertNext=new HashMap<>();
     private ChecklistSync sync; private MetricsLog metrics; private AndroidDelivery delivery; private volatile String strategyName=ClusterStrategies.NAMES[0]; private String lastRole="";
     public static String deliveryDiagnostics() { return AndroidDelivery.diagnostics; }
+    /** Integration E7: live metadata for MeshApi.status() (no private facts); updated every service tick. */
+    public static volatile String clusterRole="STOPPED",clusterHead="",lastUpload="No upload yet"; public static volatile int clusterMembers,directPeers;
+    public static void stop(Context context) { context.startService(new Intent(context,NativeEngineService.class).setAction(STOP)); }
+    /** SOS needs the running service (it owns the location sampler); the caller checks {@link #running} first. */
+    public static void sos(Context context) { context.startService(new Intent(context,NativeEngineService.class).setAction(SOS)); }
     private DiffusionScheduler scheduler;
     private boolean syncBusy,syncPending;
     private boolean urgentPending;
@@ -48,15 +55,16 @@ public final class NativeEngineService extends Service {
             long now=SystemClock.elapsedRealtime(); cluster.tick(now,latestBattery==null?null:latestBattery/10,null);
             if(delivery!=null) delivery.tick(now,cluster.leading(),cluster.head(),cluster.term());
             ClusterController.Stats roleStats=cluster.stats(now); String role=roleStats.role+":"+cluster.head()+":"+roleStats.members;
+            clusterRole=roleStats.role; clusterHead=shortPeer(cluster.head()); clusterMembers=roleStats.members; directPeers=contacts().size();
             if(!role.equals(lastRole)) { lastRole=role; metrics.append("roles","strategy,role,head,members,head_changes,elections,heartbeats",cluster.strategy()+","+roleStats.role+","+shortPeer(cluster.head())+","+roleStats.members+","+roleStats.headChanges+","+roleStats.elections+","+roleStats.heartbeats); }
             if(now>=nextHeartbeat) {
                 nextHeartbeat=now+ClusterController.HEARTBEAT; byte[] coordination=delivery==null?null:delivery.status(now,cluster.leading(),cluster.term());
                 for(Peer peer:contacts()) { send(peer,cluster.heartbeat(SystemClock.elapsedRealtime())); if(coordination!=null) send(peer,coordination); }
-                announceOwnSos(false); refreshNeighborAlerts(); if(delivery!=null) { delivery.announceReceipts(); delivery.refreshConfiguration(); }
+                if(delivery!=null) { delivery.announceReceipts(); delivery.refreshConfiguration(); }
             }
             clusterDiagnostics=cluster.diagnostics(now);
         }
-        syncTick();
+        syncTick(); alertNeighbors();
         if(clock.due(SystemClock.elapsedRealtime())) {
             Observation observation;
             try { observation=sampler.sample(); latestBattery=observation.battery; } catch(RuntimeException unavailable) { clock.completed(); diagnostics="SAMPLER_UNAVAILABLE; retry at next interval"; worker.postDelayed(this,1000); return; }
@@ -82,10 +90,9 @@ public final class NativeEngineService extends Service {
         }
         if(SEND.equals(intent.getAction())) { if(running) worker.post(this::sendSelected); else stopSelf(); return START_NOT_STICKY; }
         if(SOS.equals(intent.getAction())) {
-            String help=intent.getStringExtra("help");
             if(running) worker.post(()->{
                 if(!active||sampler==null) return;
-                try { ((Provider)getApplication()).security().createSos(sampler.sample(),help,(result,error)->worker.post(()->{ if(active) diagnostics="SOS "+(error==null?result.outcome+" durable="+result.durable()+" id="+result.recordId:error); })); }
+                try { ((Provider)getApplication()).security().createSos(sampler.sample(),(result,error)->worker.post(()->{ if(active) diagnostics="SOS "+(error==null?result.outcome+" durable="+result.durable()+" id="+result.recordId:error); })); }
                 catch(RuntimeException failed) { diagnostics="SOS_SAMPLER_UNAVAILABLE"; }
             }); else { diagnostics="SOS_REQUIRES_RUNNING_SERVICE"; stopSelf(); } return START_NOT_STICKY;
         }
@@ -128,7 +135,7 @@ public final class NativeEngineService extends Service {
             delivery=new AndroidDelivery(this,worker,((Provider)getApplication()).security(),metrics,new AndroidDelivery.Contacts() { public List<Peer> all() { return contacts(); } public void send(Peer peer,byte[] body) { NativeEngineService.this.send(peer,body); } }); delivery.start();
             PeerListener listener=new PeerListener() {
                 public void confirmed(Peer peer) {
-                    cluster.connected(peer); send(peer,cluster.heartbeat(SystemClock.elapsedRealtime())); announceOwnSos();
+                    cluster.connected(peer); send(peer,cluster.heartbeat(SystemClock.elapsedRealtime()));
                     if(delivery!=null) { byte[] coordination=delivery.status(SystemClock.elapsedRealtime(),cluster.leading(),cluster.term()); if(coordination!=null) send(peer,coordination); delivery.announceReceipts(); }
                     transfer="Confirmed signed application peer "+peer.id; requestSync(peer.key(),true);
                     ((Provider)getApplication()).security().encounter(peer.session,(proof,denied)->worker.post(()->{ if(active&&proof!=null&&denied==null) send(peer,Bytes.encode(out->{out.writeByte(12); Bytes.field(out,proof);})); }));
@@ -136,23 +143,32 @@ public final class NativeEngineService extends Service {
                 public void disconnected(Peer peer) { cluster.disconnected(peer); verifiedSessions.remove(peer.session); transfer="Peer disconnected; stored records kept"; updateSync((repository)->{ sync.disconnected(peer.key(),SystemClock.elapsedRealtime()); return Collections.emptyList(); }); }
                 public void message(Peer peer,byte[] bytes) { received(peer,bytes); }
             }; ble=new BleTransport(this,worker,key,listener); wifi=new WifiDirectTransport(this,worker,key,listener); wifi.start(); scheduler=new DiffusionScheduler(bound->new java.security.SecureRandom().nextInt(bound),SystemClock.elapsedRealtime()); ble.start();
-            ((Provider)getApplication()).security().setUrgentListener(()->worker.post(()->{requestSync(null,true); announceOwnSos(); refreshNeighborAlerts();}));
+            ((Provider)getApplication()).security().setUrgentListener(()->worker.post(()->{requestSync(null,true); nextSosAlertCheck=0;}));
         }));
     }
-    private void announceOwnSos() {announceOwnSos(true);}
-    private void announceOwnSos(boolean immediate) {
-        if(!active||contacts().isEmpty()) return; if(announcingSos) {sosUrgentPending|=immediate; return;} announcingSos=true;
-        ((Provider)getApplication()).security().ownSosAnnouncements((records,error)->worker.post(()->{ announcingSos=false; if(sosUrgentPending) {sosUrgentPending=false; worker.post(this::announceOwnSos);} if(!active||error!=null) return; if(records.isEmpty()) return; Envelope record=records.get(immediate?0:(sosAnnouncementCursor++ & Integer.MAX_VALUE)%records.size()); for(Peer peer:contacts()) send(peer,Bytes.encode(out->{out.writeByte(41); Bytes.field(out,record.canonicalBytes());})); }));
+    /** Every tick: when an own SOS is due an alert and a direct neighbor is connected, send it to all of them and count one alert.
+     * Without neighbors the alert waits (not counted), so each SOS reaches neighbors exactly ALERTS times, ALERT_INTERVAL_MS apart. */
+    private void alertNeighbors() {
+        long now=SystemClock.elapsedRealtime();
+        if(!active||alertingSos||now<nextSosAlertCheck||contacts().isEmpty()) return; alertingSos=true;
+        ((Provider)getApplication()).security().sosAlertPlan(new HashMap<>(sosAlertNext),now,(plan,error)->worker.post(()->{
+            alertingSos=false; if(!active) return;
+            if(error!=null) { sosAlertDiagnostics="SOS_ALERT_PLAN_UNAVAILABLE"; nextSosAlertCheck=now+NeighborSosAlerts.ALERT_INTERVAL_MS; return; }
+            List<Peer> peers=contacts(); if(plan.due.isEmpty()||peers.isEmpty()) { nextSosAlertCheck=plan.due.isEmpty()?plan.nextCheck:0; return; }
+            List<String> ids=new ArrayList<>();
+            for(Envelope record:plan.due) { for(Peer peer:peers) send(peer,Bytes.encode(out->{out.writeByte(41); Bytes.field(out,record.canonicalBytes());})); ids.add(record.id()); sosAlertNext.put(record.id(),now+NeighborSosAlerts.ALERT_INTERVAL_MS); }
+            nextSosAlertCheck=plan.nextCheck;
+            ((Provider)getApplication()).security().sosAlertsSent(ids,(counts,failed)->worker.post(()->{ if(active) sosAlertDiagnostics=failed!=null?"SOS_ALERT_COUNT_UNAVAILABLE":"SOS alert sent to "+peers.size()+" direct neighbor(s); alerts per SOS so far="+counts+" of "+NeighborSosAlerts.ALERTS; }));
+        }));
     }
-    private void refreshNeighborAlerts() { if(active) ((Provider)getApplication()).security().reconcileNeighborSos((update,error)->worker.post(()->{if(active&&error==null) showNeighborAlert(update);})); }
     private void showNeighborAlert(NeighborSosAlerts.Update update) {
         neighborSosDiagnostics=update.summary; NotificationManager manager=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
-        if(update.active==0) {manager.cancel(42); return;} if(!update.notify) return;
+        if(!update.notify) return;
         if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED) {neighborSosDiagnostics+="\nNOTIFICATION_PERMISSION_DENIED; inbox remains available"; return;}
         try {
             String channel="mrbean-neighbor-sos"; if(Build.VERSION.SDK_INT>=26) manager.createNotificationChannel(new NotificationChannel(channel,"Direct-neighbor SOS alerts",NotificationManager.IMPORTANCE_HIGH));
             Notification.Builder builder=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,channel):new Notification.Builder(this);
-            builder.setSmallIcon(android.R.drawable.ic_dialog_alert).setContentTitle("Direct neighbor reported an SOS").setContentText("Emergency request from a directly connected phone. Open MRBEAN for status.").setVisibility(Notification.VISIBILITY_PRIVATE).setAutoCancel(true).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_SOUND);
+            builder.setSmallIcon(android.R.drawable.ic_dialog_alert).setContentTitle("Direct neighbor raised an SOS").setContentText("Emergency from a directly connected phone. Open MRBEAN for details.").setVisibility(Notification.VISIBILITY_PRIVATE).setAutoCancel(true).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_SOUND);
             Intent open=getPackageManager().getLaunchIntentForPackage(getPackageName()); if(open!=null) {open.putExtra("neighbor_sos",true); builder.setContentIntent(PendingIntent.getActivity(this,42,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));}
             manager.notify(42,builder.build());
         } catch(RuntimeException denied) {neighborSosDiagnostics+="\nNOTIFICATION_UNAVAILABLE; inbox remains available";}
@@ -233,6 +249,6 @@ public final class NativeEngineService extends Service {
         if(urgent) { urgentPending=selected==null&&!ids.isEmpty(); urgentPeer=preferred; }
         if(selected!=null) updateSync(repository->{ applySyncPolicy(repository); return sync.start(selected,SystemClock.elapsedRealtime()); });
     }
-    @Override public void onDestroy() { running=false; starting=false; ((Provider)getApplication()).security().setUrgentListener(null); worker.post(()->{ active=false; epoch++; if(clock!=null) clock.stop(); worker.removeCallbacks(tick); if(sampler!=null) sampler.close(); if(ble!=null) ble.close(); if(wifi!=null) wifi.close(); if(delivery!=null) delivery.close(); wifiDiagnostics="Wi-Fi Direct STOPPED"; radioDiagnostics="BLE STOPPED"; syncDiagnostics="Checklist STOPPED; committed records kept"; clusterDiagnostics="Cluster STOPPED; committed records kept"; thread.quitSafely(); }); if(!diagnostics.startsWith("NATIVE_START_DENIED")) diagnostics="Native service STOPPED; committed records kept"; stopForeground(true); super.onDestroy(); }
+    @Override public void onDestroy() { running=false; starting=false; ((Provider)getApplication()).security().setUrgentListener(null); worker.post(()->{ active=false; epoch++; if(clock!=null) clock.stop(); worker.removeCallbacks(tick); if(sampler!=null) sampler.close(); if(ble!=null) ble.close(); if(wifi!=null) wifi.close(); if(delivery!=null) delivery.close(); wifiDiagnostics="Wi-Fi Direct STOPPED"; radioDiagnostics="BLE STOPPED"; clusterRole="STOPPED"; clusterHead=""; clusterMembers=0; directPeers=0; syncDiagnostics="Checklist STOPPED; committed records kept"; clusterDiagnostics="Cluster STOPPED; committed records kept"; thread.quitSafely(); }); if(!diagnostics.startsWith("NATIVE_START_DENIED")) diagnostics="Native service STOPPED; committed records kept"; stopForeground(true); super.onDestroy(); }
     @Override public IBinder onBind(Intent intent) { return null; }
 }

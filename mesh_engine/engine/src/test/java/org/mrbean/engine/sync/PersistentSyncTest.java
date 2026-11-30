@@ -20,16 +20,14 @@ public final class PersistentSyncTest {
         while(!queue.isEmpty()) { assertTrue(++operations<1000); ChecklistSync.Outbound packet=queue.remove(); queue.addAll(packet.peer.equals("b")?b.receive("a",packet.bytes,now):a.receive("b",packet.bytes,now)); }
         assertFalse(a.busy()); assertFalse(b.busy());
     }
-    @Test public void protectedSosAndStandaloneClosurePropagateAcrossPersistentRelays() throws Exception {
-        KeyPair signer=Crypto.rsa(),origin=Crypto.rsa(),recipient=Crypto.rsa(),issuer=Crypto.rsa(); SourceStream source=new SourceStream("SOS_A",Crypto.fingerprint(signer.getPublic()),"g");
-        Envelope created=SosEvent.create(source,1,"TEST_ONLY private help".getBytes(java.nio.charset.StandardCharsets.UTF_8),signer,origin.getPublic(),recipient.getPublic());
-        Envelope closed=SosEvent.close(created,source,2,signer,origin.getPublic(),recipient.getPublic(),null);
+    @Test public void protectedSosPropagatesAcrossPersistentRelays() throws Exception {
+        KeyPair signer=Crypto.rsa(),origin=Crypto.rsa(),recipient=Crypto.rsa(); SourceStream source=new SourceStream("SOS_A",Crypto.fingerprint(signer.getPublic()),"g");
+        Envelope created=SosEvent.create(source,1,"{\"batteryPercent\":33,\"private\":\"location\"}".getBytes(java.nio.charset.StandardCharsets.UTF_8),signer,origin.getPublic(),recipient.getPublic());
         Path path=folder.newFile("relay-sos.sqlite").toPath();
-        try(RecordRepository a=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),r->SosEvent.validate(r,issuer.getPublic(),recipient.getPublic())); RecordRepository b=new RecordRepository(new JdbcDatabase(path),r->SosEvent.validate(r,issuer.getPublic(),recipient.getPublic()))) {
-            assertTrue(a.insert(closed).durable()); exchange(new ChecklistSync("a",store(a)),new ChecklistSync("b",store(b)),0); assertTrue(SosEvent.inventory(b.records()).contains("CLOSED"));
-            assertTrue(a.insert(created).durable()); exchange(new ChecklistSync("a",store(a)),new ChecklistSync("b",store(b)),31000); assertEquals(2,b.count()); assertTrue(SosEvent.inventory(b.records()).contains("CLOSED")); assertFalse(b.diagnostics().contains("private help"));
+        try(RecordRepository a=new RecordRepository(new JdbcDatabase(folder.newFile().toPath()),r->SosEvent.validate(r,recipient.getPublic())); RecordRepository b=new RecordRepository(new JdbcDatabase(path),r->SosEvent.validate(r,recipient.getPublic()))) {
+            assertTrue(a.insert(created).durable()); exchange(new ChecklistSync("a",store(a)),new ChecklistSync("b",store(b)),0); assertEquals(1,b.count()); assertTrue(SosEvent.inventory(b.records()).contains(created.id())); assertFalse(b.diagnostics().contains("location"));
         }
-        try(RecordRepository b=new RecordRepository(new JdbcDatabase(path),r->SosEvent.validate(r,issuer.getPublic(),recipient.getPublic()))) {assertEquals(2,b.count()); assertTrue(SosEvent.inventory(b.records()).contains("CLOSED"));}
+        try(RecordRepository b=new RecordRepository(new JdbcDatabase(path),r->SosEvent.validate(r,recipient.getPublic()))) {assertEquals(1,b.count()); assertTrue(SosEvent.inventory(b.records()).contains(created.id()));}
     }
     @Test public void encryptedSqliteCommitFailureAndRestartRepairPreserveIdsAndCounters() throws Exception {
         Path aPath=folder.newFile("a.sqlite").toPath(),bPath=folder.newFile("b.sqlite").toPath(); KeyPair signerA=Crypto.rsa(),signerB=Crypto.rsa(),origin=Crypto.rsa(),recipient=Crypto.rsa();

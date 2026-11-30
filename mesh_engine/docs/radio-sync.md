@@ -1,5 +1,7 @@
 # Radio and checklist contracts
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 ## Owners and interfaces
 
 NativeEngineService runs a HandlerThread for sampling, BLE callbacks and diffusion scheduling. DebugSecurity's single executor owns the encrypted SQLite repository, identity/key initialization, snapshot protocol and authorized reads. Network sends occur only after repository work returns; no transaction waits for radio. ChecklistSync.Store and DiffusionScheduler.RandomSource are platform-free test boundaries. The Android library owns real adapters; the harness only requests controls and renders safe state.

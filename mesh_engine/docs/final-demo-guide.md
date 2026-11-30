@@ -1,5 +1,9 @@
 # Final demo guide — MRBEAN offline rescue (build 0.11)
 
+> **Superseded (2026-10-26).** For the current app (0.12, with the online server, automatic upload, rescuer login and the new SOS) use **[demo-guide.md](demo-guide.md)**. This page is kept as the record of the 0.11 offline-only demo.
+
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 This is the repeatable capstone demonstration (Phase 11 deliverable). It shows the core story: **phones with no cellular network collect survivor data, carry it phone-to-phone, and a verified rescuer who meets any one phone receives it — while other phones cannot read it.** Optional parts (Wi-Fi Direct, Merkle, gateway, strategies) are shown only after they have passed on your phones.
 
 Everything is TEST_ONLY lab security (G1 OPEN). Use synthetic help text such as "TEST demo - 2 people on roof", never real personal data.

@@ -14,7 +14,7 @@ import java.util.concurrent.*;
 
 /** Lab security adapter, never real enrollment or radio transfer. Public trust assets only. */
 public final class DebugSecurity {
-    public enum Action { INSPECT, CREATE, EXPORT_DEVICE_KEY, IMPORT_GRANT, EXPORT_RECORD, IMPORT_RECORD, READ_OWN, READ_RESCUER, REMOVE_ACCESS, EXPORT_DIAGNOSTICS, SELECT_OWN, SELECT_ID, INSPECT_SOS, CLOSE_SOS, BEGIN_QUERY, NEXT_QUERY, INSPECT_NEIGHBOR_SOS, SET_SYNC_CROSSOVER, SYNTHETIC_LOAD, SET_STORE_CAP, SET_INGEST, CLEAR_INGEST, INSPECT_DELIVERY, SET_STRATEGY }
+    public enum Action { INSPECT, CREATE, EXPORT_DEVICE_KEY, IMPORT_GRANT, EXPORT_RECORD, IMPORT_RECORD, READ_OWN, READ_RESCUER, REMOVE_ACCESS, EXPORT_DIAGNOSTICS, SELECT_OWN, SELECT_ID, INSPECT_SOS, BEGIN_QUERY, NEXT_QUERY, INSPECT_NEIGHBOR_SOS, SET_SYNC_CROSSOVER, SYNTHETIC_LOAD, SET_STORE_CAP, SET_INGEST, CLEAR_INGEST, INSPECT_DELIVERY, SET_STRATEGY }
     public interface Completion { void complete(String id,String result,String error); }
     private final Context context;
     private final ExecutorService owner=Executors.newSingleThreadExecutor(r->new Thread(r,"mrbean-lab-security"));
@@ -28,20 +28,24 @@ public final class DebugSecurity {
     public PublicKey ingestKey() { return ingestKey; }
     private RescuerVault vault;
     private final RescuerQuery query=new RescuerQuery();
-    public void createSos(org.mrbean.engine.sampling.Observation observation,String help,StoreCompletion<RecordRepository.Result> completion) {
-        if(help==null||help.getBytes(StandardCharsets.UTF_8).length>512) { completion.complete(null,"SOS_TEXT_LIMIT"); return; }
+    /** An SOS carries only the observation taken when it was raised (no help text, no open/close). */
+    public void createSos(org.mrbean.engine.sampling.Observation observation,StoreCompletion<RecordRepository.Result> completion) {
         withStore((repository,local,signing,originKey,target)->{
-            byte[] payload=("TEST_ONLY REAL SOS REQUEST\n"+help+"\n"+new String(observation.encode(),StandardCharsets.UTF_8)).getBytes(StandardCharsets.UTF_8);
+            byte[] payload=observation.encode();
             RecordRepository.Result result=repository.generate(local,(stream,sequence)->{try {return SosEvent.create(stream,sequence,payload,signing,originKey.getPublic(),target);} catch(Exception failure) {throw new IllegalArgumentException("SOS_CREATE_FAILED",failure);}});
             if(result.durable()) { repository.setting("selected_record",result.recordId); Runnable trigger=urgentListener; if(trigger!=null) trigger.run(); } return result;
         },completion);
     }
-    private NeighborSosAlerts.Settings neighborSettings() {return new NeighborSosAlerts.Settings(){public String read(){return repo.setting("direct_neighbor_sos_v1");} public void write(String value){repo.setting("direct_neighbor_sos_v1",value);}};}
-    public void ownSosAnnouncements(StoreCompletion<List<Envelope>> completion) {withStore((r,s,k,o,t)->{List<Envelope> events=NeighborSosAlerts.ownAnnouncements(s.fingerprint,r.records()); String selected=r.setting("selected_record"); for(int index=0;index<events.size();index++) if(events.get(index).id().equals(selected)) {events.add(0,events.remove(index)); break;} return events;},completion);}
+    // v2 inbox format ("origin alertsReceived"); v1 rows (ACTIVE/CLOSED) are ignored.
+    private NeighborSosAlerts.Settings neighborSettings() {return setting("direct_neighbor_sos_v2");}
+    private NeighborSosAlerts.Settings alertSettings() {return setting("own_sos_alerts_v1");}
+    private NeighborSosAlerts.Settings setting(String name) {return new NeighborSosAlerts.Settings(){public String read(){return repo.setting(name);} public void write(String value){repo.setting(name,value);}};}
+    /** Own SOS events due a direct-neighbor alert now (fixed count, fixed interval). */
+    public void sosAlertPlan(Map<String,Long> nextAt,long now,StoreCompletion<NeighborSosAlerts.Plan> completion) {withStore((r,s,k,o,t)->NeighborSosAlerts.plan(alertSettings(),s.fingerprint,r.records(),nextAt,now),completion);}
+    public void sosAlertsSent(List<String> eventIds,StoreCompletion<Map<String,Integer>> completion) {withStore((r,s,k,o,t)->NeighborSosAlerts.sent(alertSettings(),eventIds),completion);}
     public void neighborSos(String peer,Envelope record,StoreCompletion<NeighborSosAlerts.Update> completion) {
-        withStore((r,s,k,o,t)->{SosEvent.validate(record,trustedIssuer,recipient); if(!SosEvent.parse(record).originFingerprint.equals(peer)) throw new GeneralSecurityException("SOS_ORIGIN_NOT_DIRECT_PEER"); RecordRepository.Result result=r.insert(record); if(!result.durable()) throw new GeneralSecurityException("NEIGHBOR_SOS_NOT_RETAINED_"+result.outcome); return NeighborSosAlerts.accept(neighborSettings(),peer,record,r.records());},completion);
+        withStore((r,s,k,o,t)->{SosEvent.validate(record,recipient); if(!SosEvent.parse(record).originFingerprint.equals(peer)) throw new GeneralSecurityException("SOS_ORIGIN_NOT_DIRECT_PEER"); RecordRepository.Result result=r.insert(record); if(!result.durable()) throw new GeneralSecurityException("NEIGHBOR_SOS_NOT_RETAINED_"+result.outcome); return NeighborSosAlerts.accept(neighborSettings(),peer,record);},completion);
     }
-    public void reconcileNeighborSos(StoreCompletion<NeighborSosAlerts.Update> completion) {withStore((r,s,k,o,t)->NeighborSosAlerts.reconcile(neighborSettings(),r.records()),completion);}
     private volatile Runnable urgentListener;
     public void setUrgentListener(Runnable listener) { urgentListener=listener; }
     public void encounter(String session,StoreCompletion<byte[]> completion) { withStore((repo,source,signing,origin,target)->vault.provisioned()?vault.encounter(session):null,completion); }
@@ -72,7 +76,7 @@ public final class DebugSecurity {
         String androidId=Settings.Secure.getString(context.getContentResolver(),Settings.Secure.ANDROID_ID);
         if(androidId==null || androidId.trim().isEmpty()) throw new GeneralSecurityException("ANDROID_ID_UNAVAILABLE");
         String label=Bytes.hash(("MRBEAN-SURVIVOR-V1:"+androidId.trim().toLowerCase(Locale.ROOT)).getBytes(StandardCharsets.UTF_8));
-        RecordRepository opened=new RecordRepository(new AndroidSqlDatabase(context,"phase2-lab-encrypted.sqlite"),record->SosEvent.validate(record,trustedIssuer,recipient));
+        RecordRepository opened=new RecordRepository(new AndroidSqlDatabase(context,"phase2-lab-encrypted.sqlite"),record->SosEvent.validate(record,recipient));
         try { SourceStream identity=opened.localSource(label,Crypto.fingerprint(signer.getPublic())); vault=openedVault; source=identity; repo=opened; }
         catch(RuntimeException failure) { opened.close(); throw failure; }
     }
@@ -82,11 +86,15 @@ public final class DebugSecurity {
         owner.execute(()->{
             String result=null,error=null;
             try {
-                if(action!=Action.INSPECT && action!=Action.SELECT_OWN && action!=Action.READ_OWN && action!=Action.READ_RESCUER && action!=Action.INSPECT_SOS && action!=Action.CLOSE_SOS && action!=Action.BEGIN_QUERY && action!=Action.NEXT_QUERY && action!=Action.INSPECT_NEIGHBOR_SOS && action!=Action.INSPECT_DELIVERY && profile!=EngineConfig.Profile.DEBUG) throw new GeneralSecurityException("DEBUG_LAB_REQUIRED");
+                if(action!=Action.INSPECT && action!=Action.SELECT_OWN && action!=Action.READ_OWN && action!=Action.READ_RESCUER && action!=Action.INSPECT_SOS && action!=Action.BEGIN_QUERY && action!=Action.NEXT_QUERY && action!=Action.INSPECT_NEIGHBOR_SOS && action!=Action.INSPECT_DELIVERY && profile!=EngineConfig.Profile.DEBUG) throw new GeneralSecurityException("DEBUG_LAB_REQUIRED");
                 initialize();
                 switch(action) {
                     case INSPECT_NEIGHBOR_SOS: result=NeighborSosAlerts.inspect(neighborSettings()).summary; break;
-                    case INSPECT_SOS: result=SosEvent.inventory(repo.records()); break;
+                    case INSPECT_SOS: {
+                        StringBuilder text=new StringBuilder(SosEvent.inventory(repo.records())).append("Own SOS direct-neighbor alerts (").append(NeighborSosAlerts.ALERTS).append(" per SOS, ").append(NeighborSosAlerts.ALERT_INTERVAL_MS/1000).append(" s apart):\n");
+                        for(SosEvent event:SosEvent.events(repo.records()).values()) if(event.originFingerprint.equals(source.fingerprint)) text.append(event.eventId).append(" alertsSent=").append(NeighborSosAlerts.sentCount(alertSettings(),event.eventId)).append('/').append(NeighborSosAlerts.ALERTS).append('\n');
+                        result=text.toString(); break;
+                    }
                     case SET_INGEST: {
                         String[] parts=new String(provided,StandardCharsets.UTF_8).trim().split("\\s+"); String url=parts[0],token=parts.length>1?parts[1]:"";
                         if(parts.length>2||!url.matches("https?://[A-Za-z0-9.:\\[\\]-]{1,100}(/[A-Za-z0-9._~/-]{0,100})?")||!token.matches("[A-Za-z0-9_.-]{0,128}")) throw new GeneralSecurityException("INGEST_ENDPOINT_INVALID");
@@ -98,7 +106,7 @@ public final class DebugSecurity {
                         repo.setting("cluster_strategy",name); result="DEBUG cluster strategy="+name+"\nStop and start the native service to apply. Use the SAME strategy on every phone; mismatched phones stay bridge contacts and data still flows."; break;
                     }
                     case CLEAR_INGEST: repo.setting("ingest_url",""); repo.setting("ingest_token",""); result="Lab ingest endpoint cleared; probes stop, receipts and pending records kept"; break;
-                    case INSPECT_DELIVERY: { String url=repo.setting("ingest_url"); result="Endpoint="+(url==null||url.isEmpty()?"NOT_CONFIGURED":url)+" (token never displayed)\nPending delivery="+repo.pendingDeliveryCount()+" receipts="+repo.receiptCount()+"\nPersisted probe failures="+repo.setting("probe_failures")+"\nBackend acceptance never closes an SOS."; break; }
+                    case INSPECT_DELIVERY: { String url=repo.setting("ingest_url"); result="Endpoint="+(url==null||url.isEmpty()?"NOT_CONFIGURED":url)+" (token never displayed)\nPending delivery="+repo.pendingDeliveryCount()+" receipts="+repo.receiptCount()+"\nPersisted probe failures="+repo.setting("probe_failures"); break; }
                     case SET_SYNC_CROSSOVER: {
                         int bytes=number(provided,0,org.mrbean.engine.sync.ChecklistSync.MAX_RECORDS*org.mrbean.engine.sync.ChecklistSync.ENTRY_BYTES+1);
                         repo.setting("merkle_crossover_bytes",Integer.toString(bytes)); result="DEBUG Merkle crossover="+bytes+" encoded inventory bytes (applies at next session; 0 forces Merkle, "+(org.mrbean.engine.sync.ChecklistSync.MAX_RECORDS*org.mrbean.engine.sync.ChecklistSync.ENTRY_BYTES+1)+" forces checklist)"; break;
@@ -116,10 +124,6 @@ public final class DebugSecurity {
                         }
                         result="SYNTHETIC_LOAD batch="+batch+" stored="+stored+" notStored="+rejected+" (encrypted, labelled synthetic, never real survivors)"; break;
                     }
-                    case CLOSE_SOS:
-                        Envelope event=selected(); if(!SosEvent.isEvent(event)) throw new GeneralSecurityException("SELECT_SOS_FIRST");
-                        RecordRepository.Result closed=repo.generate(source,(stream,sequence)->{try { return SosEvent.close(event,stream,sequence,signer,origin.getPublic(),recipient,event.source.fingerprint.equals(source.fingerprint)?null:vault::encounter); } catch(Exception failure) { throw new IllegalArgumentException("SOS_CLOSE_DENIED",failure); }});
-                        if(closed.durable()) { repo.setting("selected_record",closed.recordId); Runnable trigger=urgentListener; if(trigger!=null) trigger.run(); } result=closed.outcome+" durable="+closed.durable()+"\n"+SosEvent.inventory(repo.records()); break;
                     case BEGIN_QUERY: query.begin(repo,vault,SystemClock.elapsedRealtime()); result=query.next(repo,vault,SystemClock.elapsedRealtime()); break;
                     case NEXT_QUERY: result=query.next(repo,vault,SystemClock.elapsedRealtime()); break;
                     case SELECT_OWN:
@@ -158,6 +162,54 @@ public final class DebugSecurity {
             finally { Arrays.fill(provided,(byte)0); }
             completion.complete(id,result,error);
         });
+    }
+    // ---- Integration E1: typed operations behind MeshApi. Allowed in every profile: authorization comes from the vault
+    // (issuer-signed, device-bound grant) and the pinned keys, never from the profile or a UI flag.
+    public static final class Identity {
+        /** sourceFingerprint = fingerprint on every record this phone creates (link it to the account). device = grant/proof key.
+         * origin = sealed-grant key. recipientFingerprint = the one app-wide public key every record is encrypted to (built in;
+         * the server hands out the same key at login and the app checks they match). Public keys are lower-case hex of the
+         * X.509 DER encoding (java.util.Base64 needs API 26). */
+        public final String sourceFingerprint,sourceLabel,devicePublicKey,deviceFingerprint,originPublicKey,originFingerprint,recipientFingerprint;
+        Identity(SourceStream source,PublicKey device,PublicKey origin,PublicKey recipient) { sourceFingerprint=source.fingerprint; sourceLabel=source.label; devicePublicKey=hex(device.getEncoded()); deviceFingerprint=Crypto.fingerprint(device); originPublicKey=hex(origin.getEncoded()); originFingerprint=Crypto.fingerprint(origin); recipientFingerprint=Crypto.fingerprint(recipient); }
+    }
+    static String hex(byte[] bytes) { StringBuilder text=new StringBuilder(bytes.length*2); for(byte b:bytes) text.append(Character.forDigit((b>>4)&15,16)).append(Character.forDigit(b&15,16)); return text.toString(); }
+    public static final class Summary { public int records,pendingUpload,receipts,neighborSos,ownSos; public long storedBytes; public boolean serverConfigured,rescuer; }
+    public void identity(StoreCompletion<Identity> completion) { typed((r,s,k,o,t)->new Identity(s,device.getPublic(),o.getPublic(),t),completion); }
+    public void configureServer(String url,String token,StoreCompletion<Boolean> completion) {
+        typed((r,s,k,o,t)->{
+            String value=token==null?"":token;
+            if(url==null||!url.matches("https?://[A-Za-z0-9.:\\[\\]-]{1,100}(/[A-Za-z0-9._~/-]{0,100})?")||!value.matches("[A-Za-z0-9_.-]{0,128}")) throw new GeneralSecurityException("INGEST_ENDPOINT_INVALID");
+            if(ingestKey==null) throw new GeneralSecurityException("INGEST_KEY_ASSET_MISSING");
+            r.setting("ingest_url",url); r.setting("ingest_token",value); return Boolean.TRUE;
+        },completion);
+    }
+    public void clearServer(StoreCompletion<Boolean> completion) { typed((r,s,k,o,t)->{ r.setting("ingest_url",""); r.setting("ingest_token",""); return Boolean.TRUE; },completion); }
+    /** Grant from the server, sealed to this phone's origin key (RescuerVault.sealGrant); a plain lab grant file is also accepted. */
+    public void importGrant(byte[] grant,StoreCompletion<Boolean> completion) {
+        final byte[] copy=grant==null?new byte[0]:grant.clone();
+        typed((r,s,k,o,t)->{
+            byte[] plain=null;
+            try { plain=RescuerVault.isSealedGrant(copy)?Crypto.openSealed(o.getPrivate(),o.getPublic(),RescuerVault.grantContext(Crypto.fingerprint(device.getPublic())),copy):copy.clone(); vault.importGrant(plain); query.clear(); return Boolean.TRUE; }
+            finally { if(plain!=null) Arrays.fill(plain,(byte)0); Arrays.fill(copy,(byte)0); }
+        },completion);
+    }
+    public void removeRescuerAccess(StoreCompletion<Boolean> completion) { typed((r,s,k,o,t)->{ vault.clear(); query.clear(); return Boolean.TRUE; },completion); }
+    public void beginRescuerRead(StoreCompletion<RescuerQuery.Page> completion) { typed((r,s,k,o,t)->{ query.begin(r,vault,SystemClock.elapsedRealtime()); return query.nextItems(r,vault,SystemClock.elapsedRealtime()); },completion); }
+    public void nextRescuerRead(StoreCompletion<RescuerQuery.Page> completion) { typed((r,s,k,o,t)->query.nextItems(r,vault,SystemClock.elapsedRealtime()),completion); }
+    public void summary(StoreCompletion<Summary> completion) {
+        typed((r,s,k,o,t)->{
+            Summary result=new Summary(); result.records=r.count(); result.storedBytes=r.byteCount(); result.pendingUpload=r.pendingDeliveryCount(); result.receipts=r.receiptCount();
+            String url=r.setting("ingest_url"); result.serverConfigured=url!=null&&!url.isEmpty()&&ingestKey!=null; result.rescuer=vault.provisioned(); result.neighborSos=NeighborSosAlerts.inspect(neighborSettings()).events;
+            for(SosEvent event:SosEvent.events(r.records()).values()) if(event.originFingerprint.equals(s.fingerprint)) result.ownSos++; return result;
+        },completion);
+    }
+    /** Like withStore, but keeps the engine's own upper-case refusal codes (e.g. UNAUTHORIZED_CREDENTIAL) for the app. */
+    private <T> void typed(StoreWork<T> work,StoreCompletion<T> completion) {
+        owner.execute(()->{ T value=null; String error=null;
+            try { initialize(); value=work.run(repo,source,signer,origin,recipient); }
+            catch(Exception failure) { String code=failure.getMessage(); boolean coded=failure instanceof GeneralSecurityException||failure instanceof IOException; error=coded&&code!=null&&code.matches("[A-Z][A-Z0-9_]{2,63}")?code:coded?"SECURITY_DENIED_OR_UNAVAILABLE":"STORE_OR_SECURITY_UNAVAILABLE"; }
+            completion.complete(value,error); });
     }
     private static int number(byte[] input,int minimum,int maximum) throws GeneralSecurityException {
         try { int value=Integer.parseInt(new String(input,StandardCharsets.UTF_8).trim()); if(value<minimum||value>maximum) throw new NumberFormatException(); return value; }

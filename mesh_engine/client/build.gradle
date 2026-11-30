@@ -1,0 +1,12 @@
+// Integration: pure-Java app-side account manager ("offline backend" on the phone, system-architecture.md section 2).
+// No Android or Flutter types, so it is unit-tested on the host and exercised against the real Spring Boot server.
+// org.json is compileOnly: Android ships it in the platform; host tests and the server tests add the same artifact.
+plugins { id 'java-library' }
+java { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+dependencies {
+    compileOnly 'org.json:json:20240303'
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'junit:junit:4.13.2'
+}
+jar { archiveFileName = 'mrbean-client.jar' }

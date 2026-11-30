@@ -1,5 +1,7 @@
 # Complete debug harness guide
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 This is a native-engine test harness, not a production rescue frontend. Current build: **0.10.0-auto-neighbor-sos-lab**, package `org.mrbean.harness`. It supports Phases 0–8. Scroll vertically to reach all sections. Buttons are asynchronous: wait for the result/status before repeating. Status blocks show metadata; only authorized private-read buttons display plaintext.
 
 ## Install and first run
@@ -119,7 +121,7 @@ The number field is shared by Generate N and Set test cap. Enter an integer; def
 | Generate protected test record | Creates IMPORTANT fixture excluded from routine pruning. Saturation rejects visibly; no false ACK or counter advance. |
 | Export metadata-only diagnostics | Writes unsigned-fixture profile/inventory to `mrbean-diagnostics.txt`; no payload. |
 
-All fixture mutation requires DEBUG. Default TEST_ONLY limits:15 records,131072 encoded bytes,8192 per record. These measure retained envelopes, not physical SQLite/index/key bytes. Raising cap is appropriate for a deliberate test; clearing data is not the first repair. Final retention is G3 OPEN. Existing fixtures change starting counts; record initial state rather than expecting fresh sequences every run.
+All fixture mutation requires DEBUG. Default limits (since 2026-10-24, integration E3): 512 records, 4194304 encoded bytes, 8192 per record (previously 15 records, 131072 bytes). These measure retained envelopes, not physical SQLite/index/key bytes. Raising cap is appropriate for a deliberate test; clearing data is not the first repair. Final retention is G3 OPEN. Existing fixtures change starting counts; record initial state rather than expecting fresh sequences every run.
 
 ## Phase 2 — security, selection and files
 

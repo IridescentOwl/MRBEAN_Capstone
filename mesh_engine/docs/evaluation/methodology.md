@@ -64,7 +64,7 @@ Justification of the BLE values: the prototype uses a GATT client that writes wi
 ### 3.5 Traffic
 - Every survivor creates one **routine record** every 60 s (first at a uniform random second in [0, 59]), as the engine's observation timer does.
 - *K* = 6 survivors (chosen uniformly without replacement) each raise one **SOS** at a uniform random whole minute in [5, 50].
-- Record sizes are measured once per JVM from the **real lab crypto** (RSA-2048 signatures and key wraps, AES-256-GCM): a routine record with a realistic location/battery observation JSON encodes to **1 787 B**, an SOS (128-character help text + observation, nested SOS envelope) to **3 417 B** (values recorded in `run-manifest.json`). Simulated records are SYNTHETIC envelopes padded to exactly these sizes; the repository's validator accepts only SYNTHETIC records (signature verification is not executed in simulation; it is covered by unit tests).
+- Record sizes are measured once per JVM from the **real lab crypto** (RSA-2048 signatures and key wraps, AES-256-GCM): a routine record with a realistic location/battery observation JSON encodes to **1 787 B**, an SOS (observation only, nested SOS envelope; since 2026-10-25, previously 3 417 B with a 128-character help text) to **3 262 B** (values recorded in `run-manifest.json`). Simulated records are SYNTHETIC envelopes padded to exactly these sizes; the repository's validator accepts only SYNTHETIC records (signature verification is not executed in simulation; it is covered by unit tests).
 - Retention is the engine's: latest 10 routine records per source stream, protected SOS records, global cap *C* (512 records in the baseline), byte cap max(128 KiB, *C* × 8 KiB).
 
 ### 3.6 Protocol behaviour mapped from the Android service

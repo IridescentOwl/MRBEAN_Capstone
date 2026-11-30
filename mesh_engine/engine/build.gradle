@@ -12,3 +12,20 @@ dependencies {
     testImplementation 'org.xerial:sqlite-jdbc:3.46.1.0'
     testRuntimeOnly 'org.slf4j:slf4j-nop:2.0.16'
 }
+// Integration E8: the pure-Java core (records, crypto, grants, receipts, sync logic) as a Java 8 jar for the Spring Boot
+// server, so the server verifies, decrypts and signs with the engine's exact code. Files that touch android.* are excluded.
+// Build: gradlew :engine:engineCoreJar -> engine/build/core/mrbean-engine-core.jar
+def engineCoreSources = fileTree('src/main/java') { include '**/*.java' }.filter { !it.text.contains('android.') }
+tasks.register('engineCoreClasses', JavaCompile) {
+    source = engineCoreSources
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('core/classes')
+    options.release = 8
+    options.encoding = 'UTF-8'
+}
+tasks.register('engineCoreJar', Jar) {
+    dependsOn 'engineCoreClasses'
+    from layout.buildDirectory.dir('core/classes')
+    archiveFileName = 'mrbean-engine-core.jar'
+    destinationDirectory = layout.buildDirectory.dir('core')
+}

@@ -1,13 +1,15 @@
 {
-  "date": "2026-10-24",
+  "date": "2026-11-30",
   "source": "F:\\projects\\capstone\\mrbean\\mesh_engine",
   "destination": "F:\\projects\\capstone\\mrbean\\Repo\\MRBEAN_Capstone\\mesh_engine",
-  "note": "Working-tree copy; generated/private/local files excluded; manifest excludes itself.",
-  "copied_files": 333,
-  "total_bytes": 2018007.0,
-  "verified_hashes": 333,
-  "evaluation_source_hashes_verified": 53,
-  "destination_status_outside_mesh_engine": "unchanged",
+  "note": "Working-tree copy (tracked + untracked, not ignored); generated/private/local files excluded; manifest excludes itself. Refresh of the 2026-10-24 transfer.",
+  "copied_files": 357,
+  "total_bytes": 2209954.0,
+  "verified_hashes": 357,
+  "added": 24,
+  "updated": 45,
+  "unchanged": 288,
+  "destination_only_files_kept": [],
   "files": [
     {
       "path": ".gitignore",
@@ -15,19 +17,59 @@
       "sha256": "524ce9821b025904fd12ed02840a84e1d5735b0fa78c7339a1dbc173a89c9761"
     },
     {
+      "path": "README.md",
+      "bytes": 11134,
+      "sha256": "e95ab42e6eadd414d8ee4a6dd5e45ae5277e39bb9ce6bd569770a9d6363bbc21"
+    },
+    {
       "path": "build.gradle",
       "bytes": 130,
       "sha256": "d7b3f24775356464154b5b608f49f746a7a3a943f60eb5c59011428e246fc77e"
     },
     {
+      "path": "client/build.gradle",
+      "bytes": 753,
+      "sha256": "f04ed8622811e8b48538983a08cf3c4f921641b05105c3204b182bc4227b3086"
+    },
+    {
+      "path": "client/src/main/java/org/mrbean/client/AccountManager.java",
+      "bytes": 9839,
+      "sha256": "4380eefb2a273f74ac6f002fb587f31306a8619d0e65bf18b201fa863eeca00f"
+    },
+    {
+      "path": "client/src/main/java/org/mrbean/client/AppEngine.java",
+      "bytes": 824,
+      "sha256": "8835ae3ec787f19575f61a066bc9fdf4c5cdbb7db57f74228202db306b41acc3"
+    },
+    {
+      "path": "client/src/main/java/org/mrbean/client/Base64Decoder.java",
+      "bytes": 1160,
+      "sha256": "7cd2921cbad7980ebc1902ada1f3b37b64e71487624b904e2b4968d0b82af848"
+    },
+    {
+      "path": "client/src/main/java/org/mrbean/client/ServerClient.java",
+      "bytes": 3577,
+      "sha256": "04ad05c1d57f5abee0a309c58f46a90507cc26aa9944b7531cf8b638cf2a2505"
+    },
+    {
+      "path": "client/src/main/java/org/mrbean/client/SessionStore.java",
+      "bytes": 240,
+      "sha256": "0789464e46d381855861812c96ebde184d3fc84f896965518d4cc0f1e1fa67ed"
+    },
+    {
+      "path": "client/src/test/java/org/mrbean/client/AccountManagerTest.java",
+      "bytes": 7907,
+      "sha256": "8964980014e7cc719dbb9f3915836c0930f99f758ced94f100c808c3b52a10f9"
+    },
+    {
       "path": "docs/architecture.md",
-      "bytes": 7702,
-      "sha256": "dc0aaaec9d454be2e18c64b909eea1467e1d98efe0073fc13c047b72a55303fc"
+      "bytes": 8336,
+      "sha256": "93935fbefb8eb7fceb0c4f6901a268e334337a58f62ff8f529d731c7db57ab11"
     },
     {
       "path": "docs/automatic-wifi-neighbor-sos.md",
-      "bytes": 8641,
-      "sha256": "1e842208f56c38e93ccf9eba0cc4fb306e2cdae9ce8ae319a35bc993a62930b7"
+      "bytes": 9272,
+      "sha256": "93fac504631a0a71a36b70d70b6af8f9ef10562bbfcf196c0bc2ef8e6ce7db44"
     },
     {
       "path": "docs/checkpoints/automatic-neighbor-results.md",
@@ -155,6 +197,11 @@
       "sha256": "f3757577b2ed84f6ce5dde02138ad26c9550179d5fe186c41c6b0972c7db0cb6"
     },
     {
+      "path": "docs/checkpoints/phase-12-guide.md",
+      "bytes": 7966,
+      "sha256": "05182841d4f3f324d95adcf1dad5ab6b8f5cce1cb4059a097809b0092d66447e"
+    },
+    {
       "path": "docs/checkpoints/phases-06-08-phone-check.md",
       "bytes": 4625,
       "sha256": "6627fd701f2ca5b51d6f8c25ed15b2d3eefd7127aab1d617fe4156ac2c050d88"
@@ -166,38 +213,53 @@
     },
     {
       "path": "docs/compatibility.md",
-      "bytes": 5267,
-      "sha256": "7d8bbef3e1adf8ef0a26a1c29d9de2a9f6254267ef1963042e2887274c5fb026"
+      "bytes": 5852,
+      "sha256": "a208a1667a0738e508ac2d5238bafad4ddf7dffdc56eaffc9cf87a9ac25e251b"
     },
     {
       "path": "docs/debug-app.md",
-      "bytes": 23578,
-      "sha256": "ac8c16a4ad8e5a71ed46e2865e1e5483e4eeb6e216922f15f79826f0e6a812aa"
+      "bytes": 24268,
+      "sha256": "f2701b83fbbc71af37950f8c2eb160cbe04321606cb72ebeb00066d7156a4844"
     },
     {
       "path": "docs/debugging.md",
-      "bytes": 11142,
-      "sha256": "76de5a7f6378453f970e5d18795486431336414d3208323095e3132b4ddf97ef"
+      "bytes": 11727,
+      "sha256": "524091c56fffb68280eb2def51bb2380d3104117805458be39a4ac908e8d27ef"
     },
     {
       "path": "docs/decisions.md",
-      "bytes": 11081,
-      "sha256": "62ce9e3c227c3013828fad715654c7001170a101a96298e88ecf416f18765c77"
+      "bytes": 24333,
+      "sha256": "5ed7c60b7607aa2ec07a1628fb9857d9ebf78ebe589a9918afeeaacbbf5fba19"
     },
     {
       "path": "docs/delivery-gateway.md",
-      "bytes": 8357,
-      "sha256": "b5cf989da37ea62537e8d95f5dab386b1064983d1632ceb911bb97c16bc23116"
+      "bytes": 9004,
+      "sha256": "02f7575b554651d7eae4ab61535b000207395c95461caffc187a0f5948bda475"
+    },
+    {
+      "path": "docs/demo-guide-detailed.md",
+      "bytes": 24204,
+      "sha256": "eec1b7b36777e67043e36c0b8c646ca30fe2b3f8a5eeaa6fdb54f8372430cea2"
+    },
+    {
+      "path": "docs/demo-guide.md",
+      "bytes": 11497,
+      "sha256": "5c9a97635b141b26edbbad9a2eeb0a05351f87d068eff635eead2cc444cd0467"
+    },
+    {
+      "path": "docs/engine-api.md",
+      "bytes": 5735,
+      "sha256": "dc0fc1339d74c95867fa6a61436a7a1d092ec7aeb6505300515f9b42ec571ef8"
     },
     {
       "path": "docs/engine_walkthrough.md",
-      "bytes": 31008,
-      "sha256": "473130f71d8db26f23bc35875e6e3570dd7c47795c0fe53d77d883adc2cde6e8"
+      "bytes": 31822,
+      "sha256": "ef244edc09976bd0f61f9180cab2adbc7a26df8e9d918935b88522c0995a3c5e"
     },
     {
       "path": "docs/evaluation/evaluation.md",
-      "bytes": 36994,
-      "sha256": "b37c993a626e70a6af810ebe8e3be981951f5e4bfaee7e0002e9f36200f1574c"
+      "bytes": 38790,
+      "sha256": "73fac906e58dac218b859c9701d0ea6cf00b721269f119c17342adb827bf6d40"
     },
     {
       "path": "docs/evaluation/fig-coverage.svg",
@@ -226,8 +288,8 @@
     },
     {
       "path": "docs/evaluation/fig-sensitivity.svg",
-      "bytes": 11172,
-      "sha256": "c3ffe35ead9c52bc3c3e64fa4d555d28ee6f1b4d35d29958b648cc94911d237c"
+      "bytes": 11175,
+      "sha256": "049cf1dfa0be9152d1ad51f9be35352d95e50861bc7c7c7464771a8e6c30f3c6"
     },
     {
       "path": "docs/evaluation/fig-storage-cap.svg",
@@ -236,8 +298,8 @@
     },
     {
       "path": "docs/evaluation/methodology.md",
-      "bytes": 31594,
-      "sha256": "ba966409e31075cd49dc62d11af7a1e81dbd0bc130d263a37d169b57c6138ef5"
+      "bytes": 31376,
+      "sha256": "a2d3a4743e0e0c0b854454d1eef097b122900b354f9b4d42beef6a9868fbc969"
     },
     {
       "path": "docs/evaluation/phone-calibration-results.md",
@@ -251,8 +313,8 @@
     },
     {
       "path": "docs/evaluation/raw-flood-runs.csv",
-      "bytes": 69427,
-      "sha256": "eb43b08cbba89b21e443c7572ef3c8481fd66ed74f1b5b672686c9fe6f66d544"
+      "bytes": 69421,
+      "sha256": "f1068e0d87b294fea30da834e3ee57571c7b06833c5818549e0b1e9a54299a31"
     },
     {
       "path": "docs/evaluation/raw-strategy-runs.csv",
@@ -261,23 +323,23 @@
     },
     {
       "path": "docs/evaluation/run-manifest.json",
-      "bytes": 8343,
-      "sha256": "7aa79d5393dd4670b6ab714aa8247ed5c115d5231c3af6128c6bc16f9968eb35"
+      "bytes": 8605,
+      "sha256": "1dae35486f48932258ceef8f424dc1afa3941cfa3f34ce149ea8d430e66458a4"
     },
     {
       "path": "docs/evaluation/simulation-progress.log",
-      "bytes": 18499,
-      "sha256": "33ea8b45b6877719ba3ee894df7895227af6bf4477c2521afa7b96f96a875e5e"
+      "bytes": 18493,
+      "sha256": "10f6820cc529874e44fab4ad117d60ad397861ddf7d6ef180453cc982f2ddbed"
     },
     {
       "path": "docs/evaluation/simulation-results.md",
       "bytes": 18598,
-      "sha256": "861359f11f724c24971e3ffa75a974b257ccd2eadacd04f18647d69eb2ce0d74"
+      "sha256": "7bf3cac21dcaeb389ef26a90ca832f6be2e84afa472cbeddbd701a96ba6a1b3f"
     },
     {
       "path": "docs/evaluation/statistics.json",
-      "bytes": 141210,
-      "sha256": "9ba949de4e8c9781daf097b202c5b195e76495160a56f83dc55e1b45553595d5"
+      "bytes": 141533,
+      "sha256": "80799708b4112a22dd882f7aeea809fe24e3c59249ff9780acf9d3337fd58497"
     },
     {
       "path": "docs/evidence/automatic-neighbor-apk-verification.txt",
@@ -315,14 +377,14 @@
       "sha256": "f2f7e7908fe5136bd4878688bf145cd7fbaf264e0f1a4dd9322b23c3115d822f"
     },
     {
-      "path": "docs/evidence/automatic-neighbor-unit-results/TEST-org.mrbean.engine.cluster.ClusterTest.xml",
-      "bytes": 1394,
-      "sha256": "30ecfaf0a914c2d263802c34db6de88274a788568f4c213f8c674a2594807de5"
-    },
-    {
       "path": "docs/evidence/automatic-neighbor-unit-results/TEST-org.mrbean.engine.MeshEngineTest.xml",
       "bytes": 1007,
       "sha256": "d13bcc1cf45b13dc5819a1fef088fb59d0d9cd876aeb49659ae3eb0d2b1b2f49"
+    },
+    {
+      "path": "docs/evidence/automatic-neighbor-unit-results/TEST-org.mrbean.engine.cluster.ClusterTest.xml",
+      "bytes": 1394,
+      "sha256": "30ecfaf0a914c2d263802c34db6de88274a788568f4c213f8c674a2594807de5"
     },
     {
       "path": "docs/evidence/automatic-neighbor-unit-results/TEST-org.mrbean.engine.sampling.SamplingTest.xml",
@@ -670,21 +732,6 @@
       "sha256": "bf234816128801f5bdfec6f9cee9c3ebe7b2c69cb3f8736a44fea92d31876a8d"
     },
     {
-      "path": "docs/evidence/phase-06-unit-results/binary/output.bin",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "docs/evidence/phase-06-unit-results/binary/output.bin.idx",
-      "bytes": 1,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
-    },
-    {
-      "path": "docs/evidence/phase-06-unit-results/binary/results.bin",
-      "bytes": 7684,
-      "sha256": "376c87bcd26babfde121a02f6364819694606c61fe231d05f79c11f0b677a1da"
-    },
-    {
       "path": "docs/evidence/phase-06-unit-results/TEST-org.mrbean.engine.MeshEngineTest.xml",
       "bytes": 1005,
       "sha256": "3be46f44814c5eb8ec23398bb094b5c56707c4f6e42b5b903e3346e332593d82"
@@ -730,6 +777,21 @@
       "sha256": "89a0dd5419a3c3120344bbbd7d06d512a99ed0d6bd34ed9e5c9ad0737b7bb020"
     },
     {
+      "path": "docs/evidence/phase-06-unit-results/binary/output.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/phase-06-unit-results/binary/output.bin.idx",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "docs/evidence/phase-06-unit-results/binary/results.bin",
+      "bytes": 7684,
+      "sha256": "376c87bcd26babfde121a02f6364819694606c61fe231d05f79c11f0b677a1da"
+    },
+    {
       "path": "docs/evidence/phase-07-build.txt",
       "bytes": 5525,
       "sha256": "12bec2bb061e281f7a758ac74bbaf500743144e71d084c47bfeebbf1b2245ec3"
@@ -738,21 +800,6 @@
       "path": "docs/evidence/phase-07-final-build.txt",
       "bytes": 3987,
       "sha256": "91712d86196a8a4eaf1d2357d913d4e463aad3f88c77e5a651cbd4770aa860ef"
-    },
-    {
-      "path": "docs/evidence/phase-07-unit-results/binary/output.bin",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "docs/evidence/phase-07-unit-results/binary/output.bin.idx",
-      "bytes": 1,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
-    },
-    {
-      "path": "docs/evidence/phase-07-unit-results/binary/results.bin",
-      "bytes": 8345,
-      "sha256": "d246dabf96e401e075e1a0d5a2c9d29e77a82ef12d7f1183729ad700d876c112"
     },
     {
       "path": "docs/evidence/phase-07-unit-results/TEST-org.mrbean.engine.MeshEngineTest.xml",
@@ -805,6 +852,21 @@
       "sha256": "bbe9bb7d6b980d7ed6150c8bfbdb18389a88b7d6b0806d8bc1873c3369ec7909"
     },
     {
+      "path": "docs/evidence/phase-07-unit-results/binary/output.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/phase-07-unit-results/binary/output.bin.idx",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "docs/evidence/phase-07-unit-results/binary/results.bin",
+      "bytes": 8345,
+      "sha256": "d246dabf96e401e075e1a0d5a2c9d29e77a82ef12d7f1183729ad700d876c112"
+    },
+    {
       "path": "docs/evidence/phase-08-apk-verification.txt",
       "bytes": 188,
       "sha256": "13b299ad6f24fc9aaa6b1d25ab850c800a72d8037b910bd7ab0c2dd63eb643e4"
@@ -840,14 +902,14 @@
       "sha256": "6bc12bc876d37228638851660d51f35cc2ea27a945e51770d163310dd4e9e533"
     },
     {
-      "path": "docs/evidence/phase-08-unit-results/TEST-org.mrbean.engine.cluster.ClusterTest.xml",
-      "bytes": 1252,
-      "sha256": "dbba9f7230df136aef93da5dbc5ef36d348fe3922ad5a801dd5d61d8fe8a622e"
-    },
-    {
       "path": "docs/evidence/phase-08-unit-results/TEST-org.mrbean.engine.MeshEngineTest.xml",
       "bytes": 1007,
       "sha256": "2d1567fab7d74985dacdf5e96b2d57e040bc9b4fabbde26659e8ef6bd0ea67fd"
+    },
+    {
+      "path": "docs/evidence/phase-08-unit-results/TEST-org.mrbean.engine.cluster.ClusterTest.xml",
+      "bytes": 1252,
+      "sha256": "dbba9f7230df136aef93da5dbc5ef36d348fe3922ad5a801dd5d61d8fe8a622e"
     },
     {
       "path": "docs/evidence/phase-08-unit-results/TEST-org.mrbean.engine.sampling.SamplingTest.xml",
@@ -925,6 +987,11 @@
       "sha256": "55d5ab77253e3191e01d636aa9976d1a5cb824be28f28398bb48e6a18250a089"
     },
     {
+      "path": "docs/evidence/phase-11-unit-results/TEST-org.mrbean.engine.MeshEngineTest.xml",
+      "bytes": 1007,
+      "sha256": "6c1617a5a4d5f2274d75bd693b632b8ccd23511e966efbe97436c29cbed663c0"
+    },
+    {
       "path": "docs/evidence/phase-11-unit-results/TEST-org.mrbean.engine.cluster.ClusterTest.xml",
       "bytes": 1394,
       "sha256": "e454d5339f159d9bd72c1e26d161482c4215d1f69bad64e8354021545bba58dd"
@@ -943,11 +1010,6 @@
       "path": "docs/evidence/phase-11-unit-results/TEST-org.mrbean.engine.delivery.ProbeCoordinatorTest.xml",
       "bytes": 1399,
       "sha256": "bf9f062173618a66c890ed835f44d6dcc4fcf5edb252425e0cae69634bfd7a0a"
-    },
-    {
-      "path": "docs/evidence/phase-11-unit-results/TEST-org.mrbean.engine.MeshEngineTest.xml",
-      "bytes": 1007,
-      "sha256": "6c1617a5a4d5f2274d75bd693b632b8ccd23511e966efbe97436c29cbed663c0"
     },
     {
       "path": "docs/evidence/phase-11-unit-results/TEST-org.mrbean.engine.sampling.SamplingTest.xml",
@@ -1020,14 +1082,39 @@
       "sha256": "5ec4b161a93e0680cd7d03d7df8c18de6da8fcc6c3d6b720108df357b314c087"
     },
     {
+      "path": "docs/evidence/phase-12-demo-summary.txt",
+      "bytes": 1567,
+      "sha256": "6af693edc0aac5eeef00a4d229828fcf468ea2f859d8d3c29fa41282ef75ac60"
+    },
+    {
+      "path": "docs/evidence/phase-12-device-tests-all.txt",
+      "bytes": 4874,
+      "sha256": "080075bbbdddf30aa1b931529cf1153a3856ea8336aa2ef1e46db17753978e2a"
+    },
+    {
+      "path": "docs/evidence/phase-12-device-tests.txt",
+      "bytes": 2169,
+      "sha256": "0e92da7671c0ea1d5d65fa8c0733612021cd726a5b8666885e18b2621b9bad73"
+    },
+    {
+      "path": "docs/evidence/phase-12-sos-change-device-tests.txt",
+      "bytes": 5264,
+      "sha256": "4d58e2ccc484bf3f8980675144dd3665994760712c55b0c29865b8219df30704"
+    },
+    {
       "path": "docs/final-demo-guide.md",
-      "bytes": 6024,
-      "sha256": "f53cd2272a9100989e68b6e049aea334de74acb210729f060ca0756e5518d052"
+      "bytes": 6931,
+      "sha256": "961fa133575281876f698975d849d0bf86c699949b3221e0b82497f3a5a6521d"
     },
     {
       "path": "docs/implemented_architecture.md",
-      "bytes": 47609,
-      "sha256": "ed07aa45c0ce41e2aad9b7d92113f893ec4edbec32c31e5415fb08a7d4fdbbb9"
+      "bytes": 49785,
+      "sha256": "e0d0ffecabcd8ec2963cf09701aa097277b1ce0fe923c129b4cbfbd51680e977"
+    },
+    {
+      "path": "docs/integration-plan.md",
+      "bytes": 10766,
+      "sha256": "dace6fc0a7253b6a9115700129bbaa2040fce2355ba25728ecd2412f4bd77f4f"
     },
     {
       "path": "docs/merkle-hybrid-sync.md",
@@ -1050,19 +1137,19 @@
       "sha256": "2cd14b98294209f6e2a9e0446a75dcc27ca4957b1bf58b1b8c8d61c163d50d84"
     },
     {
-      "path": "docs/paper/section4_evaluation_humanized.tex",
-      "bytes": 29164,
-      "sha256": "d306e9478a28a845d5a122fa5f6ee2e7e62bd0ae64b065d7b10bd1c538f0d340"
-    },
-    {
       "path": "docs/paper/section4_evaluation.tex",
       "bytes": 29355,
       "sha256": "97e7afbf2c4a838d331f5cf20c8b46bdd6cb061a15c41da55c23e0cc05c9837a"
     },
     {
+      "path": "docs/paper/section4_evaluation_humanized.tex",
+      "bytes": 29164,
+      "sha256": "d306e9478a28a845d5a122fa5f6ee2e7e62bd0ae64b065d7b10bd1c538f0d340"
+    },
+    {
       "path": "docs/radio-sync.md",
-      "bytes": 9152,
-      "sha256": "a68cbce67598ab4398f68a40d87562fa7997175527b65d3289187998721f353c"
+      "bytes": 9737,
+      "sha256": "d32ddf5b0eadfccc2d86475c110442fb0d27e9f45a37f26232a5628dee7b433a"
     },
     {
       "path": "docs/references/MRBEAN_Base_Architecture_Specification.md",
@@ -1081,23 +1168,33 @@
     },
     {
       "path": "docs/security.md",
-      "bytes": 9729,
-      "sha256": "bcee249e30662644e2c68fc561cff9cd81ab9ed9d60914e1497905c053386046"
+      "bytes": 10314,
+      "sha256": "149f2b2e99836a5fefb558c22d382688d76a919e2309ed9f6a1713c82f0cc23a"
+    },
+    {
+      "path": "docs/server-data-model.md",
+      "bytes": 11597,
+      "sha256": "e9e8d938f7893063a00fcd70f47c3009de18df48409261bc97a328c498f8add8"
     },
     {
       "path": "docs/sos-wifi-clusters.md",
-      "bytes": 5873,
-      "sha256": "a68319f102e6f02b5659555373cfb574c462d702595d8de46482f1c331d89b39"
+      "bytes": 6458,
+      "sha256": "b915d2c01c27ea9b450f18623d8cdb55a8336b3d23efeb6d0a485a9392209d4f"
     },
     {
       "path": "docs/storage.md",
-      "bytes": 7424,
-      "sha256": "3156e6647bfa97bcb55faa17137ef3804732415694af6aa3cd46bec49fb866a8"
+      "bytes": 8082,
+      "sha256": "45c66f34118c452df147ed40c5838d250d48c01c3fa73b3f153b6c3c7985af62"
+    },
+    {
+      "path": "docs/system-architecture.md",
+      "bytes": 11494,
+      "sha256": "9a0977112c46938e75d9bef2ed9c2ac42e2355ac3e001126d9f3313ffc67073b"
     },
     {
       "path": "engine/build.gradle",
-      "bytes": 752,
-      "sha256": "dc2decb56a2020cd0f7b02eab74fff417cc1c05c2ea932b3e5b41c24d6c0a94b"
+      "bytes": 1664,
+      "sha256": "b14517924e7d6e5e9c3941eb1fa7c3c70f2494e4863b619eac631f2b296032fd"
     },
     {
       "path": "engine/src/main/AndroidManifest.xml",
@@ -1106,13 +1203,58 @@
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/AndroidDelivery.java",
-      "bytes": 10097,
-      "sha256": "f1e25f1e736e7a68c07b5e1168d472240df2aa87c9be7039ca6a409f13e838e1"
+      "bytes": 10140,
+      "sha256": "5fa520eb51584eda324c65c804e4117138a35ed92c955fb8e4e742b5041b40b1"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/AndroidEngineFactory.java",
       "bytes": 2198,
       "sha256": "4e15785f38648da4824de5db20f7f13610bf5af0112cfaf6a6f8de4cfa4836f4"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/DebugFoundation.java",
+      "bytes": 4601,
+      "sha256": "1ba61a22306e44e914c1bb5a4adab9737c981ee5cb2b19340c59aff36b539820"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/DebugSecurity.java",
+      "bytes": 24629,
+      "sha256": "9c1f35b07b6d132c9a17c5f3338789bc4246c5093f221bc348ed1c78e0020ba8"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/EngineCapabilities.java",
+      "bytes": 572,
+      "sha256": "8fc0b92778fd079a2866c42ea77b99054cc8fca7ee3531a3ba9f11859e8345a1"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/EngineConfig.java",
+      "bytes": 1030,
+      "sha256": "56db038b13da87ed539ec67fb48c976a166d03690d37557da25125fd6dc806df"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/MeshApi.java",
+      "bytes": 7201,
+      "sha256": "75cbe4befab47da61a9d5a6b4a0f14a55839bec4a7b9538bc17b52690b41c7be"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/MeshApplication.java",
+      "bytes": 567,
+      "sha256": "29b6a706e7362d59229a5118c5ec1cd7d7eb6502d8381d4d768203cff87755a9"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/MeshEngine.java",
+      "bytes": 2591,
+      "sha256": "3ea2e6bd14464509ded4ca5b448b89a637d91eb9b017b95438ce92c014be79a0"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/MetricsLog.java",
+      "bytes": 1606,
+      "sha256": "9c793d3ec8aaf088d5665cfe06d199d8a7f202055c608931c5a87e1c2bb6c795"
+    },
+    {
+      "path": "engine/src/main/java/org/mrbean/engine/NativeEngineService.java",
+      "bytes": 26889,
+      "sha256": "35b83e514b9aaf16c54ff99f38a592aaa3049e646df59bb7716c8f14f417f472"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/cluster/ClusterController.java",
@@ -1133,16 +1275,6 @@
       "path": "engine/src/main/java/org/mrbean/engine/cluster/CustomLocalStrategy.java",
       "bytes": 2308,
       "sha256": "090de5626409e721e78a715a6f72a6b6421b30c38da429c4307c7217dcdb7b29"
-    },
-    {
-      "path": "engine/src/main/java/org/mrbean/engine/DebugFoundation.java",
-      "bytes": 4601,
-      "sha256": "1ba61a22306e44e914c1bb5a4adab9737c981ee5cb2b19340c59aff36b539820"
-    },
-    {
-      "path": "engine/src/main/java/org/mrbean/engine/DebugSecurity.java",
-      "bytes": 19607,
-      "sha256": "a2c1a76ab50843f37120f5a5b57a8ea919e1ce29f8bde9f4b34ac1f0ff262cd2"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/delivery/DeliveryAdapter.java",
@@ -1170,31 +1302,6 @@
       "sha256": "3ca9e64cded7abb27a97688177bd85143bb2d1c6aad38c2ab6d5f2375035f06b"
     },
     {
-      "path": "engine/src/main/java/org/mrbean/engine/EngineCapabilities.java",
-      "bytes": 572,
-      "sha256": "8fc0b92778fd079a2866c42ea77b99054cc8fca7ee3531a3ba9f11859e8345a1"
-    },
-    {
-      "path": "engine/src/main/java/org/mrbean/engine/EngineConfig.java",
-      "bytes": 1030,
-      "sha256": "56db038b13da87ed539ec67fb48c976a166d03690d37557da25125fd6dc806df"
-    },
-    {
-      "path": "engine/src/main/java/org/mrbean/engine/MeshEngine.java",
-      "bytes": 2591,
-      "sha256": "3ea2e6bd14464509ded4ca5b448b89a637d91eb9b017b95438ce92c014be79a0"
-    },
-    {
-      "path": "engine/src/main/java/org/mrbean/engine/MetricsLog.java",
-      "bytes": 1606,
-      "sha256": "9c793d3ec8aaf088d5665cfe06d199d8a7f202055c608931c5a87e1c2bb6c795"
-    },
-    {
-      "path": "engine/src/main/java/org/mrbean/engine/NativeEngineService.java",
-      "bytes": 25073,
-      "sha256": "bf386229a1259c43dad602af02ab8b0014a7f8b8e1c3647800a323df61aad0c0"
-    },
-    {
       "path": "engine/src/main/java/org/mrbean/engine/records/Bytes.java",
       "bytes": 1677,
       "sha256": "58128ec2a1705d2558724c00bd7b9ac2cef42640fd30e8cfdf795441235afe80"
@@ -1216,8 +1323,8 @@
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/sampling/AndroidSampler.java",
-      "bytes": 4365,
-      "sha256": "623f2c12ca57e441cc5105becc14fbbb112314142bf737e36e904984820adfd5"
+      "bytes": 6034,
+      "sha256": "6ce8b8ca08e68ed3b43574fdf6ef3be06dc8abb7b316265f5c558616a1cfd894"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/sampling/Observation.java",
@@ -1246,13 +1353,13 @@
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/security/Crypto.java",
-      "bytes": 8254,
-      "sha256": "4a1735d7a7c26711fa41aaa8b0f09663ee5eec6e8c3572811a25b852f57167d2"
+      "bytes": 10875,
+      "sha256": "7bfb79f1dd925633a8e4dbb5f418303506f929305ad5ac07eaf1f5d906aa48db"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/security/NeighborSosAlerts.java",
-      "bytes": 3981,
-      "sha256": "a7a422f937986bc9631212cd82fb79690fde2969d1182cba45e2f23213a1201e"
+      "bytes": 5673,
+      "sha256": "17e56728ef10a0830369c897240858b5a9aec7eb03ec193e290fb4e676b24ec4"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/security/RescuerEncounter.java",
@@ -1261,18 +1368,18 @@
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/security/RescuerQuery.java",
-      "bytes": 2427,
-      "sha256": "6a305f04e53f79b7f0a6964d49342d389bb4e9ea310df565f01149052459d9e4"
+      "bytes": 4231,
+      "sha256": "82b84d0da3fb915cff51e302866b876849c673f48f24158c45e680f8fe02f105"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/security/RescuerVault.java",
-      "bytes": 6824,
-      "sha256": "61769d5a50b0c880ea1929236fd1fa6e5d3df839251cc0fc64c232839853de0c"
+      "bytes": 7746,
+      "sha256": "a6658306e6f30a6653603fb2220e72bf3f7b63f14704224d792e605227acfc28"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/security/SosEvent.java",
-      "bytes": 7882,
-      "sha256": "ea2868a42059fa7fe38785f4532c971b7ec9fc7400bff8aeac4c3d5f23405f5e"
+      "bytes": 6676,
+      "sha256": "fb1fb140908ebb9f33930987c1fd3cffbe493566988dcd4346b2cfc8347d95d6"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/storage/AndroidSqlDatabase.java",
@@ -1281,8 +1388,8 @@
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/storage/RecordRepository.java",
-      "bytes": 14404,
-      "sha256": "34dbad6cb38de0a671bc73d9032f3560ff2c701b760e9e3f8186a953de1efe1a"
+      "bytes": 14639,
+      "sha256": "75d3772cfcffcd65a8c06e09c255172d9c58fd1319f341238abf76e52bf9dc12"
     },
     {
       "path": "engine/src/main/java/org/mrbean/engine/storage/Schema.java",
@@ -1350,6 +1457,16 @@
       "sha256": "e7deb780324007095316428507cf2be9caba0b99852c764219b48d256441db50"
     },
     {
+      "path": "engine/src/test/java/org/mrbean/engine/MeshApiTest.java",
+      "bytes": 626,
+      "sha256": "7cf13d61ad438a4ded922e604e1b1a609106cdd3dec9138e56cd51c2cdc58c8a"
+    },
+    {
+      "path": "engine/src/test/java/org/mrbean/engine/MeshEngineTest.java",
+      "bytes": 3590,
+      "sha256": "1b9a387919b57e9ae8fe9c788458baa31cf09b335507954c73b85bf68f6c4373"
+    },
+    {
       "path": "engine/src/test/java/org/mrbean/engine/cluster/ClusterTest.java",
       "bytes": 5508,
       "sha256": "ef0df36e2df5084f697e6110c04f571e400dda72daf8a9166c5cb2b8be93f1e4"
@@ -1361,18 +1478,13 @@
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/delivery/HttpDeliveryTest.java",
-      "bytes": 12463,
-      "sha256": "84d982b3cb321156e5d0ed5c93f3ac0980f115de3f84edc7d172107b27470aa1"
+      "bytes": 12402,
+      "sha256": "e039883c2af06ddcd9be05d85e9543ef6590beb68ec9c9fd8ea97946adb710fa"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/delivery/ProbeCoordinatorTest.java",
       "bytes": 6836,
       "sha256": "31aace30f6fd3f83a9736e7d6bed58dec48b8853e18def8031a2a0b80fb6b827"
-    },
-    {
-      "path": "engine/src/test/java/org/mrbean/engine/MeshEngineTest.java",
-      "bytes": 3590,
-      "sha256": "1b9a387919b57e9ae8fe9c788458baa31cf09b335507954c73b85bf68f6c4373"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/sampling/SamplingTest.java",
@@ -1381,8 +1493,8 @@
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/security/NeighborSosAlertsTest.java",
-      "bytes": 4619,
-      "sha256": "bc0a595ad253dd78ebaf1da5daf56fcdfd7e02636fc1e5053eac72ac2ad3c582"
+      "bytes": 6056,
+      "sha256": "12d0e7982648acdef7a6739687db1a69010c1147c3a403d6a07fd106db9c7363"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/security/RescuerEncounterTest.java",
@@ -1391,18 +1503,18 @@
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/security/SecurityTest.java",
-      "bytes": 11958,
-      "sha256": "b0c36bea351a0f911b6853386367a6c93a70234ff515e953db909b29fa3d4c56"
+      "bytes": 15032,
+      "sha256": "5ea1f204be7737412c893b6ddc4a1d87b565ca76d101853c26739144affabd24"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/security/SosEventTest.java",
-      "bytes": 7796,
-      "sha256": "f38c429d2938caaea6605a5d4135a2b8e55dca5b76bf92462561259a06f08e2b"
+      "bytes": 8416,
+      "sha256": "1b2c11dc29b7cd638b5a68e817eafa1070f5b8d789c2ce19c96184b137ece2f5"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/sim/MeshSimulator.java",
-      "bytes": 32608,
-      "sha256": "b93d6febb869d5b27d289595ae236acb9e565a30f6fa76bff299aeb6d9586753"
+      "bytes": 32480,
+      "sha256": "0ab2de95f2f38e3772172d3c6850b1aa17df847e9187656ff8d8b13c362626c9"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/sim/SimulationReportTest.java",
@@ -1426,8 +1538,8 @@
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/storage/RepositoryTest.java",
-      "bytes": 8827,
-      "sha256": "6c05bf90a038bc4bb167bc4d0a3aa21b1ac2ea53547fd5bf1fed31c425b54e53"
+      "bytes": 9311,
+      "sha256": "1b8727e70ab69d486b206056ab9c72327c886e69a57ed9142f21f9cb2b372ce0"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/sync/MerkleSyncTest.java",
@@ -1436,8 +1548,8 @@
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/sync/PersistentSyncTest.java",
-      "bytes": 4977,
-      "sha256": "7cd575bd6495656193a3b16c51b2159d08b2941ef513e5ec1cd8599a27e82cd1"
+      "bytes": 4647,
+      "sha256": "ed6852079414c4b064fbedb6ae920b6be1195959ffa0eb64e27a5314743c4f8f"
     },
     {
       "path": "engine/src/test/java/org/mrbean/engine/sync/SyncTest.java",
@@ -1486,8 +1598,13 @@
     },
     {
       "path": "harness/build.gradle",
-      "bytes": 661,
-      "sha256": "37ab20c2fcc23119987f2de8806b35cacaa94bbf1bc1dccc101754c407720980"
+      "bytes": 809,
+      "sha256": "18e3ef06b881b02dbbb03841010f617992be6d8af58ec73f0c62ee6dd000d62f"
+    },
+    {
+      "path": "harness/src/androidTest/java/org/mrbean/harness/BackendIntegrationTest.java",
+      "bytes": 3765,
+      "sha256": "48ee238006ad8e22a2fb9b8cbc070a2237146ad3aa262356dbe1e31b831e6ce6"
     },
     {
       "path": "harness/src/androidTest/java/org/mrbean/harness/HarnessLifecycleTest.java",
@@ -1530,14 +1647,19 @@
       "sha256": "1fe5823aa4959c603f6cdd6aa8078dc2d8b18ff27dff64881ae794d1c650e574"
     },
     {
+      "path": "harness/src/main/java/org/mrbean/harness/BackendBridge.java",
+      "bytes": 3264,
+      "sha256": "022efebfcbf6fb7e05e48af5781d29c7b5e83d97cd3b0a1ccf6ef215142e3d62"
+    },
+    {
       "path": "harness/src/main/java/org/mrbean/harness/HarnessApplication.java",
       "bytes": 1458,
       "sha256": "0c9fc4dcb1d872e32fa1f286e80e76f140484d55364c8d7308ab4389a407446e"
     },
     {
       "path": "harness/src/main/java/org/mrbean/harness/MainActivity.java",
-      "bytes": 24220,
-      "sha256": "b8d83bffaefd257223557e0cb5c85a11953c7a8bb5acd968e14fb35cc8563999"
+      "bytes": 29495,
+      "sha256": "c0f68955566cbd83f7d7909d2c9f5c05921c9d24cf722af2dd06430fc6d57f25"
     },
     {
       "path": "harness/src/main/res/drawable/ic_mrbean.xml",
@@ -1600,11 +1722,6 @@
       "sha256": "276bc0a6d61d67039f4b56b3115c4bcb95385566008dd5a76c28056fd1246e20"
     },
     {
-      "path": "README.md",
-      "bytes": 9528,
-      "sha256": "3cea8da8ef35f13cfb1aeeb9995ea7b1167af6750a718c8b41ac0aa0e8656349"
-    },
-    {
       "path": "scripts/build.ps1",
       "bytes": 569,
       "sha256": "9f3ccb0ef05ac2fab42907e404abdc5ea56b223f8f5fbc5de06debc88e138380"
@@ -1623,6 +1740,11 @@
       "path": "scripts/evaluation-stats.py",
       "bytes": 24209,
       "sha256": "15bb892023c8f9e86d98c0ccc4ffd3b29848adddd7582cd0a9a4c7b03cefa1b9"
+    },
+    {
+      "path": "scripts/export-for-flutter.ps1",
+      "bytes": 2045,
+      "sha256": "c0fad234f0797e695807c3dc1ea90e0fef4ae0a7f6b516b2413f9b13a6d1046a"
     },
     {
       "path": "scripts/install-sdk.py",
@@ -1656,8 +1778,8 @@
     },
     {
       "path": "settings.gradle",
-      "bytes": 289,
-      "sha256": "5987c521fa180094a334bfbcb6b5537a8732107a14091fc4ea4ef34cd1252d9e"
+      "bytes": 300,
+      "sha256": "a0fc45b67386deea77cd7d4095bd2e6d46d8441f388ad58ae03ecebf2c01c964"
     },
     {
       "path": "tools/LabAuthorityTool.java",
@@ -1666,8 +1788,8 @@
     },
     {
       "path": "tools/LabIngestServer.java",
-      "bytes": 10367,
-      "sha256": "3a898d158556ada5f4eca2a172ccabedda60b655d36f8093c7c3804f5bab7af0"
+      "bytes": 10259,
+      "sha256": "fb3a9f4a2787fae3500617df62e4b7ec90af57e6dba8e19ac4bcdc0186395409"
     },
     {
       "path": "tools/LabIngestSmoke.java",

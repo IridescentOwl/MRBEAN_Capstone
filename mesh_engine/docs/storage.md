@@ -1,5 +1,7 @@
 # Records, ordering and storage contract
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 ## Interfaces and ownership
 
 `SourceStream(label,fingerprint,generation)` identifies a stream; `Envelope` owns immutable metadata and defensive byte-array copies. IDs are SHA-256 over versioned, length-prefixed stream encoding and the exact decimal sequence. No floating-point conversion occurs. Generations/key fingerprints are separate streams and never compared as chronological generations.
@@ -32,7 +34,7 @@ Keep greatest ten ROUTINE sequences per stream; IMPORTANT records do not consume
 
 If only protected/latest records remain, reject rather than invent a G3 policy. This does not promise accepting one latest record for every arbitrary number of survivors: a new source can be rejected once protected/latest data saturates capacity. Limits apply atomically; an impossible reduction preserves the previous settings/store.
 
-DEBUG defaults are 15 records, 131072 retained canonical-envelope bytes, 8192 per record. Configuration is persisted in schema-1 SQLite. Encoded bytes exclude database pages, indexes, source metadata, vault files and keys; no physical disk bound is claimed. Reject malformed/oversized inputs before record persistence. The input constructor additionally bounds payload/public-key/signature allocation. Schema migration beyond version 1 is deliberately unsupported; no destructive migration or data deletion is used as repair.
+Defaults are 512 records, 4194304 retained canonical-envelope bytes, 8192 per record (integration E3, 2026-10-24; previously 15 records and 131072 bytes). Configuration is persisted in schema-1 SQLite. Encoded bytes exclude database pages, indexes, source metadata, vault files and keys; no physical disk bound is claimed. Reject malformed/oversized inputs before record persistence. The input constructor additionally bounds payload/public-key/signature allocation. Schema migration beyond version 1 is deliberately unsupported; no destructive migration or data deletion is used as repair.
 
 ## Debug operations
 

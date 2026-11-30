@@ -82,8 +82,11 @@ public final class RecordRepository implements AutoCloseable {
         List<Object[]> rows=db.query("SELECT id FROM records WHERE stream_key=? AND kind='ROUTINE' ORDER BY sequence DESC LIMIT -1 OFFSET 10",key);
         for(Object[] row:rows) db.execute("DELETE FROM records WHERE id=?",row[0]);
     }
+    /** Integration E3 (G3 decided 2026-10-24): 512 records / 4 MiB, matching sync MAX_RECORDS and the rescuer snapshot limit.
+     * Was 15 / 128 KiB, which the evaluation showed drops other survivors' data in groups larger than ~15 phones. */
+    public static final int DEFAULT_RECORD_CAP=512,DEFAULT_BYTE_CAP=DEFAULT_RECORD_CAP*8192;
     private boolean pruneGlobal() {
-        int cap=integerSetting("record_cap",15), bytes=integerSetting("byte_cap",131072);
+        int cap=integerSetting("record_cap",DEFAULT_RECORD_CAP), bytes=integerSetting("byte_cap",DEFAULT_BYTE_CAP);
         while(count()>cap || byteCount()>bytes) {
             List<Object[]> candidates=db.query("SELECT r.id FROM records r WHERE r.kind='ROUTINE' AND EXISTS (SELECT 1 FROM records newer WHERE newer.stream_key=r.stream_key AND newer.kind='ROUTINE' AND newer.sequence>r.sequence) ORDER BY (SELECT COUNT(*) FROM records newer WHERE newer.stream_key=r.stream_key AND newer.kind='ROUTINE' AND newer.sequence>r.sequence) DESC,r.stream_key ASC,r.sequence ASC LIMIT 1");
             if(candidates.isEmpty()) return false;
@@ -115,7 +118,7 @@ public final class RecordRepository implements AutoCloseable {
     }
     public synchronized List<String> inventory() { List<String> result=new ArrayList<>(); for(Envelope record:records()) result.add(record.id()+":"+record.contentHash()); return Collections.unmodifiableList(result); }
     public synchronized String diagnostics() {
-        StringBuilder text=new StringBuilder("TEST_ONLY repository: count="+count()+" encodedBytes="+byteCount()+" cap="+integerSetting("record_cap",15)+" byteCap="+integerSetting("byte_cap",131072)+" conflicts="+conflictCount()+" pendingDelivery="+pendingDeliveryCount()+" receipts="+receiptCount()+"\n");
+        StringBuilder text=new StringBuilder("TEST_ONLY repository: count="+count()+" encodedBytes="+byteCount()+" cap="+integerSetting("record_cap",DEFAULT_RECORD_CAP)+" byteCap="+integerSetting("byte_cap",DEFAULT_BYTE_CAP)+" conflicts="+conflictCount()+" pendingDelivery="+pendingDeliveryCount()+" receipts="+receiptCount()+"\n");
         for(Envelope r:records()) text.append(r.source.label).append('/').append(r.source.generation).append(" seq=").append(r.sequence).append(' ').append(r.kind).append(' ').append(r.profile).append(" id=").append(r.id()).append(" hash=").append(r.contentHash()).append('\n');
         return text.toString();
     }

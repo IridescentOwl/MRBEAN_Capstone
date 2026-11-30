@@ -1,5 +1,7 @@
 # MRBEAN mesh engine — what we built (all phases, 0 → 11)
 
+> **Update 2026-10-25:** SOS no longer has open/close or help text. An SOS is one record with the current observation. It spreads through the mesh, and the origin alerts its direct neighbors 5 times, 60 s apart. Closures (`SosEvent.close`, `closeSos`, `CLOSE_SOS`) were removed and are refused. The app-wide public key is also returned at login and checked against the built-in key. Text below that describes SOS closure, help text or repeated alerts is historical. Current behaviour: [engine-api.md](engine-api.md), [decisions.md](decisions.md) ("SOS without open/close or text").
+
 Version: `0.11.0-merkle-delivery-strategies-lab` · Written: 2026-10-14
 
 This is the **reader's guide** to the engine. It explains, in plain language, what each part does, why it exists, and how the parts work together. It covers all twelve phases (0–11) in one place.
@@ -104,7 +106,7 @@ The result is one of: `STORED`, `DUPLICATE`, `CONFLICT` (same ID, different cont
 
 **Retention rules:**
 - Keep the **latest 10 routine records per person**.
-- A **global cap** on total records and bytes (default 15 records / 128 KiB, adjustable 15–512 in DEBUG). The final value is open decision **G3**.
+- A **global cap** on total records and bytes (default 512 records / 4 MiB since 2026-10-24; it was 15 / 128 KiB, which the evaluation showed drops data in groups larger than 15; adjustable 15–512 in DEBUG). Decision **G3** is assumed, and the owner may override it.
 - When full, delete the oldest routine record from whoever has the most history. **Never** delete an SOS record or anyone's newest record. If nothing is safe to delete, refuse the new record.
 
 **Checked:** 16 repository tests using real SQLite on disk, including crash/failure injection.
@@ -305,7 +307,7 @@ Every message below travels inside the signed session from Phase 4.
 |---|---|
 | Observation interval | 60 s |
 | History kept per person | 10 routine records |
-| Global store cap (default, **G3 open**) | 15 records / 128 KiB (DEBUG 15–512) |
+| Global store cap (default, G3 assumed 2026-10-24) | 512 records / 4 MiB (DEBUG 15–512; was 15 / 128 KiB) |
 | Max record size | 8 192 bytes |
 | Routine sync | random 120–180 s per phone |
 | Urgent sync gap | 5 s |
@@ -384,7 +386,7 @@ Being honest about the gaps matters for the paper. Full list: [implemented_archi
 | Five strategies | [cluster-strategies.md](cluster-strategies.md) |
 | Debug app buttons | [debug-app.md](debug-app.md) |
 | Troubleshooting | [debugging.md](debugging.md) |
-| Running the full demo on phones | [final-demo-guide.md](final-demo-guide.md) |
+| Running the full demo on phones (0.12, with the server) | [demo-guide.md](demo-guide.md) (0.11 offline-only version: [final-demo-guide.md](final-demo-guide.md)) |
 | Every decision and why | [decisions.md](decisions.md) |
 | Research results | [evaluation/evaluation.md](evaluation/evaluation.md) |
 
