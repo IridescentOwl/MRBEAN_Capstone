@@ -1,0 +1,3 @@
+[submodule "Deep_Learning/Deep_Learning/MRBEAN_Vision"]
+	path = Deep_Learning/Deep_Learning/MRBEAN_Vision
+	url = https://github.com/VishavGupta01/MRBEAN_Vision
