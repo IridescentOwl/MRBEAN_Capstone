@@ -14,12 +14,16 @@ Last updated 2026-12-03. For a new chat or another AI assistant. Read this, then
 - The harness on the owner's phone was updated to the fixed build on 2026-12-03 (`install -r`, data unchanged).
 - Baseline commit: `862b2ad`.
 
+- Two-phone BLE sync is DEVICE VERIFIED. Both phones now run the fixed build (Nothing updated 2026-12-03;
+  service not restarted since, stop not retested on it).
+- Panel demo: [panel-demo-guide.md](panel-demo-guide.md). Proof script: `harness/compare-phones.py`.
+
 ## Next actions, in order (each needs approval)
 
 1. Merge `stage1-validation` into `main` when satisfied.
 2. Decide D1–D4 in the roadmap, especially how server calls are made and how to fix B2 (device claim).
 3. Rebuild `online-backend/engine-lib` (B5), rerun backend tests.
-4. Two-phone sync test (needs a second phone).
+4. Remaining radio tests: Wi-Fi Direct, interrupted transfer, three-phone relay.
 5. Begin Stage 2.
 
 ## Owner's standing rules

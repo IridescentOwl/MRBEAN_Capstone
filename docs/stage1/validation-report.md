@@ -11,6 +11,12 @@ Stage 1 as first run was NO-GO because of B1; sections 3 and 6 record that run, 
 
 Public deployment is a separate gate and is **NO-GO** (section 8).
 
+**Update (two phones):** record transfer over BLE between two real phones is now DEVICE VERIFIED, both directions,
+including SOS (`evidence/two-phone-ble-sync.txt`). This supersedes the "BLE discovery" and "record transfer" rows in
+section 6. Wi-Fi Direct, three-phone relay and a controlled interrupted-transfer test are still untested. With about
+150 records, most sessions hit the 20 s limit and finish over later sessions. The unidentified peer seen during the
+first phone run was the Nothing phone.
+
 ## 2. Baseline
 
 - Commit `862b2ad3d1a4d1b4338212e42a011573283dd6a9` (`main`, "updated engine").
