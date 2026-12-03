@@ -1,0 +1,5605 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "total_onnx_node_outputs": 143,
+    "direct_count": 48,
+    "rewritten_count": 95,
+    "inferred_count": 0,
+    "missing_count": 0,
+    "rewritten_but_missing_count": 0,
+    "lineage_event_count": 189
+  },
+  "lineage_events": [
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "input_image_onnx_ncx_internal",
+        "input_image_onnx_ncx_internal_perm",
+        "features.0.0.weight",
+        "features.0.0.weight_bias",
+        "features.1.block.0.0.weight",
+        "features.1.block.0.0.weight_bias",
+        "features.1.block.1.0.weight",
+        "features.1.block.1.0.weight_bias",
+        "features.2.block.0.0.weight",
+        "features.2.block.0.0.weight_bias",
+        "features.2.block.1.0.weight",
+        "features.2.block.1.0.weight_bias",
+        "features.2.block.2.0.weight",
+        "features.2.block.2.0.weight_bias",
+        "features.3.block.0.0.weight",
+        "features.3.block.0.0.weight_bias",
+        "features.3.block.1.0.weight",
+        "features.3.block.1.0.weight_bias",
+        "features.3.block.2.0.weight",
+        "features.3.block.2.0.weight_bias",
+        "features.4.block.0.0.weight",
+        "features.4.block.0.0.weight_bias",
+        "features.4.block.1.0.weight",
+        "features.4.block.1.0.weight_bias",
+        "val_126",
+        "features.4.block.2.fc1.weight",
+        "features.4.block.2.fc1.bias",
+        "features.4.block.2.fc2.weight",
+        "features.4.block.2.fc2.bias",
+        "features.4.block.3.0.weight",
+        "features.4.block.3.0.weight_bias",
+        "features.5.block.0.0.weight",
+        "features.5.block.0.0.weight_bias",
+        "features.5.block.1.0.weight",
+        "features.5.block.1.0.weight_bias",
+        "features.5.block.2.fc1.weight",
+        "features.5.block.2.fc1.bias",
+        "features.5.block.2.fc2.weight",
+        "features.5.block.2.fc2.bias",
+        "features.5.block.3.0.weight",
+        "features.5.block.3.0.weight_bias",
+        "features.6.block.0.0.weight",
+        "features.6.block.0.0.weight_bias",
+        "features.6.block.1.0.weight",
+        "features.6.block.1.0.weight_bias",
+        "features.6.block.2.fc1.weight",
+        "features.6.block.2.fc1.bias",
+        "features.6.block.2.fc2.weight",
+        "features.6.block.2.fc2.bias",
+        "features.6.block.3.0.weight",
+        "features.6.block.3.0.weight_bias",
+        "features.7.block.0.0.weight",
+        "features.7.block.0.0.weight_bias",
+        "features.7.block.1.0.weight",
+        "features.7.block.1.0.weight_bias",
+        "features.7.block.2.0.weight",
+        "features.7.block.2.0.weight_bias",
+        "features.8.block.0.0.weight",
+        "features.8.block.0.0.weight_bias",
+        "features.8.block.1.0.weight",
+        "features.8.block.1.0.weight_bias",
+        "features.8.block.2.0.weight",
+        "features.8.block.2.0.weight_bias",
+        "features.9.block.0.0.weight",
+        "features.9.block.0.0.weight_bias",
+        "features.9.block.1.0.weight",
+        "features.9.block.1.0.weight_bias",
+        "features.9.block.2.0.weight",
+        "features.9.block.2.0.weight_bias",
+        "features.10.block.0.0.weight",
+        "features.10.block.0.0.weight_bias",
+        "features.10.block.1.0.weight",
+        "features.10.block.1.0.weight_bias",
+        "features.10.block.2.0.weight",
+        "features.10.block.2.0.weight_bias",
+        "features.11.block.0.0.weight",
+        "features.11.block.0.0.weight_bias",
+        "features.11.block.1.0.weight",
+        "features.11.block.1.0.weight_bias",
+        "features.11.block.2.fc1.weight",
+        "features.11.block.2.fc1.bias",
+        "features.11.block.2.fc2.weight",
+        "features.11.block.2.fc2.bias",
+        "features.11.block.3.0.weight",
+        "features.11.block.3.0.weight_bias",
+        "features.12.block.0.0.weight",
+        "features.12.block.0.0.weight_bias",
+        "features.12.block.1.0.weight",
+        "features.12.block.1.0.weight_bias",
+        "features.12.block.2.fc1.weight",
+        "features.12.block.2.fc1.bias",
+        "features.12.block.2.fc2.weight",
+        "features.12.block.2.fc2.bias",
+        "features.12.block.3.0.weight",
+        "features.12.block.3.0.weight_bias",
+        "features.13.block.0.0.weight",
+        "features.13.block.0.0.weight_bias",
+        "features.13.block.1.0.weight",
+        "features.13.block.1.0.weight_bias",
+        "features.13.block.2.fc1.weight",
+        "features.13.block.2.fc1.bias",
+        "features.13.block.2.fc2.weight",
+        "features.13.block.2.fc2.bias",
+        "features.13.block.3.0.weight",
+        "features.13.block.3.0.weight_bias",
+        "features.14.block.0.0.weight",
+        "features.14.block.0.0.weight_bias",
+        "features.14.block.1.0.weight",
+        "features.14.block.1.0.weight_bias",
+        "features.14.block.2.fc1.weight",
+        "features.14.block.2.fc1.bias",
+        "features.14.block.2.fc2.weight",
+        "features.14.block.2.fc2.bias",
+        "features.14.block.3.0.weight",
+        "features.14.block.3.0.weight_bias",
+        "features.15.block.0.0.weight",
+        "features.15.block.0.0.weight_bias",
+        "features.15.block.1.0.weight",
+        "features.15.block.1.0.weight_bias",
+        "features.15.block.2.fc1.weight",
+        "features.15.block.2.fc1.bias",
+        "features.15.block.2.fc2.weight",
+        "features.15.block.2.fc2.bias",
+        "features.15.block.3.0.weight",
+        "features.15.block.3.0.weight_bias",
+        "features.16.0.weight",
+        "features.16.0.weight_bias",
+        "val_531",
+        "disaster_head.0.weight",
+        "disaster_head.0.bias",
+        "severity_head.0.weight",
+        "severity_head.0.bias",
+        "disaster_head.3.weight",
+        "disaster_head.3.bias",
+        "severity_head.3.weight",
+        "severity_head.3.bias",
+        "node_Conv_671_input_nhwc",
+        "node_Conv_683_input_nhwc",
+        "node_Conv_695_input_nhwc",
+        "node_Conv_713_input_nhwc",
+        "node_Conv_737_input_nhwc",
+        "node_Conv_749_input_nhwc"
+      ],
+      "event_index": 0
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 1
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_6",
+      "dst_name": "node_Conv_675_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 2
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "hardswish",
+      "dst_name": "hardswish_nhwc_bridge",
+      "source": "set_operator_inputs",
+      "event_index": 3
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add",
+      "new_name": "node_Conv_677_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 4
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_24",
+      "dst_name": "node_Conv_687_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 5
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_15",
+      "dst_name": "node_Conv_681_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 6
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_1",
+      "new_name": "node_Conv_689_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 7
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_42",
+      "dst_name": "node_Conv_699_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 8
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_33",
+      "dst_name": "node_Conv_693_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 9
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_2",
+      "new_name": "node_Conv_701_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 10
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_2",
+      "dst_name": "node_Conv_701_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 11
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_701_input_nhwc",
+      "new_name": "add_2",
+      "source": "set_operator_outputs",
+      "event_index": 12
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_51",
+      "dst_name": "node_Conv_705_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 13
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_2",
+      "dst_name": "node_Conv_701_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 14
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_3",
+      "new_name": "node_Conv_707_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 15
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_69",
+      "dst_name": "node_Conv_717_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 16
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_60",
+      "dst_name": "node_Conv_711_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 17
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_4",
+      "new_name": "node_Conv_719_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 18
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_4",
+      "dst_name": "node_Conv_719_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 19
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_719_input_nhwc",
+      "new_name": "add_4",
+      "source": "set_operator_outputs",
+      "event_index": 20
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_78",
+      "dst_name": "node_Conv_723_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 21
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_4",
+      "dst_name": "node_Conv_719_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 22
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_5",
+      "new_name": "node_Conv_725_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 23
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_5",
+      "dst_name": "node_Conv_725_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 24
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_725_input_nhwc",
+      "new_name": "add_5",
+      "source": "set_operator_outputs",
+      "event_index": 25
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_87",
+      "dst_name": "node_Conv_729_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 26
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_5",
+      "dst_name": "node_Conv_725_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 27
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_6",
+      "new_name": "node_Conv_731_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 28
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_105",
+      "dst_name": "node_Conv_741_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 29
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_96",
+      "dst_name": "node_Conv_735_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 30
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_7",
+      "new_name": "node_Conv_743_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 31
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_123",
+      "dst_name": "node_Conv_753_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 32
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_114",
+      "dst_name": "node_Conv_747_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 33
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_8",
+      "new_name": "node_Conv_755_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 34
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_8",
+      "dst_name": "node_Conv_755_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 35
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_755_input_nhwc",
+      "new_name": "add_8",
+      "source": "set_operator_outputs",
+      "event_index": 36
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_132",
+      "dst_name": "node_Conv_759_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 37
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "add_8",
+      "dst_name": "node_Conv_755_input_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 38
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "add_9",
+      "new_name": "node_Conv_761_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 39
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "getitem_6",
+        "getitem_6_perm",
+        "add",
+        "node_Conv_677_input_nhwc_perm",
+        "getitem_15",
+        "getitem_15_perm",
+        "getitem_24",
+        "getitem_24_perm",
+        "add_1",
+        "node_Conv_689_input_nhwc_perm",
+        "getitem_33",
+        "getitem_33_perm",
+        "getitem_42",
+        "getitem_42_perm",
+        "add_2",
+        "node_Conv_701_input_nhwc_perm",
+        "getitem_51",
+        "getitem_51_perm",
+        "add_3",
+        "node_Conv_707_input_nhwc_perm",
+        "getitem_60",
+        "getitem_60_perm",
+        "getitem_69",
+        "getitem_69_perm",
+        "add_4",
+        "node_Conv_719_input_nhwc_perm",
+        "getitem_78",
+        "getitem_78_perm",
+        "add_5",
+        "node_Conv_725_input_nhwc_perm",
+        "getitem_87",
+        "getitem_87_perm",
+        "add_6",
+        "node_Conv_731_input_nhwc_perm",
+        "getitem_96",
+        "getitem_96_perm",
+        "getitem_105",
+        "getitem_105_perm",
+        "add_7",
+        "node_Conv_743_input_nhwc_perm",
+        "getitem_114",
+        "getitem_114_perm",
+        "getitem_123",
+        "getitem_123_perm",
+        "add_8",
+        "node_Conv_755_input_nhwc_perm",
+        "getitem_132",
+        "getitem_132_perm",
+        "add_9",
+        "node_Conv_761_input_nhwc_perm"
+      ],
+      "event_index": 40
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_135",
+      "dst_name": "node_Conv_761_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 41
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "getitem_135",
+        "getitem_135_perm"
+      ],
+      "event_index": 42
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 43
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_3",
+      "dst_name": "node_Conv_673_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 44
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu",
+      "new_name": "node_Conv_675_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 45
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_9",
+      "dst_name": "node_Conv_677_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 46
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_1",
+      "new_name": "node_Conv_679_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 47
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_12",
+      "dst_name": "node_Conv_679_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 48
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_2",
+      "new_name": "node_Conv_681_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 49
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_18",
+      "dst_name": "node_Conv_683_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 50
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_3",
+      "new_name": "node_Conv_685_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 51
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_21",
+      "dst_name": "node_Conv_685_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 52
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_4",
+      "new_name": "node_Conv_687_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 53
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_27",
+      "dst_name": "node_Conv_689_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 54
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_5",
+      "new_name": "node_Conv_691_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 55
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_11",
+      "dst_name": "node_conv2d_11_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 56
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_7",
+      "new_name": "node_conv2d_12_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 57
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_36",
+      "dst_name": "node_Conv_695_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 58
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_8",
+      "new_name": "node_Conv_697_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 59
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_16",
+      "dst_name": "node_conv2d_16_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 60
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_10",
+      "new_name": "node_conv2d_17_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 61
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_45",
+      "dst_name": "node_Conv_701_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 62
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_11",
+      "new_name": "node_Conv_703_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 63
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_21",
+      "dst_name": "node_conv2d_21_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 64
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_13",
+      "new_name": "node_conv2d_22_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 65
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_54",
+      "dst_name": "node_Conv_707_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 66
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_1",
+      "new_name": "node_Conv_709_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 67
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_57",
+      "dst_name": "node_Conv_709_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 68
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_2",
+      "new_name": "node_Conv_711_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 69
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_63",
+      "dst_name": "node_Conv_713_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 70
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_3",
+      "new_name": "node_Conv_715_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 71
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_66",
+      "dst_name": "node_Conv_715_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 72
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_4",
+      "new_name": "node_Conv_717_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 73
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_72",
+      "dst_name": "node_Conv_719_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 74
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_5",
+      "new_name": "node_Conv_721_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 75
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_75",
+      "dst_name": "node_Conv_721_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 76
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_6",
+      "new_name": "node_Conv_723_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 77
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_81",
+      "dst_name": "node_Conv_725_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 78
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_7",
+      "new_name": "node_Conv_727_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 79
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_84",
+      "dst_name": "node_Conv_727_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 80
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_8",
+      "new_name": "node_Conv_729_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 81
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_90",
+      "dst_name": "node_Conv_731_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 82
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_9",
+      "new_name": "node_Conv_733_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 83
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_38",
+      "dst_name": "node_conv2d_38_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 84
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_14",
+      "new_name": "node_conv2d_39_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 85
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_99",
+      "dst_name": "node_Conv_737_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 86
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_11",
+      "new_name": "node_Conv_739_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 87
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_43",
+      "dst_name": "node_conv2d_43_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 88
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_15",
+      "new_name": "node_conv2d_44_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 89
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_108",
+      "dst_name": "node_Conv_743_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 90
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_13",
+      "new_name": "node_Conv_745_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 91
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_48",
+      "dst_name": "node_conv2d_48_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 92
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_16",
+      "new_name": "node_conv2d_49_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 93
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_117",
+      "dst_name": "node_Conv_749_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 94
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_15",
+      "new_name": "node_Conv_751_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 95
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_53",
+      "dst_name": "node_conv2d_53_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 96
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_17",
+      "new_name": "node_conv2d_54_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 97
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_126",
+      "dst_name": "node_Conv_755_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 98
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish_17",
+      "new_name": "node_Conv_757_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 99
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_58",
+      "dst_name": "node_conv2d_58_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 100
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "relu_18",
+      "new_name": "node_conv2d_59_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 101
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "getitem_3",
+        "getitem_3_perm",
+        "relu",
+        "node_Conv_675_input_nhwc_perm",
+        "getitem_9",
+        "getitem_9_perm",
+        "relu_1",
+        "getitem_12",
+        "node_Conv_679_input_nhwc_perm",
+        "getitem_12_perm",
+        "relu_2",
+        "node_Conv_681_input_nhwc_perm",
+        "getitem_18",
+        "getitem_18_perm",
+        "relu_3",
+        "getitem_21",
+        "node_Conv_685_input_nhwc_perm",
+        "getitem_21_perm",
+        "relu_4",
+        "node_Conv_687_input_nhwc_perm",
+        "getitem_27",
+        "getitem_27_perm",
+        "relu_5",
+        "node_Conv_691_input_nhwc_perm",
+        "conv2d_11",
+        "conv2d_11_perm",
+        "relu_7",
+        "node_conv2d_12_input_nhwc_perm",
+        "getitem_36",
+        "getitem_36_perm",
+        "relu_8",
+        "node_Conv_697_input_nhwc_perm",
+        "conv2d_16",
+        "conv2d_16_perm",
+        "relu_10",
+        "node_conv2d_17_input_nhwc_perm",
+        "getitem_45",
+        "getitem_45_perm",
+        "relu_11",
+        "node_Conv_703_input_nhwc_perm",
+        "conv2d_21",
+        "conv2d_21_perm",
+        "relu_13",
+        "node_conv2d_22_input_nhwc_perm",
+        "getitem_54",
+        "getitem_54_perm",
+        "hardswish_1",
+        "getitem_57",
+        "node_Conv_709_input_nhwc_perm",
+        "getitem_57_perm",
+        "hardswish_2",
+        "node_Conv_711_input_nhwc_perm",
+        "getitem_63",
+        "getitem_63_perm",
+        "hardswish_3",
+        "getitem_66",
+        "node_Conv_715_input_nhwc_perm",
+        "getitem_66_perm",
+        "hardswish_4",
+        "node_Conv_717_input_nhwc_perm",
+        "getitem_72",
+        "getitem_72_perm",
+        "hardswish_5",
+        "getitem_75",
+        "node_Conv_721_input_nhwc_perm",
+        "getitem_75_perm",
+        "hardswish_6",
+        "node_Conv_723_input_nhwc_perm",
+        "getitem_81",
+        "getitem_81_perm",
+        "hardswish_7",
+        "getitem_84",
+        "node_Conv_727_input_nhwc_perm",
+        "getitem_84_perm",
+        "hardswish_8",
+        "node_Conv_729_input_nhwc_perm",
+        "getitem_90",
+        "getitem_90_perm",
+        "hardswish_9",
+        "node_Conv_733_input_nhwc_perm",
+        "conv2d_38",
+        "conv2d_38_perm",
+        "relu_14",
+        "node_conv2d_39_input_nhwc_perm",
+        "getitem_99",
+        "getitem_99_perm",
+        "hardswish_11",
+        "node_Conv_739_input_nhwc_perm",
+        "conv2d_43",
+        "conv2d_43_perm",
+        "relu_15",
+        "node_conv2d_44_input_nhwc_perm",
+        "getitem_108",
+        "getitem_108_perm",
+        "hardswish_13",
+        "node_Conv_745_input_nhwc_perm",
+        "conv2d_48",
+        "conv2d_48_perm",
+        "relu_16",
+        "node_conv2d_49_input_nhwc_perm",
+        "getitem_117",
+        "getitem_117_perm",
+        "hardswish_15",
+        "node_Conv_751_input_nhwc_perm",
+        "conv2d_53",
+        "conv2d_53_perm",
+        "relu_17",
+        "node_conv2d_54_input_nhwc_perm",
+        "getitem_126",
+        "getitem_126_perm",
+        "hardswish_17",
+        "node_Conv_757_input_nhwc_perm",
+        "conv2d_58",
+        "conv2d_58_perm",
+        "relu_18",
+        "node_conv2d_59_input_nhwc_perm"
+      ],
+      "event_index": 102
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem",
+      "dst_name": "node_Conv_671_output_nhwc",
+      "source": "set_operator_inputs",
+      "event_index": 103
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "hardswish",
+      "new_name": "node_Conv_673_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 104
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "hardswish_nhwc_bridge",
+      "dst_name": "node_Conv_673_input_nhwc",
+      "event_index": 105
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "getitem",
+        "getitem_perm",
+        "hardswish",
+        "node_Conv_673_input_nhwc_perm",
+        "hardswish_nhwc_bridge_perm",
+        "hardswish_nhwc_bridge"
+      ],
+      "event_index": 106
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 107
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 108
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 109
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 110
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 111
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 112
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_673_output_nhwc",
+      "new_name": "node_Conv_675_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 113
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "DEPTHWISE_CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_673_output_nhwc",
+      "fused_output": "node_Conv_675_input_nhwc",
+      "event_index": 114
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_677_output_nhwc",
+      "new_name": "node_Conv_679_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 115
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_677_output_nhwc",
+      "fused_output": "node_Conv_679_input_nhwc",
+      "event_index": 116
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_679_output_nhwc",
+      "new_name": "node_Conv_681_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 117
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "DEPTHWISE_CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_679_output_nhwc",
+      "fused_output": "node_Conv_681_input_nhwc",
+      "event_index": 118
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_683_output_nhwc",
+      "new_name": "node_Conv_685_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 119
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_683_output_nhwc",
+      "fused_output": "node_Conv_685_input_nhwc",
+      "event_index": 120
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_685_output_nhwc",
+      "new_name": "node_Conv_687_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 121
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "DEPTHWISE_CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_685_output_nhwc",
+      "fused_output": "node_Conv_687_input_nhwc",
+      "event_index": 122
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_689_output_nhwc",
+      "new_name": "node_Conv_691_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 123
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_689_output_nhwc",
+      "fused_output": "node_Conv_691_input_nhwc",
+      "event_index": 124
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_11_output_nhwc",
+      "new_name": "node_conv2d_12_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 125
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_11_output_nhwc",
+      "fused_output": "node_conv2d_12_input_nhwc",
+      "event_index": 126
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_695_output_nhwc",
+      "new_name": "node_Conv_697_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 127
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_695_output_nhwc",
+      "fused_output": "node_Conv_697_input_nhwc",
+      "event_index": 128
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_16_output_nhwc",
+      "new_name": "node_conv2d_17_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 129
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_16_output_nhwc",
+      "fused_output": "node_conv2d_17_input_nhwc",
+      "event_index": 130
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_701_output_nhwc",
+      "new_name": "node_Conv_703_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 131
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_701_output_nhwc",
+      "fused_output": "node_Conv_703_input_nhwc",
+      "event_index": 132
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_21_output_nhwc",
+      "new_name": "node_conv2d_22_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 133
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_21_output_nhwc",
+      "fused_output": "node_conv2d_22_input_nhwc",
+      "event_index": 134
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_38_output_nhwc",
+      "new_name": "node_conv2d_39_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 135
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_38_output_nhwc",
+      "fused_output": "node_conv2d_39_input_nhwc",
+      "event_index": 136
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_43_output_nhwc",
+      "new_name": "node_conv2d_44_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 137
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_43_output_nhwc",
+      "fused_output": "node_conv2d_44_input_nhwc",
+      "event_index": 138
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_48_output_nhwc",
+      "new_name": "node_conv2d_49_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 139
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_48_output_nhwc",
+      "fused_output": "node_conv2d_49_input_nhwc",
+      "event_index": 140
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_53_output_nhwc",
+      "new_name": "node_conv2d_54_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 141
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_53_output_nhwc",
+      "fused_output": "node_conv2d_54_input_nhwc",
+      "event_index": 142
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_58_output_nhwc",
+      "new_name": "node_conv2d_59_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 143
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_conv2d_58_output_nhwc",
+      "fused_output": "node_conv2d_59_input_nhwc",
+      "event_index": 144
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "node_Conv_673_output_nhwc",
+        "node_Conv_677_output_nhwc",
+        "node_Conv_679_output_nhwc",
+        "node_Conv_683_output_nhwc",
+        "node_Conv_685_output_nhwc",
+        "node_Conv_689_output_nhwc",
+        "node_conv2d_11_output_nhwc",
+        "node_Conv_695_output_nhwc",
+        "node_conv2d_16_output_nhwc",
+        "node_Conv_701_output_nhwc",
+        "node_conv2d_21_output_nhwc",
+        "node_conv2d_38_output_nhwc",
+        "node_conv2d_43_output_nhwc",
+        "node_conv2d_48_output_nhwc",
+        "node_conv2d_53_output_nhwc",
+        "node_conv2d_58_output_nhwc"
+      ],
+      "event_index": 145
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 146
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 147
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 148
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_30",
+      "dst_name": "node_Conv_691_output_nhwc",
+      "source": "replace_operator_input_at",
+      "event_index": 149
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_conv2d_11_input_nhwc",
+      "dst_name": "mean",
+      "source": "set_operator_inputs",
+      "event_index": 150
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_12",
+      "dst_name": "node_conv2d_12_output_nhwc",
+      "source": "replace_operator_input_at",
+      "event_index": 151
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "mul",
+      "new_name": "node_Conv_693_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 152
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "mul",
+      "dst_name": "node_Conv_693_input_nhwc",
+      "event_index": 153
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_39",
+      "dst_name": "node_Conv_697_output_nhwc",
+      "source": "replace_operator_input_at",
+      "event_index": 154
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_conv2d_16_input_nhwc",
+      "dst_name": "mean_1",
+      "source": "set_operator_inputs",
+      "event_index": 155
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_17",
+      "dst_name": "node_conv2d_17_output_nhwc",
+      "source": "replace_operator_input_at",
+      "event_index": 156
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "mul_1",
+      "new_name": "node_Conv_699_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 157
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "mul_1",
+      "dst_name": "node_Conv_699_input_nhwc",
+      "event_index": 158
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "getitem_48",
+      "dst_name": "node_Conv_703_output_nhwc",
+      "source": "replace_operator_input_at",
+      "event_index": 159
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_conv2d_21_input_nhwc",
+      "dst_name": "mean_2",
+      "source": "set_operator_inputs",
+      "event_index": 160
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "conv2d_22",
+      "dst_name": "node_conv2d_22_output_nhwc",
+      "source": "replace_operator_input_at",
+      "event_index": 161
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "mul_2",
+      "new_name": "node_Conv_705_input_nhwc",
+      "source": "set_operator_outputs",
+      "event_index": 162
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "mul_2",
+      "dst_name": "node_Conv_705_input_nhwc",
+      "event_index": 163
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "getitem_30",
+        "getitem_30_perm",
+        "node_conv2d_11_input_nhwc",
+        "node_conv2d_11_input_nhwc_perm",
+        "conv2d_12",
+        "conv2d_12_perm",
+        "mul",
+        "node_Conv_693_input_nhwc_perm",
+        "getitem_39",
+        "getitem_39_perm",
+        "node_conv2d_16_input_nhwc",
+        "node_conv2d_16_input_nhwc_perm",
+        "conv2d_17",
+        "conv2d_17_perm",
+        "mul_1",
+        "node_Conv_699_input_nhwc_perm",
+        "getitem_48",
+        "getitem_48_perm",
+        "node_conv2d_21_input_nhwc",
+        "node_conv2d_21_input_nhwc_perm",
+        "conv2d_22",
+        "conv2d_22_perm",
+        "mul_2",
+        "node_Conv_705_input_nhwc_perm",
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 164
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 165
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 166
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_12_output_nhwc",
+      "new_name": "node_hardsigmoid_hardsigmoid_add_out",
+      "source": "set_operator_outputs",
+      "event_index": 167
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_17_output_nhwc",
+      "new_name": "node_hardsigmoid_1_hardsigmoid_add_out",
+      "source": "set_operator_outputs",
+      "event_index": 168
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_conv2d_22_output_nhwc",
+      "new_name": "node_hardsigmoid_2_hardsigmoid_add_out",
+      "source": "set_operator_outputs",
+      "event_index": 169
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "node_conv2d_12_output_nhwc",
+        "node_hardsigmoid_hardsigmoid_alpha",
+        "node_hardsigmoid_hardsigmoid_beta",
+        "node_hardsigmoid_hardsigmoid_mul_out",
+        "node_conv2d_17_output_nhwc",
+        "node_hardsigmoid_1_hardsigmoid_alpha",
+        "node_hardsigmoid_1_hardsigmoid_beta",
+        "node_hardsigmoid_1_hardsigmoid_mul_out",
+        "node_conv2d_22_output_nhwc",
+        "node_hardsigmoid_2_hardsigmoid_alpha",
+        "node_hardsigmoid_2_hardsigmoid_beta",
+        "node_hardsigmoid_2_hardsigmoid_mul_out"
+      ],
+      "event_index": 170
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_691_output_nhwc",
+      "new_name": "relu_6",
+      "source": "set_operator_outputs",
+      "event_index": 171
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "DEPTHWISE_CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_691_output_nhwc",
+      "fused_output": "relu_6",
+      "event_index": 172
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_697_output_nhwc",
+      "new_name": "relu_9",
+      "source": "set_operator_outputs",
+      "event_index": 173
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "DEPTHWISE_CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_697_output_nhwc",
+      "fused_output": "relu_9",
+      "event_index": 174
+    },
+    {
+      "kind": "rename_tensor",
+      "old_name": "node_Conv_703_output_nhwc",
+      "new_name": "relu_12",
+      "source": "set_operator_outputs",
+      "event_index": 175
+    },
+    {
+      "kind": "fuse_conv_activation",
+      "conv_op_type": "DEPTHWISE_CONV_2D",
+      "activation_op_type": "RELU",
+      "fused_activation": "RELU",
+      "conv_output": "node_Conv_703_output_nhwc",
+      "fused_output": "relu_12",
+      "event_index": 176
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "node_Conv_691_output_nhwc",
+        "node_Conv_697_output_nhwc",
+        "node_Conv_703_output_nhwc"
+      ],
+      "event_index": 177
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "node_conv2d_38_input_nhwc_perm",
+        "conv2d_39_perm",
+        "node_conv2d_43_input_nhwc_perm",
+        "conv2d_44_perm",
+        "node_conv2d_48_input_nhwc_perm",
+        "conv2d_49_perm",
+        "node_conv2d_53_input_nhwc_perm",
+        "conv2d_54_perm",
+        "node_conv2d_58_input_nhwc_perm",
+        "conv2d_59_perm"
+      ],
+      "event_index": 178
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 179
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_1_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_1_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 180
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_2_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_2_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 181
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_3_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_3_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 182
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_4_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_4_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 183
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_5_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_5_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 184
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_6_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_6_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 185
+    },
+    {
+      "kind": "replace_input",
+      "src_name": "node_hardsigmoid_7_hardsigmoid_max_out",
+      "dst_name": "node_hardsigmoid_7_hardsigmoid_add_out",
+      "source": "set_operator_inputs",
+      "event_index": 186
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "node_hardsigmoid_hardsigmoid_zero",
+        "node_hardsigmoid_hardsigmoid_one",
+        "node_hardsigmoid_hardsigmoid_max_out",
+        "node_hardsigmoid_1_hardsigmoid_zero",
+        "node_hardsigmoid_1_hardsigmoid_one",
+        "node_hardsigmoid_1_hardsigmoid_max_out",
+        "node_hardsigmoid_2_hardsigmoid_zero",
+        "node_hardsigmoid_2_hardsigmoid_one",
+        "node_hardsigmoid_2_hardsigmoid_max_out",
+        "node_hardsigmoid_3_hardsigmoid_zero",
+        "node_hardsigmoid_3_hardsigmoid_one",
+        "node_hardsigmoid_3_hardsigmoid_max_out",
+        "node_hardsigmoid_4_hardsigmoid_zero",
+        "node_hardsigmoid_4_hardsigmoid_one",
+        "node_hardsigmoid_4_hardsigmoid_max_out",
+        "node_hardsigmoid_5_hardsigmoid_zero",
+        "node_hardsigmoid_5_hardsigmoid_one",
+        "node_hardsigmoid_5_hardsigmoid_max_out",
+        "node_hardsigmoid_6_hardsigmoid_zero",
+        "node_hardsigmoid_6_hardsigmoid_one",
+        "node_hardsigmoid_6_hardsigmoid_max_out",
+        "node_hardsigmoid_7_hardsigmoid_zero",
+        "node_hardsigmoid_7_hardsigmoid_one",
+        "node_hardsigmoid_7_hardsigmoid_max_out"
+      ],
+      "event_index": 187
+    },
+    {
+      "kind": "prune_unused_tensors",
+      "removed_names": [
+        "__nhwc_to_nchw_perm_rank4__"
+      ],
+      "event_index": 188
+    }
+  ],
+  "records": [
+    {
+      "identifier": 1,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_671",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem",
+      "resolved_tflite_tensor_name": "node_Conv_671_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 1,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 103,
+          "kind": "replace_input",
+          "from": "getitem",
+          "to": "node_Conv_671_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem",
+        "node_Conv_671_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 2,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish",
+      "resolved_tflite_tensor_name": "node_Conv_673_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 2,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 3,
+          "kind": "replace_input",
+          "from": "hardswish",
+          "to": "hardswish_nhwc_bridge"
+        },
+        {
+          "event_index": 105,
+          "kind": "replace_input",
+          "from": "hardswish_nhwc_bridge",
+          "to": "node_Conv_673_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish",
+        "hardswish_nhwc_bridge",
+        "node_Conv_673_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 3,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_673",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_3",
+      "resolved_tflite_tensor_name": "node_Conv_675_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 3,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 44,
+          "kind": "replace_input",
+          "from": "getitem_3",
+          "to": "node_Conv_673_output_nhwc"
+        },
+        {
+          "event_index": 113,
+          "kind": "rename_tensor",
+          "from": "node_Conv_673_output_nhwc",
+          "to": "node_Conv_675_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_3",
+        "node_Conv_673_output_nhwc",
+        "node_Conv_675_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 4,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu",
+      "resolved_tflite_tensor_name": "node_Conv_675_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 3,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 45,
+          "kind": "rename_tensor",
+          "from": "relu",
+          "to": "node_Conv_675_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu",
+        "node_Conv_675_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 5,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_675",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_6",
+      "resolved_tflite_tensor_name": "node_Conv_675_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 4,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 2,
+          "kind": "replace_input",
+          "from": "getitem_6",
+          "to": "node_Conv_675_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_6",
+        "node_Conv_675_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 6,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add",
+      "resolved_tflite_tensor_name": "node_Conv_677_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 5,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 4,
+          "kind": "rename_tensor",
+          "from": "add",
+          "to": "node_Conv_677_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add",
+        "node_Conv_677_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 7,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_677",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_9",
+      "resolved_tflite_tensor_name": "node_Conv_679_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 6,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 46,
+          "kind": "replace_input",
+          "from": "getitem_9",
+          "to": "node_Conv_677_output_nhwc"
+        },
+        {
+          "event_index": 115,
+          "kind": "rename_tensor",
+          "from": "node_Conv_677_output_nhwc",
+          "to": "node_Conv_679_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_9",
+        "node_Conv_677_output_nhwc",
+        "node_Conv_679_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 8,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_1",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_1",
+      "resolved_tflite_tensor_name": "node_Conv_679_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 6,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 47,
+          "kind": "rename_tensor",
+          "from": "relu_1",
+          "to": "node_Conv_679_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_1",
+        "node_Conv_679_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 9,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_679",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_12",
+      "resolved_tflite_tensor_name": "node_Conv_681_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 8,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 48,
+          "kind": "replace_input",
+          "from": "getitem_12",
+          "to": "node_Conv_679_output_nhwc"
+        },
+        {
+          "event_index": 117,
+          "kind": "rename_tensor",
+          "from": "node_Conv_679_output_nhwc",
+          "to": "node_Conv_681_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_12",
+        "node_Conv_679_output_nhwc",
+        "node_Conv_681_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 10,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_2",
+      "resolved_tflite_tensor_name": "node_Conv_681_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 8,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 49,
+          "kind": "rename_tensor",
+          "from": "relu_2",
+          "to": "node_Conv_681_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_2",
+        "node_Conv_681_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 11,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_681",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_15",
+      "resolved_tflite_tensor_name": "node_Conv_681_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 9,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 6,
+          "kind": "replace_input",
+          "from": "getitem_15",
+          "to": "node_Conv_681_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_15",
+        "node_Conv_681_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 12,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_683",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_18",
+      "resolved_tflite_tensor_name": "node_Conv_685_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 10,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 50,
+          "kind": "replace_input",
+          "from": "getitem_18",
+          "to": "node_Conv_683_output_nhwc"
+        },
+        {
+          "event_index": 119,
+          "kind": "rename_tensor",
+          "from": "node_Conv_683_output_nhwc",
+          "to": "node_Conv_685_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_18",
+        "node_Conv_683_output_nhwc",
+        "node_Conv_685_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 13,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_3",
+      "resolved_tflite_tensor_name": "node_Conv_685_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 10,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 51,
+          "kind": "rename_tensor",
+          "from": "relu_3",
+          "to": "node_Conv_685_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_3",
+        "node_Conv_685_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 14,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_685",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_21",
+      "resolved_tflite_tensor_name": "node_Conv_687_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 11,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 52,
+          "kind": "replace_input",
+          "from": "getitem_21",
+          "to": "node_Conv_685_output_nhwc"
+        },
+        {
+          "event_index": 121,
+          "kind": "rename_tensor",
+          "from": "node_Conv_685_output_nhwc",
+          "to": "node_Conv_687_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_21",
+        "node_Conv_685_output_nhwc",
+        "node_Conv_687_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 15,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_4",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_4",
+      "resolved_tflite_tensor_name": "node_Conv_687_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 11,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 53,
+          "kind": "rename_tensor",
+          "from": "relu_4",
+          "to": "node_Conv_687_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_4",
+        "node_Conv_687_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 16,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_687",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_24",
+      "resolved_tflite_tensor_name": "node_Conv_687_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 12,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 5,
+          "kind": "replace_input",
+          "from": "getitem_24",
+          "to": "node_Conv_687_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_24",
+        "node_Conv_687_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 17,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_1",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_1",
+      "resolved_tflite_tensor_name": "node_Conv_689_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 13,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 7,
+          "kind": "rename_tensor",
+          "from": "add_1",
+          "to": "node_Conv_689_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_1",
+        "node_Conv_689_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 18,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_689",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_27",
+      "resolved_tflite_tensor_name": "node_Conv_691_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 14,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 54,
+          "kind": "replace_input",
+          "from": "getitem_27",
+          "to": "node_Conv_689_output_nhwc"
+        },
+        {
+          "event_index": 123,
+          "kind": "rename_tensor",
+          "from": "node_Conv_689_output_nhwc",
+          "to": "node_Conv_691_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_27",
+        "node_Conv_689_output_nhwc",
+        "node_Conv_691_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 19,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_5",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_5",
+      "resolved_tflite_tensor_name": "node_Conv_691_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 14,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 55,
+          "kind": "rename_tensor",
+          "from": "relu_5",
+          "to": "node_Conv_691_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_5",
+        "node_Conv_691_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 20,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_691",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_30",
+      "resolved_tflite_tensor_name": "relu_6",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 16,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 149,
+          "kind": "replace_input",
+          "from": "getitem_30",
+          "to": "node_Conv_691_output_nhwc"
+        },
+        {
+          "event_index": 171,
+          "kind": "rename_tensor",
+          "from": "node_Conv_691_output_nhwc",
+          "to": "relu_6"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_30",
+        "node_Conv_691_output_nhwc",
+        "relu_6"
+      ]
+    },
+    {
+      "identifier": 21,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_6",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_6",
+      "resolved_tflite_tensor_name": "relu_6",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 16,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "relu_6"
+      ]
+    },
+    {
+      "identifier": 22,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean",
+      "resolved_tflite_tensor_name": "mean",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 17,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean"
+      ]
+    },
+    {
+      "identifier": 23,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_11",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_11",
+      "resolved_tflite_tensor_name": "node_conv2d_12_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 18,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 56,
+          "kind": "replace_input",
+          "from": "conv2d_11",
+          "to": "node_conv2d_11_output_nhwc"
+        },
+        {
+          "event_index": 125,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_11_output_nhwc",
+          "to": "node_conv2d_12_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_11",
+        "node_conv2d_11_output_nhwc",
+        "node_conv2d_12_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 24,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_7",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_7",
+      "resolved_tflite_tensor_name": "node_conv2d_12_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 18,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 57,
+          "kind": "rename_tensor",
+          "from": "relu_7",
+          "to": "node_conv2d_12_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_7",
+        "node_conv2d_12_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 25,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_12",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_12",
+      "resolved_tflite_tensor_name": "node_hardsigmoid_hardsigmoid_add_out",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 19,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 151,
+          "kind": "replace_input",
+          "from": "conv2d_12",
+          "to": "node_conv2d_12_output_nhwc"
+        },
+        {
+          "event_index": 167,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_12_output_nhwc",
+          "to": "node_hardsigmoid_hardsigmoid_add_out"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_12",
+        "node_conv2d_12_output_nhwc",
+        "node_hardsigmoid_hardsigmoid_add_out"
+      ]
+    },
+    {
+      "identifier": 26,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid",
+      "resolved_tflite_tensor_name": "hardsigmoid",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 20,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid"
+      ]
+    },
+    {
+      "identifier": 27,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul",
+      "resolved_tflite_tensor_name": "node_Conv_693_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 21,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 152,
+          "kind": "rename_tensor",
+          "from": "mul",
+          "to": "node_Conv_693_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "mul",
+        "node_Conv_693_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 28,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_693",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_33",
+      "resolved_tflite_tensor_name": "node_Conv_693_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 22,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 9,
+          "kind": "replace_input",
+          "from": "getitem_33",
+          "to": "node_Conv_693_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_33",
+        "node_Conv_693_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 29,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_695",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_36",
+      "resolved_tflite_tensor_name": "node_Conv_697_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 23,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 58,
+          "kind": "replace_input",
+          "from": "getitem_36",
+          "to": "node_Conv_695_output_nhwc"
+        },
+        {
+          "event_index": 127,
+          "kind": "rename_tensor",
+          "from": "node_Conv_695_output_nhwc",
+          "to": "node_Conv_697_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_36",
+        "node_Conv_695_output_nhwc",
+        "node_Conv_697_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 30,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_8",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_8",
+      "resolved_tflite_tensor_name": "node_Conv_697_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 23,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 59,
+          "kind": "rename_tensor",
+          "from": "relu_8",
+          "to": "node_Conv_697_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_8",
+        "node_Conv_697_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 31,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_697",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_39",
+      "resolved_tflite_tensor_name": "relu_9",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 24,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 154,
+          "kind": "replace_input",
+          "from": "getitem_39",
+          "to": "node_Conv_697_output_nhwc"
+        },
+        {
+          "event_index": 173,
+          "kind": "rename_tensor",
+          "from": "node_Conv_697_output_nhwc",
+          "to": "relu_9"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_39",
+        "node_Conv_697_output_nhwc",
+        "relu_9"
+      ]
+    },
+    {
+      "identifier": 32,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_9",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_9",
+      "resolved_tflite_tensor_name": "relu_9",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 24,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "relu_9"
+      ]
+    },
+    {
+      "identifier": 33,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_1",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_1",
+      "resolved_tflite_tensor_name": "mean_1",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 25,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_1"
+      ]
+    },
+    {
+      "identifier": 34,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_16",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_16",
+      "resolved_tflite_tensor_name": "node_conv2d_17_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 26,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 60,
+          "kind": "replace_input",
+          "from": "conv2d_16",
+          "to": "node_conv2d_16_output_nhwc"
+        },
+        {
+          "event_index": 129,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_16_output_nhwc",
+          "to": "node_conv2d_17_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_16",
+        "node_conv2d_16_output_nhwc",
+        "node_conv2d_17_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 35,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_10",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_10",
+      "resolved_tflite_tensor_name": "node_conv2d_17_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 26,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 61,
+          "kind": "rename_tensor",
+          "from": "relu_10",
+          "to": "node_conv2d_17_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_10",
+        "node_conv2d_17_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 36,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_17",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_17",
+      "resolved_tflite_tensor_name": "node_hardsigmoid_1_hardsigmoid_add_out",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 27,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 156,
+          "kind": "replace_input",
+          "from": "conv2d_17",
+          "to": "node_conv2d_17_output_nhwc"
+        },
+        {
+          "event_index": 168,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_17_output_nhwc",
+          "to": "node_hardsigmoid_1_hardsigmoid_add_out"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_17",
+        "node_conv2d_17_output_nhwc",
+        "node_hardsigmoid_1_hardsigmoid_add_out"
+      ]
+    },
+    {
+      "identifier": 37,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_1",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_1",
+      "resolved_tflite_tensor_name": "hardsigmoid_1",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 28,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_1"
+      ]
+    },
+    {
+      "identifier": 38,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_1",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_1",
+      "resolved_tflite_tensor_name": "node_Conv_699_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 29,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 157,
+          "kind": "rename_tensor",
+          "from": "mul_1",
+          "to": "node_Conv_699_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "mul_1",
+        "node_Conv_699_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 39,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_699",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_42",
+      "resolved_tflite_tensor_name": "node_Conv_699_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 30,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 8,
+          "kind": "replace_input",
+          "from": "getitem_42",
+          "to": "node_Conv_699_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_42",
+        "node_Conv_699_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 40,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_2",
+      "resolved_tflite_tensor_name": "node_Conv_701_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 31,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 10,
+          "kind": "rename_tensor",
+          "from": "add_2",
+          "to": "node_Conv_701_input_nhwc"
+        },
+        {
+          "event_index": 12,
+          "kind": "rename_tensor",
+          "from": "node_Conv_701_input_nhwc",
+          "to": "add_2"
+        },
+        {
+          "event_index": 14,
+          "kind": "replace_input",
+          "from": "add_2",
+          "to": "node_Conv_701_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_2",
+        "node_Conv_701_input_nhwc",
+        "add_2",
+        "node_Conv_701_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 41,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_701",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_45",
+      "resolved_tflite_tensor_name": "node_Conv_703_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 32,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 62,
+          "kind": "replace_input",
+          "from": "getitem_45",
+          "to": "node_Conv_701_output_nhwc"
+        },
+        {
+          "event_index": 131,
+          "kind": "rename_tensor",
+          "from": "node_Conv_701_output_nhwc",
+          "to": "node_Conv_703_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_45",
+        "node_Conv_701_output_nhwc",
+        "node_Conv_703_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 42,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_11",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_11",
+      "resolved_tflite_tensor_name": "node_Conv_703_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 32,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 63,
+          "kind": "rename_tensor",
+          "from": "relu_11",
+          "to": "node_Conv_703_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_11",
+        "node_Conv_703_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 43,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_703",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_48",
+      "resolved_tflite_tensor_name": "relu_12",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 33,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 159,
+          "kind": "replace_input",
+          "from": "getitem_48",
+          "to": "node_Conv_703_output_nhwc"
+        },
+        {
+          "event_index": 175,
+          "kind": "rename_tensor",
+          "from": "node_Conv_703_output_nhwc",
+          "to": "relu_12"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_48",
+        "node_Conv_703_output_nhwc",
+        "relu_12"
+      ]
+    },
+    {
+      "identifier": 44,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_12",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_12",
+      "resolved_tflite_tensor_name": "relu_12",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 33,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "relu_12"
+      ]
+    },
+    {
+      "identifier": 45,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_2",
+      "resolved_tflite_tensor_name": "mean_2",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 34,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_2"
+      ]
+    },
+    {
+      "identifier": 46,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_21",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_21",
+      "resolved_tflite_tensor_name": "node_conv2d_22_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 35,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 64,
+          "kind": "replace_input",
+          "from": "conv2d_21",
+          "to": "node_conv2d_21_output_nhwc"
+        },
+        {
+          "event_index": 133,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_21_output_nhwc",
+          "to": "node_conv2d_22_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_21",
+        "node_conv2d_21_output_nhwc",
+        "node_conv2d_22_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 47,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_13",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_13",
+      "resolved_tflite_tensor_name": "node_conv2d_22_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 35,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 65,
+          "kind": "rename_tensor",
+          "from": "relu_13",
+          "to": "node_conv2d_22_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_13",
+        "node_conv2d_22_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 48,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_22",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_22",
+      "resolved_tflite_tensor_name": "node_hardsigmoid_2_hardsigmoid_add_out",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 36,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": false,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 161,
+          "kind": "replace_input",
+          "from": "conv2d_22",
+          "to": "node_conv2d_22_output_nhwc"
+        },
+        {
+          "event_index": 169,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_22_output_nhwc",
+          "to": "node_hardsigmoid_2_hardsigmoid_add_out"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_22",
+        "node_conv2d_22_output_nhwc",
+        "node_hardsigmoid_2_hardsigmoid_add_out"
+      ]
+    },
+    {
+      "identifier": 49,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_2",
+      "resolved_tflite_tensor_name": "hardsigmoid_2",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 37,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_2"
+      ]
+    },
+    {
+      "identifier": 50,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_2",
+      "resolved_tflite_tensor_name": "node_Conv_705_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 38,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 162,
+          "kind": "rename_tensor",
+          "from": "mul_2",
+          "to": "node_Conv_705_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "mul_2",
+        "node_Conv_705_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 51,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_705",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_51",
+      "resolved_tflite_tensor_name": "node_Conv_705_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 39,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 13,
+          "kind": "replace_input",
+          "from": "getitem_51",
+          "to": "node_Conv_705_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_51",
+        "node_Conv_705_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 52,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_3",
+      "resolved_tflite_tensor_name": "node_Conv_707_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 40,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 15,
+          "kind": "rename_tensor",
+          "from": "add_3",
+          "to": "node_Conv_707_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_3",
+        "node_Conv_707_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 53,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_707",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_54",
+      "resolved_tflite_tensor_name": "node_Conv_707_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 41,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 66,
+          "kind": "replace_input",
+          "from": "getitem_54",
+          "to": "node_Conv_707_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_54",
+        "node_Conv_707_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 54,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_1",
+      "resolved_tflite_tensor_name": "node_Conv_709_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 42,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 67,
+          "kind": "rename_tensor",
+          "from": "hardswish_1",
+          "to": "node_Conv_709_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_1",
+        "node_Conv_709_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 55,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_709",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_57",
+      "resolved_tflite_tensor_name": "node_Conv_709_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 44,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 68,
+          "kind": "replace_input",
+          "from": "getitem_57",
+          "to": "node_Conv_709_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_57",
+        "node_Conv_709_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 56,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_2",
+      "resolved_tflite_tensor_name": "node_Conv_711_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 45,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 69,
+          "kind": "rename_tensor",
+          "from": "hardswish_2",
+          "to": "node_Conv_711_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_2",
+        "node_Conv_711_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 57,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_711",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_60",
+      "resolved_tflite_tensor_name": "node_Conv_711_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 46,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 17,
+          "kind": "replace_input",
+          "from": "getitem_60",
+          "to": "node_Conv_711_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_60",
+        "node_Conv_711_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 58,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_713",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_63",
+      "resolved_tflite_tensor_name": "node_Conv_713_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 47,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 70,
+          "kind": "replace_input",
+          "from": "getitem_63",
+          "to": "node_Conv_713_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_63",
+        "node_Conv_713_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 59,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_4",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_3",
+      "resolved_tflite_tensor_name": "node_Conv_715_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 48,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 71,
+          "kind": "rename_tensor",
+          "from": "hardswish_3",
+          "to": "node_Conv_715_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_3",
+        "node_Conv_715_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 60,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_715",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_66",
+      "resolved_tflite_tensor_name": "node_Conv_715_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 49,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 72,
+          "kind": "replace_input",
+          "from": "getitem_66",
+          "to": "node_Conv_715_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_66",
+        "node_Conv_715_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 61,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_5",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_4",
+      "resolved_tflite_tensor_name": "node_Conv_717_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 50,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 73,
+          "kind": "rename_tensor",
+          "from": "hardswish_4",
+          "to": "node_Conv_717_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_4",
+        "node_Conv_717_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 62,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_717",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_69",
+      "resolved_tflite_tensor_name": "node_Conv_717_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 51,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 16,
+          "kind": "replace_input",
+          "from": "getitem_69",
+          "to": "node_Conv_717_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_69",
+        "node_Conv_717_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 63,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_4",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_4",
+      "resolved_tflite_tensor_name": "node_Conv_719_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 52,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 18,
+          "kind": "rename_tensor",
+          "from": "add_4",
+          "to": "node_Conv_719_input_nhwc"
+        },
+        {
+          "event_index": 20,
+          "kind": "rename_tensor",
+          "from": "node_Conv_719_input_nhwc",
+          "to": "add_4"
+        },
+        {
+          "event_index": 22,
+          "kind": "replace_input",
+          "from": "add_4",
+          "to": "node_Conv_719_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_4",
+        "node_Conv_719_input_nhwc",
+        "add_4",
+        "node_Conv_719_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 64,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_719",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_72",
+      "resolved_tflite_tensor_name": "node_Conv_719_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 53,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 74,
+          "kind": "replace_input",
+          "from": "getitem_72",
+          "to": "node_Conv_719_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_72",
+        "node_Conv_719_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 65,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_6",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_5",
+      "resolved_tflite_tensor_name": "node_Conv_721_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 54,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 75,
+          "kind": "rename_tensor",
+          "from": "hardswish_5",
+          "to": "node_Conv_721_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_5",
+        "node_Conv_721_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 66,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_721",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_75",
+      "resolved_tflite_tensor_name": "node_Conv_721_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 55,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 76,
+          "kind": "replace_input",
+          "from": "getitem_75",
+          "to": "node_Conv_721_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_75",
+        "node_Conv_721_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 67,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_7",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_6",
+      "resolved_tflite_tensor_name": "node_Conv_723_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 56,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 77,
+          "kind": "rename_tensor",
+          "from": "hardswish_6",
+          "to": "node_Conv_723_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_6",
+        "node_Conv_723_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 68,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_723",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_78",
+      "resolved_tflite_tensor_name": "node_Conv_723_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 57,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 21,
+          "kind": "replace_input",
+          "from": "getitem_78",
+          "to": "node_Conv_723_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_78",
+        "node_Conv_723_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 69,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_5",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_5",
+      "resolved_tflite_tensor_name": "node_Conv_725_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 58,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 23,
+          "kind": "rename_tensor",
+          "from": "add_5",
+          "to": "node_Conv_725_input_nhwc"
+        },
+        {
+          "event_index": 25,
+          "kind": "rename_tensor",
+          "from": "node_Conv_725_input_nhwc",
+          "to": "add_5"
+        },
+        {
+          "event_index": 27,
+          "kind": "replace_input",
+          "from": "add_5",
+          "to": "node_Conv_725_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_5",
+        "node_Conv_725_input_nhwc",
+        "add_5",
+        "node_Conv_725_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 70,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_725",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_81",
+      "resolved_tflite_tensor_name": "node_Conv_725_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 59,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 78,
+          "kind": "replace_input",
+          "from": "getitem_81",
+          "to": "node_Conv_725_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_81",
+        "node_Conv_725_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 71,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_8",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_7",
+      "resolved_tflite_tensor_name": "node_Conv_727_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 60,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 79,
+          "kind": "rename_tensor",
+          "from": "hardswish_7",
+          "to": "node_Conv_727_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_7",
+        "node_Conv_727_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 72,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_727",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_84",
+      "resolved_tflite_tensor_name": "node_Conv_727_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 61,
+      "producer_op_type": "DEPTHWISE_CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 80,
+          "kind": "replace_input",
+          "from": "getitem_84",
+          "to": "node_Conv_727_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_84",
+        "node_Conv_727_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 73,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_9",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_8",
+      "resolved_tflite_tensor_name": "node_Conv_729_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 62,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 81,
+          "kind": "rename_tensor",
+          "from": "hardswish_8",
+          "to": "node_Conv_729_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_8",
+        "node_Conv_729_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 74,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_729",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_87",
+      "resolved_tflite_tensor_name": "node_Conv_729_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 63,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 26,
+          "kind": "replace_input",
+          "from": "getitem_87",
+          "to": "node_Conv_729_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_87",
+        "node_Conv_729_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 75,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_6",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_6",
+      "resolved_tflite_tensor_name": "node_Conv_731_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 64,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 28,
+          "kind": "rename_tensor",
+          "from": "add_6",
+          "to": "node_Conv_731_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_6",
+        "node_Conv_731_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 76,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_731",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_90",
+      "resolved_tflite_tensor_name": "node_Conv_731_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 65,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 82,
+          "kind": "replace_input",
+          "from": "getitem_90",
+          "to": "node_Conv_731_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_90",
+        "node_Conv_731_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 77,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_10",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_9",
+      "resolved_tflite_tensor_name": "node_Conv_733_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 66,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 83,
+          "kind": "rename_tensor",
+          "from": "hardswish_9",
+          "to": "node_Conv_733_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_9",
+        "node_Conv_733_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 78,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_733",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_93",
+      "resolved_tflite_tensor_name": "getitem_93",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 68,
+      "producer_op_type": "TRANSPOSE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "getitem_93"
+      ]
+    },
+    {
+      "identifier": 79,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_11",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_10",
+      "resolved_tflite_tensor_name": "hardswish_10",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 69,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardswish_10"
+      ]
+    },
+    {
+      "identifier": 80,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_3",
+      "resolved_tflite_tensor_name": "mean_3",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 70,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_3"
+      ]
+    },
+    {
+      "identifier": 81,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_38",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_38",
+      "resolved_tflite_tensor_name": "node_conv2d_39_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 72,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 84,
+          "kind": "replace_input",
+          "from": "conv2d_38",
+          "to": "node_conv2d_38_output_nhwc"
+        },
+        {
+          "event_index": 135,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_38_output_nhwc",
+          "to": "node_conv2d_39_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_38",
+        "node_conv2d_38_output_nhwc",
+        "node_conv2d_39_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 82,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_14",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_14",
+      "resolved_tflite_tensor_name": "node_conv2d_39_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 72,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 85,
+          "kind": "rename_tensor",
+          "from": "relu_14",
+          "to": "node_conv2d_39_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_14",
+        "node_conv2d_39_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 83,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_39",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_39",
+      "resolved_tflite_tensor_name": "conv2d_39",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 74,
+      "producer_op_type": "RESHAPE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "conv2d_39"
+      ]
+    },
+    {
+      "identifier": 84,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_3",
+      "resolved_tflite_tensor_name": "hardsigmoid_3",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 77,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_3"
+      ]
+    },
+    {
+      "identifier": 85,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_3",
+      "resolved_tflite_tensor_name": "mul_3",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 78,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mul_3"
+      ]
+    },
+    {
+      "identifier": 86,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_735",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_96",
+      "resolved_tflite_tensor_name": "node_Conv_735_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 80,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 30,
+          "kind": "replace_input",
+          "from": "getitem_96",
+          "to": "node_Conv_735_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_96",
+        "node_Conv_735_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 87,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_737",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_99",
+      "resolved_tflite_tensor_name": "node_Conv_737_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 81,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 86,
+          "kind": "replace_input",
+          "from": "getitem_99",
+          "to": "node_Conv_737_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_99",
+        "node_Conv_737_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 88,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_12",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_11",
+      "resolved_tflite_tensor_name": "node_Conv_739_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 82,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 87,
+          "kind": "rename_tensor",
+          "from": "hardswish_11",
+          "to": "node_Conv_739_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_11",
+        "node_Conv_739_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 89,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_739",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_102",
+      "resolved_tflite_tensor_name": "getitem_102",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 84,
+      "producer_op_type": "TRANSPOSE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "getitem_102"
+      ]
+    },
+    {
+      "identifier": 90,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_13",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_12",
+      "resolved_tflite_tensor_name": "hardswish_12",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 85,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardswish_12"
+      ]
+    },
+    {
+      "identifier": 91,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_4",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_4",
+      "resolved_tflite_tensor_name": "mean_4",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 86,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_4"
+      ]
+    },
+    {
+      "identifier": 92,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_43",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_43",
+      "resolved_tflite_tensor_name": "node_conv2d_44_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 88,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 88,
+          "kind": "replace_input",
+          "from": "conv2d_43",
+          "to": "node_conv2d_43_output_nhwc"
+        },
+        {
+          "event_index": 137,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_43_output_nhwc",
+          "to": "node_conv2d_44_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_43",
+        "node_conv2d_43_output_nhwc",
+        "node_conv2d_44_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 93,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_15",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_15",
+      "resolved_tflite_tensor_name": "node_conv2d_44_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 88,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 89,
+          "kind": "rename_tensor",
+          "from": "relu_15",
+          "to": "node_conv2d_44_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_15",
+        "node_conv2d_44_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 94,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_44",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_44",
+      "resolved_tflite_tensor_name": "conv2d_44",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 90,
+      "producer_op_type": "RESHAPE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "conv2d_44"
+      ]
+    },
+    {
+      "identifier": 95,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_4",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_4",
+      "resolved_tflite_tensor_name": "hardsigmoid_4",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 93,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_4"
+      ]
+    },
+    {
+      "identifier": 96,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_4",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_4",
+      "resolved_tflite_tensor_name": "mul_4",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 94,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mul_4"
+      ]
+    },
+    {
+      "identifier": 97,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_741",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_105",
+      "resolved_tflite_tensor_name": "node_Conv_741_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 96,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 29,
+          "kind": "replace_input",
+          "from": "getitem_105",
+          "to": "node_Conv_741_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_105",
+        "node_Conv_741_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 98,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_7",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_7",
+      "resolved_tflite_tensor_name": "node_Conv_743_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 97,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 31,
+          "kind": "rename_tensor",
+          "from": "add_7",
+          "to": "node_Conv_743_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_7",
+        "node_Conv_743_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 99,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_743",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_108",
+      "resolved_tflite_tensor_name": "node_Conv_743_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 98,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 90,
+          "kind": "replace_input",
+          "from": "getitem_108",
+          "to": "node_Conv_743_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_108",
+        "node_Conv_743_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 100,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_14",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_13",
+      "resolved_tflite_tensor_name": "node_Conv_745_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 99,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 91,
+          "kind": "rename_tensor",
+          "from": "hardswish_13",
+          "to": "node_Conv_745_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_13",
+        "node_Conv_745_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 101,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_745",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_111",
+      "resolved_tflite_tensor_name": "getitem_111",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 102,
+      "producer_op_type": "TRANSPOSE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "getitem_111"
+      ]
+    },
+    {
+      "identifier": 102,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_15",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_14",
+      "resolved_tflite_tensor_name": "hardswish_14",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 103,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardswish_14"
+      ]
+    },
+    {
+      "identifier": 103,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_5",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_5",
+      "resolved_tflite_tensor_name": "mean_5",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 104,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_5"
+      ]
+    },
+    {
+      "identifier": 104,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_48",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_48",
+      "resolved_tflite_tensor_name": "node_conv2d_49_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 106,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 92,
+          "kind": "replace_input",
+          "from": "conv2d_48",
+          "to": "node_conv2d_48_output_nhwc"
+        },
+        {
+          "event_index": 139,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_48_output_nhwc",
+          "to": "node_conv2d_49_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_48",
+        "node_conv2d_48_output_nhwc",
+        "node_conv2d_49_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 105,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_16",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_16",
+      "resolved_tflite_tensor_name": "node_conv2d_49_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 106,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 93,
+          "kind": "rename_tensor",
+          "from": "relu_16",
+          "to": "node_conv2d_49_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_16",
+        "node_conv2d_49_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 106,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_49",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_49",
+      "resolved_tflite_tensor_name": "conv2d_49",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 108,
+      "producer_op_type": "RESHAPE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "conv2d_49"
+      ]
+    },
+    {
+      "identifier": 107,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_5",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_5",
+      "resolved_tflite_tensor_name": "hardsigmoid_5",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 111,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_5"
+      ]
+    },
+    {
+      "identifier": 108,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_5",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_5",
+      "resolved_tflite_tensor_name": "mul_5",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 112,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mul_5"
+      ]
+    },
+    {
+      "identifier": 109,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_747",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_114",
+      "resolved_tflite_tensor_name": "node_Conv_747_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 114,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 33,
+          "kind": "replace_input",
+          "from": "getitem_114",
+          "to": "node_Conv_747_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_114",
+        "node_Conv_747_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 110,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_749",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_117",
+      "resolved_tflite_tensor_name": "node_Conv_749_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 115,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 94,
+          "kind": "replace_input",
+          "from": "getitem_117",
+          "to": "node_Conv_749_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_117",
+        "node_Conv_749_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 111,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_16",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_15",
+      "resolved_tflite_tensor_name": "node_Conv_751_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 116,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 95,
+          "kind": "rename_tensor",
+          "from": "hardswish_15",
+          "to": "node_Conv_751_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_15",
+        "node_Conv_751_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 112,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_751",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_120",
+      "resolved_tflite_tensor_name": "getitem_120",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 118,
+      "producer_op_type": "TRANSPOSE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "getitem_120"
+      ]
+    },
+    {
+      "identifier": 113,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_17",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_16",
+      "resolved_tflite_tensor_name": "hardswish_16",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 119,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardswish_16"
+      ]
+    },
+    {
+      "identifier": 114,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_6",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_6",
+      "resolved_tflite_tensor_name": "mean_6",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 120,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_6"
+      ]
+    },
+    {
+      "identifier": 115,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_53",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_53",
+      "resolved_tflite_tensor_name": "node_conv2d_54_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 122,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 96,
+          "kind": "replace_input",
+          "from": "conv2d_53",
+          "to": "node_conv2d_53_output_nhwc"
+        },
+        {
+          "event_index": 141,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_53_output_nhwc",
+          "to": "node_conv2d_54_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_53",
+        "node_conv2d_53_output_nhwc",
+        "node_conv2d_54_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 116,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_17",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_17",
+      "resolved_tflite_tensor_name": "node_conv2d_54_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 122,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 97,
+          "kind": "rename_tensor",
+          "from": "relu_17",
+          "to": "node_conv2d_54_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_17",
+        "node_conv2d_54_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 117,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_54",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_54",
+      "resolved_tflite_tensor_name": "conv2d_54",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 124,
+      "producer_op_type": "RESHAPE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "conv2d_54"
+      ]
+    },
+    {
+      "identifier": 118,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_6",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_6",
+      "resolved_tflite_tensor_name": "hardsigmoid_6",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 127,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_6"
+      ]
+    },
+    {
+      "identifier": 119,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_6",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_6",
+      "resolved_tflite_tensor_name": "mul_6",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 128,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mul_6"
+      ]
+    },
+    {
+      "identifier": 120,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_753",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_123",
+      "resolved_tflite_tensor_name": "node_Conv_753_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 130,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 32,
+          "kind": "replace_input",
+          "from": "getitem_123",
+          "to": "node_Conv_753_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_123",
+        "node_Conv_753_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 121,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_8",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_8",
+      "resolved_tflite_tensor_name": "node_Conv_755_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 131,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 34,
+          "kind": "rename_tensor",
+          "from": "add_8",
+          "to": "node_Conv_755_input_nhwc"
+        },
+        {
+          "event_index": 36,
+          "kind": "rename_tensor",
+          "from": "node_Conv_755_input_nhwc",
+          "to": "add_8"
+        },
+        {
+          "event_index": 38,
+          "kind": "replace_input",
+          "from": "add_8",
+          "to": "node_Conv_755_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_8",
+        "node_Conv_755_input_nhwc",
+        "add_8",
+        "node_Conv_755_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 122,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_755",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_126",
+      "resolved_tflite_tensor_name": "node_Conv_755_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 132,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 98,
+          "kind": "replace_input",
+          "from": "getitem_126",
+          "to": "node_Conv_755_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_126",
+        "node_Conv_755_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 123,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_18",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_17",
+      "resolved_tflite_tensor_name": "node_Conv_757_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 133,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 99,
+          "kind": "rename_tensor",
+          "from": "hardswish_17",
+          "to": "node_Conv_757_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "hardswish_17",
+        "node_Conv_757_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 124,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_757",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_129",
+      "resolved_tflite_tensor_name": "getitem_129",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 135,
+      "producer_op_type": "TRANSPOSE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "getitem_129"
+      ]
+    },
+    {
+      "identifier": 125,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_19",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_18",
+      "resolved_tflite_tensor_name": "hardswish_18",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 136,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardswish_18"
+      ]
+    },
+    {
+      "identifier": 126,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_7",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_7",
+      "resolved_tflite_tensor_name": "mean_7",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 137,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_7"
+      ]
+    },
+    {
+      "identifier": 127,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_58",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_58",
+      "resolved_tflite_tensor_name": "node_conv2d_59_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 139,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 100,
+          "kind": "replace_input",
+          "from": "conv2d_58",
+          "to": "node_conv2d_58_output_nhwc"
+        },
+        {
+          "event_index": 143,
+          "kind": "rename_tensor",
+          "from": "node_conv2d_58_output_nhwc",
+          "to": "node_conv2d_59_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "conv2d_58",
+        "node_conv2d_58_output_nhwc",
+        "node_conv2d_59_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 128,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_18",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_18",
+      "resolved_tflite_tensor_name": "node_conv2d_59_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 139,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 101,
+          "kind": "rename_tensor",
+          "from": "relu_18",
+          "to": "node_conv2d_59_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "relu_18",
+        "node_conv2d_59_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 129,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_conv2d_59",
+      "onnx_output_index": 0,
+      "onnx_output_name": "conv2d_59",
+      "resolved_tflite_tensor_name": "conv2d_59",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 141,
+      "producer_op_type": "RESHAPE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "conv2d_59"
+      ]
+    },
+    {
+      "identifier": 130,
+      "onnx_op_type": "HardSigmoid",
+      "onnx_op_name": "node_hardsigmoid_7",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardsigmoid_7",
+      "resolved_tflite_tensor_name": "hardsigmoid_7",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 144,
+      "producer_op_type": "RELU_0_TO_1",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardsigmoid_7"
+      ]
+    },
+    {
+      "identifier": 131,
+      "onnx_op_type": "Mul",
+      "onnx_op_name": "node_mul_7",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mul_7",
+      "resolved_tflite_tensor_name": "mul_7",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 145,
+      "producer_op_type": "MUL",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mul_7"
+      ]
+    },
+    {
+      "identifier": 132,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_759",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_132",
+      "resolved_tflite_tensor_name": "node_Conv_759_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 147,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 37,
+          "kind": "replace_input",
+          "from": "getitem_132",
+          "to": "node_Conv_759_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_132",
+        "node_Conv_759_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 133,
+      "onnx_op_type": "Add",
+      "onnx_op_name": "node_add_9",
+      "onnx_output_index": 0,
+      "onnx_output_name": "add_9",
+      "resolved_tflite_tensor_name": "node_Conv_761_input_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 148,
+      "producer_op_type": "ADD",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 39,
+          "kind": "rename_tensor",
+          "from": "add_9",
+          "to": "node_Conv_761_input_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "add_9",
+        "node_Conv_761_input_nhwc"
+      ]
+    },
+    {
+      "identifier": 134,
+      "onnx_op_type": "Conv",
+      "onnx_op_name": "node_Conv_761",
+      "onnx_output_index": 0,
+      "onnx_output_name": "getitem_135",
+      "resolved_tflite_tensor_name": "node_Conv_761_output_nhwc",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 149,
+      "producer_op_type": "CONV_2D",
+      "assume_channel_last_layout": true,
+      "status": "rewritten",
+      "is_rewritten": true,
+      "rewrite_events": [
+        {
+          "event_index": 41,
+          "kind": "replace_input",
+          "from": "getitem_135",
+          "to": "node_Conv_761_output_nhwc"
+        }
+      ],
+      "rewrite_name_chain": [
+        "getitem_135",
+        "node_Conv_761_output_nhwc"
+      ]
+    },
+    {
+      "identifier": 135,
+      "onnx_op_type": "HardSwish",
+      "onnx_op_name": "n0_20",
+      "onnx_output_index": 0,
+      "onnx_output_name": "hardswish_19",
+      "resolved_tflite_tensor_name": "hardswish_19",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 150,
+      "producer_op_type": "HARD_SWISH",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "hardswish_19"
+      ]
+    },
+    {
+      "identifier": 136,
+      "onnx_op_type": "ReduceMean",
+      "onnx_op_name": "node_mean_8",
+      "onnx_output_index": 0,
+      "onnx_output_name": "mean_8",
+      "resolved_tflite_tensor_name": "mean_8",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 151,
+      "producer_op_type": "MEAN",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "mean_8"
+      ]
+    },
+    {
+      "identifier": 137,
+      "onnx_op_type": "Reshape",
+      "onnx_op_name": "node_view",
+      "onnx_output_index": 0,
+      "onnx_output_name": "view",
+      "resolved_tflite_tensor_name": "view",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 2,
+      "producer_operator_index": 152,
+      "producer_op_type": "RESHAPE",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "view"
+      ]
+    },
+    {
+      "identifier": 138,
+      "onnx_op_type": "Gemm",
+      "onnx_op_name": "node_linear",
+      "onnx_output_index": 0,
+      "onnx_output_name": "linear",
+      "resolved_tflite_tensor_name": "linear",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 153,
+      "producer_op_type": "FULLY_CONNECTED",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "linear"
+      ]
+    },
+    {
+      "identifier": 139,
+      "onnx_op_type": "Gemm",
+      "onnx_op_name": "node_linear_2",
+      "onnx_output_index": 0,
+      "onnx_output_name": "linear_2",
+      "resolved_tflite_tensor_name": "linear_2",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 154,
+      "producer_op_type": "FULLY_CONNECTED",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "linear_2"
+      ]
+    },
+    {
+      "identifier": 140,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_19",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_19",
+      "resolved_tflite_tensor_name": "relu_19",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 155,
+      "producer_op_type": "RELU",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "relu_19"
+      ]
+    },
+    {
+      "identifier": 141,
+      "onnx_op_type": "Relu",
+      "onnx_op_name": "node_relu_20",
+      "onnx_output_index": 0,
+      "onnx_output_name": "relu_20",
+      "resolved_tflite_tensor_name": "relu_20",
+      "exists_in_final_model": true,
+      "is_graph_output": false,
+      "consumer_count": 1,
+      "producer_operator_index": 156,
+      "producer_op_type": "RELU",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "relu_20"
+      ]
+    },
+    {
+      "identifier": 142,
+      "onnx_op_type": "Gemm",
+      "onnx_op_name": "node_linear_1",
+      "onnx_output_index": 0,
+      "onnx_output_name": "disaster_output",
+      "resolved_tflite_tensor_name": "disaster_output",
+      "exists_in_final_model": true,
+      "is_graph_output": true,
+      "consumer_count": 0,
+      "producer_operator_index": 157,
+      "producer_op_type": "FULLY_CONNECTED",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "disaster_output"
+      ]
+    },
+    {
+      "identifier": 143,
+      "onnx_op_type": "Gemm",
+      "onnx_op_name": "node_linear_3",
+      "onnx_output_index": 0,
+      "onnx_output_name": "severity_output",
+      "resolved_tflite_tensor_name": "severity_output",
+      "exists_in_final_model": true,
+      "is_graph_output": true,
+      "consumer_count": 0,
+      "producer_operator_index": 158,
+      "producer_op_type": "FULLY_CONNECTED",
+      "assume_channel_last_layout": false,
+      "status": "direct",
+      "is_rewritten": false,
+      "rewrite_events": [],
+      "rewrite_name_chain": [
+        "severity_output"
+      ]
+    }
+  ]
+}
