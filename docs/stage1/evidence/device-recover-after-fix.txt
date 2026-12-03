@@ -1,0 +1,4 @@
+before-start {"running":false,"role":"STOPPED","head":"","members":0,"directPeers":0,"records":4,"storedBytes":10818,"pendingUpload":2,"receipts":2,"serverConfigured":true,"rescuer":false,"neighborSos":0,"ownSos":2,"lastUpload":"No upload yet"}
+stopped {"running":false,"role":"STOPPED","head":"","members":0,"directPeers":0,"records":4,"storedBytes":10818,"pendingUpload":0,"receipts":4,"serverConfigured":true,"rescuer":false,"neighborSos":0,"ownSos":2,"lastUpload":"batches=1 accepted=2 newReceipts=2 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE"}
+Time: 10.082
+OK (1 test)

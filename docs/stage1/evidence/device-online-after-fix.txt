@@ -1,0 +1,5 @@
+before-start {"running":false,"role":"STOPPED","head":"","members":0,"directPeers":0,"records":0,"storedBytes":0,"pendingUpload":0,"receipts":0,"serverConfigured":false,"rescuer":false,"neighborSos":0,"ownSos":0,"lastUpload":"No upload yet"}
+after-sos {"running":true,"role":"MEMBER","head":"6a5a32543b92","members":0,"directPeers":1,"records":1,"storedBytes":3534,"pendingUpload":1,"receipts":0,"serverConfigured":true,"rescuer":false,"neighborSos":0,"ownSos":1,"lastUpload":"batches=0 accepted=0 newReceipts=0 rejected=0 ambiguous=0 stop=NOTHING_PENDING"}
+stopped {"running":false,"role":"STOPPED","head":"","members":0,"directPeers":0,"records":2,"storedBytes":5409,"pendingUpload":0,"receipts":2,"serverConfigured":true,"rescuer":false,"neighborSos":0,"ownSos":1,"lastUpload":"batches=1 accepted=2 newReceipts=2 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE"}
+Time: 70.305
+OK (1 test)

@@ -1,0 +1,3 @@
+before-start {"running":false,"role":"STOPPED","head":"","members":0,"directPeers":0,"records":4,"storedBytes":10819,"pendingUpload":2,"receipts":2,"serverConfigured":true,"rescuer":false,"neighborSos":0,"ownSos":2,"lastUpload":"No upload yet"}
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+last wait: waiting-upload {"running":true,"role":"HEAD","head":"e7b0b44d3ded","members":0,"directPeers":0,"records":4,"storedBytes":10819,"pendingUpload":0,"receipts":4,"serverConfigured":true,"rescuer":false,"neighborSos":0,"ownSos":2,"lastUpload":"batches=1 accepted=2 newReceipts=2 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE"}

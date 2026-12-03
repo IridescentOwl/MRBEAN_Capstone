@@ -1,0 +1,100 @@
+
+== health proof and upload token
+PASS probe succeeds with signed health reply | SUCCESS
+PASS wrong upload token refused | AUTH_REJECTED
+PASS server with unpinned ingest key refused | SERVICE_UNAVAILABLE
+
+== account registration, device link, provisioning
+PASS register gives SURVIVOR even if client asks ADMIN | SURVIVOR
+PASS login response provisions engine URL and token | http://127.0.0.1:8090/mrbean
+PASS device document linked | devices=1
+
+== auth negatives
+PASS raw register with role field/param stays SURVIVOR | HTTP 201
+PASS short password refused | 400
+PASS wrong password 401 | 401
+PASS protected /api/rescuer/survivors | anon=401 survivor=403
+PASS protected /api/rescuer/survivors/{fp} | anon=401 survivor=403
+PASS protected /api/rescuer/sos | anon=401 survivor=403
+PASS protected /api/rescuer/heatmap | anon=401 survivor=403
+PASS protected /api/rescuer/stats | anon=401 survivor=403
+PASS survivor cannot get a grant | 403
+PASS survivor cannot call admin | 403
+PASS tampered JWT refused | 401
+PASS expired (correctly signed) JWT refused | 401
+PASS linked device cannot be claimed by a second account | 409 DEVICE_LINKED_TO_ANOTHER_ACCOUNT
+
+== automatic upload: routine + SOS, after logout
+PASS logout keeps engine upload configuration | removeRescuerAccess calls=1 (from survivor login)
+PASS SOS is first in pending queue | IMPORTANT
+PASS 3 records uploaded with verified receipts, queue empty | batches=1 accepted=3 newReceipts=3 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE
+PASS mongo envelope ROUTINE seq=1 | projection=PROJECTED uploadCount=1
+PASS mongo envelope IMPORTANT seq=2 | projection=PROJECTED uploadCount=1
+PASS mongo envelope ROUTINE seq=3 | projection=PROJECTED uploadCount=1
+PASS observations projected (incl. SOS observation) | observations=3
+NOTE collections: devices,envelopes,survivors,users,observations,sos_events,grants
+NOTE indexes devices 1 docs: [{"_id": 1}, {"userId": 1}, {"deviceFingerprint": 1}]
+NOTE indexes envelopes 3 docs: [{"_id": 1}, {"sourceFingerprint": 1}]
+NOTE indexes survivors 1 docs: [{"_id": 1}]
+NOTE indexes users 4 docs: [{"_id": 1}, {"email": 1} unique, {"phoneNumber": 1} unique]
+NOTE indexes observations 3 docs: [{"_id": 1}, {"sourceFingerprint": 1, "sequence": -1}]
+NOTE indexes sos_events 1 docs: [{"_id": 1}, {"sourceFingerprint": 1}]
+NOTE indexes grants 0 docs: [{"_id": 1}, {"userId": 1}]
+
+== rescuer APIs
+PASS survivors list has the survivor | n=1
+NOTE survivor view: [{"sosTotal":1,"accuracyMeters":12,"lastCreatedMillis":1796290075654,"lastReceivedAt":"2026-12-03T09:27:55.816Z","latitude":12.9716,"sourceFingerprint":"e48d6be4b44f4ae17edb5d97513fffe1eb42a69bb434cdbaeae1dbd7acd70197","charging":false,"fixTimeMillis":1796290070654,"lastSosCreatedMillis":1796290075631,"firstReceivedAt":"2026-12-03T09:27:55.687Z","lastSequence":3,"person":{"phoneNumber":"+910000000002","fullName":"Test Survivor","userId":"6b11361bcbfc4ab0edac7dce","email":"a@stage1.test"},"batteryPercent":79,"observationCount":3,"locationState":"CACHED","linked":true,"longitude":77.5946}]
+PASS survivor detail | 200
+PASS unknown fingerprint 404 | 404
+PASS sos list has one event | [{"eventId":"db25a6bc1a25fbf1da64295f8a4bf8e35d5a5895c6f427e98ab0c97410de5a8e","accuracyMeters":12,"createdMillis":1796290075631,"person":{"phoneNumber":"+910000000002","fullName":"Test Survivor","userId":"6b11361bcbfc4ab0edac7dce","email":"a@stage1.test"},"batteryPercent":80,"latitude":12.9716,"sourceFingerprint":"e48d6be4b44f4ae17edb5d97513fffe1eb42a69bb434cdbaeae1dbd7acd70197","receivedAt":"2026-12-03T09:27:55.687Z","longitude":77.5946,"uploads":1}]
+NOTE heatmap: {"success":true,"message":"Heatmap fetched.","data":[{"sourceFingerprint":"e48d6be4b44f4ae17edb5d97513fffe1eb42a69bb434cdbaeae1dbd7acd70197","latitude":12.9716,"longitude":77.5946,"weight":3.0,"sos":true,"fixTimeMillis":1796290070654}],"timestamp":"2026-12-03T09:27:56.078750200Z"}
+NOTE stats: {"success":true,"message":"Stats fetched.","data":{"survivors":1,"survivorsWithLocation":1,"linkedSurvivors":1,"totalSos":1,"storedRecords":3,"lastReceivedAt":"2026-12-03T09:27:55.816Z"},"timestamp":"2026-12-03T09:27:56.090786800Z"}
+PASS sosOnly filter | 1
+
+== duplicates, relay, ordering
+PASS repeat upload accepted with identical stored receipt | 2 items
+PASS no duplicate documents; uploadCount=2 | envelopes=3
+PASS SOS not duplicated | 1
+PASS relay phone uploads another survivor's records | batches=1 accepted=2 newReceipts=2 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE
+PASS origin uploading later gets receipt, not a second copy | batches=1 accepted=2 newReceipts=2 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE
+PASS late-arriving older sequence does not replace newer state | battery=20
+NOTE missing-data view: {"success":true,"message":"Survivor fetched.","data":{"survivor":{"sourceFingerprint":"4d1fd952e5f9416f11626ebccbab16355776ea9d7097ad7be45a8668bbca3024","linked":false,"charging":false,"locationState":"PERMISSION_DENIED","lastCreatedMillis":1796290077957,"lastSequence":1,"firstReceivedAt":"2026-12-03T09:27:57.971Z","lastReceivedAt":"2026-12-03T09:27:57.971Z","observationCount":1,"sosTotal":0},"sos":[],"history":[{"recordId":"0d46781f58ffd82eba3494e5b5aa0d4e533beb0db0107f96f00c1ec3485e3fa7","sourceFingerprint":"4d1fd952e5f9416f11626ebccbab16355776ea9d7097ad7be45a8668bbca3024","sequence":1,"kind":"ROUTINE","createdMillis":1796290077957,"batteryPercent":null,"charging":false,"locationState":"PERMISSION_DENIED","latitude":null,"longitude":null,"accuracyMeters":null,"fixTimeMillis":null,"fixAgeMillis":null,"receivedAt":"2026-12-03T09:27:57.971Z"}]},"timestamp":"2026-12-03T09:27:57.989084600Z"}
+PASS missing battery/location is not reported as zero | no zero substitution
+
+== probe: claiming a stranger's source fingerprint
+NOTE account with no proof of the signing key claims an unlinked source: HTTP 201, victim records now shown as Impostor=true
+NOTE real owner linking afterwards: HTTP 409
+
+== invalid envelopes and conflicts
+PASS bad signature rejected and not stored | INVALID_ENVELOPE
+PASS spoofed source fingerprint rejected | INVALID_ENVELOPE
+PASS altered sequence rejected | INVALID_ENVELOPE
+PASS same id, different content = CONFLICT, first copy kept | CONFLICT conflicts=1
+PASS undecodable plaintext: stored and receipted, projection marked FAILED | FAILED
+
+== failure and recovery
+PASS backend down: probe fails, records stay pending | SERVICE_UNAVAILABLE batches=1 accepted=0 newReceipts=0 rejected=2 ambiguous=0 stop=NO_PROGRESS_RETRY_NEXT_CYCLE
+PASS pending records survive engine store reopen | pending=2, SOS first
+PASS server data survives restart | envelopes=10
+PASS accounts survive restart (JWT still valid) | 200
+PASS HTTP 500: ambiguous, nothing lost | batches=1 accepted=0 newReceipts=0 rejected=0 ambiguous=3 stop=NO_PROGRESS_RETRY_NEXT_CYCLE
+PASS garbage 200 body: not treated as success | batches=1 accepted=0 newReceipts=0 rejected=0 ambiguous=3 stop=NO_PROGRESS_RETRY_NEXT_CYCLE
+PASS connection lost after server stored: still pending on phone | batches=1 accepted=0 newReceipts=0 rejected=0 ambiguous=3 stop=NO_PROGRESS_RETRY_NEXT_CYCLE
+PASS tampered receipt not accepted (the other items are) | batches=1 accepted=2 newReceipts=2 rejected=0 ambiguous=1 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE
+PASS recovery drains queue without duplicates | batches=1 accepted=1 newReceipts=1 rejected=0 ambiguous=0 stop=REMAINING_ITEMS_RETRY_NEXT_CYCLE
+PASS retried record keeps its original receipt | uploadCount=3
+PASS receipted records are not sent again | batches=0 accepted=0 newReceipts=0 rejected=0 ambiguous=0 stop=NOTHING_PENDING
+PASS device reconnecting later uploads only the new record | 1
+
+== probe: queue blocked by permanently rejected records
+NOTE 8 conflicting SOS ahead of 1 routine record, 3 cycles: uploaded routine=false | batches=1 accepted=0 newReceipts=0 rejected=8 ambiguous=0 stop=NO_PROGRESS_RETRY_NEXT_CYCLE
+
+== grant
+PASS promoted rescuer receives sealed grant | bytes=2085
+PASS rescuer reads server views | 200
+
+== log privacy
+PASS no secrets or survivor data in server log | searched passwords, JWT, secrets, token, latitude, email
+PASS canonical envelope holds no plaintext | ciphertext only
+
+SUMMARY passed=59 failed=0
