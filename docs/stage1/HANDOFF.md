@@ -5,26 +5,16 @@ Last updated 2026-12-03. For a new chat or another AI assistant. Read this, then
 
 ## Where things stand
 
-- **Stage 1 (verify engine, backend, and the two together): done.** Bug B1 (stop crashed the app) is fixed and retested;
-  verdict is now GO.
-- **Stage 2 onward: planned only. Not started. Needs the owner's explicit approval.**
-- Committed locally on branch `stage1-validation` (not pushed, not merged into `main`): the B1 fix, its test, and
-  `docs/stage1/`. Do not push to a public repository while hole B2 is open.
+- **Stage 1: done.** Merged into local `main` (46264da), not pushed.
+- **Stage 2: written, on branch `stage2-integration`, committed and pushed.** Start from
+  [../stage2/README.md](../stage2/README.md): it lists what passed and what is untested.
+- Main flows passed on the Redmi (SOS, upload, rescuer scan, map, offline restart). Next: the untested rows; the release build fails in R8 (Tink annotations).
+- Then: decide how to fix hole B2, rebuild `online-backend/engine-lib` (B5), remaining radio tests.
+- How to start everything: [../RUNNING.md](../RUNNING.md) (`scripts/start.ps1`, `install.ps1`, `stop.ps1`).
+- Both phones have the current app build.
+- Do not push to a public repository while hole B2 is open.
 - Left uncommitted on purpose: `docs/remaining-work-requirements.md`, `docs/frontend-integration-requirements.md`.
-- The harness on the owner's phone was updated to the fixed build on 2026-12-03 (`install -r`, data unchanged).
-- Baseline commit: `862b2ad`.
-
-- Two-phone BLE sync is DEVICE VERIFIED. Both phones now run the fixed build (Nothing updated 2026-12-03;
-  service not restarted since, stop not retested on it).
-- Panel demo: [panel-demo-guide.md](panel-demo-guide.md). Proof script: `harness/compare-phones.py`.
-
-## Next actions, in order (each needs approval)
-
-1. Merge `stage1-validation` into `main` when satisfied.
-2. Decide D1–D4 in the roadmap, especially how server calls are made and how to fix B2 (device claim).
-3. Rebuild `online-backend/engine-lib` (B5), rerun backend tests.
-4. Remaining radio tests: Wi-Fi Direct, interrupted transfer, three-phone relay.
-5. Begin Stage 2.
+- Two-phone BLE sync is DEVICE VERIFIED. Demo: [panel-demo-guide.md](panel-demo-guide.md).
 
 ## Owner's standing rules
 
@@ -34,7 +24,7 @@ Last updated 2026-12-03. For a new chat or another AI assistant. Read this, then
 - Never report a test as passed without running it or citing existing evidence.
 - No Cloudflare deployment or paid resources without authorization.
 - No secrets, keys or real survivor data in logs or reports.
-- Flutter (`Frontend/`) stays untouched until Stage 2 is approved.
+- Commit or push only when the owner asks.
 
 ## Layout and environment (Windows)
 

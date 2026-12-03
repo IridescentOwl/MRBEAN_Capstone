@@ -111,5 +111,5 @@ Phones keep their own data and receipts. For a clean phone, uninstall the app (`
 | Phone refuses login with `RECIPIENT_KEY_MISMATCH` | Server's recipient key is not the one built into the app | Use the matching key folder |
 | No receipts on the phone | No probe success yet, or nothing pending | Wait one cycle (about a minute); check the server log for `Ingest batch` |
 | Rescuer endpoints return 403 `FORBIDDEN_ROLE` | Account is SURVIVOR | `set-role.ps1 -Email … -Role RESCUER`, then **Refresh role from server** on the phone |
-| Login returns 409 `DEVICE_LINKED_TO_ANOTHER_ACCOUNT` | That phone belongs to another account | Use the original account, or an admin unlinks it (`DELETE /api/admin/devices/{fingerprint}`) |
+| Rescuer login or grant returns 409 `DEVICE_LINKED_TO_ANOTHER_ACCOUNT` | That phone belongs to another account (survivors can still sign in on it; its records stay with the owner) | Use the owner account, or an admin unlinks it (`DELETE /api/admin/devices/{fingerprint}`) |
 | Tests stall on network | Windows IPv6 address selection | `env.ps1` sets `-Djava.net.preferIPv4Stack=true`; always dot-source it first |

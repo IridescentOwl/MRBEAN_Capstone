@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../viewmodels/app_shell_viewmodel.dart';
+import '../../viewmodels/mesh_viewmodel.dart';
+import '../sos/sos_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -10,6 +12,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final shellViewModel = context.watch<AppShellViewModel>();
     final bool isHindi = shellViewModel.currentLanguage == 'HIN';
+    final mesh = context.watch<MeshViewModel>();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -19,13 +22,13 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(isHindi),
+              _buildHeader(isHindi, mesh),
               const SizedBox(height: 24),
 
-              _buildActiveThreatCard(isHindi),
+              _buildActiveThreatCard(context, isHindi, mesh),
               const SizedBox(height: 24),
 
-              _buildSOSAction(isHindi),
+              _buildSOSAction(context, isHindi, mesh),
               const SizedBox(height: 32),
 
               Text(
@@ -38,7 +41,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              _buildQuickActionsGrid(isHindi),
+              _buildQuickActionsGrid(context, isHindi),
               const SizedBox(height: 32),
 
               Text(
@@ -51,7 +54,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              _buildSystemReadinessHUD(isHindi),
+              _buildSystemReadinessHUD(isHindi, mesh),
 
               const SizedBox(height: 100), // Bottom Nav Clearance
             ],
@@ -62,7 +65,13 @@ class HomeScreen extends StatelessWidget {
   }
 
 
-  Widget _buildHeader(bool isHindi) {
+  Widget _buildHeader(bool isHindi, MeshViewModel mesh) {
+    final device = mesh.device;
+    final fixAge = device?.fixTimeMillis == null
+        ? null
+        : DateTime.now().millisecondsSinceEpoch - device!.fixTimeMillis!;
+    final bool recentFix = device?.latitude != null && fixAge != null && fixAge < 10 * 60000;
+    final badge = recentFix ? AppColors.firstAidGreen : AppColors.earthquakeOrange;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -84,7 +93,9 @@ class HomeScreen extends StatelessWidget {
                 const Icon(Icons.location_on, color: AppColors.textPrimary, size: 18),
                 const SizedBox(width: 4),
                 Text(
-                  isHindi ? 'पटियाला, पंजाब' : 'Patiala, Punjab',
+                  device?.latitude == null
+                      ? (isHindi ? 'स्थान अज्ञात' : 'Location unknown')
+                      : '${device!.latitude!.toStringAsFixed(4)}, ${device.longitude!.toStringAsFixed(4)}',
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
@@ -95,13 +106,13 @@ class HomeScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: AppColors.firstAidGreen.withAlpha(30),
+                    color: badge.withAlpha(30),
                     borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: AppColors.firstAidGreen),
+                    border: Border.all(color: badge),
                   ),
                   child: Text(
-                    isHindi ? 'GPS लॉक' : 'GPS LOCK', 
-                    style: const TextStyle(color: AppColors.firstAidGreen, fontSize: 9, fontWeight: FontWeight.bold)
+                    recentFix ? (isHindi ? 'GPS लॉक' : 'GPS LOCK') : (isHindi ? 'पुराना' : 'NO RECENT FIX'),
+                    style: TextStyle(color: badge, fontSize: 9, fontWeight: FontWeight.bold)
                   ),
                 ),
               ],
@@ -116,13 +127,15 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActiveThreatCard(bool isHindi) {
+  Widget _buildActiveThreatCard(BuildContext context, bool isHindi, MeshViewModel mesh) {
+    final bool nearby = mesh.neighborSosAlert;
+    final color = nearby ? AppColors.primaryRed : AppColors.floodBlue;
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.floodBlue), // Border matches threat type
-        boxShadow: [BoxShadow(color: AppColors.floodBlue.withAlpha(30), blurRadius: 12, offset: const Offset(0, 4))],
+        border: Border.all(color: color), // Border matches threat type
+        boxShadow: [BoxShadow(color: color.withAlpha(30), blurRadius: 12, offset: const Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,8 +143,8 @@ class HomeScreen extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: const BoxDecoration(
-              color: AppColors.floodBlue,
+            decoration: BoxDecoration(
+              color: color,
               borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
             ),
             child: Row(
@@ -139,7 +152,9 @@ class HomeScreen extends StatelessWidget {
                 const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 18),
                 const SizedBox(width: 8),
                 Text(
-                  isHindi ? 'सक्रिय अलर्ट: गंभीर बाढ़' : 'ACTIVE ALERT: SEVERE FLOODING',
+                  nearby
+                      ? (isHindi ? 'आपके पास SOS' : 'ACTIVE ALERT: SOS NEAR YOU')
+                      : (isHindi ? 'कोई सक्रिय अलर्ट नहीं' : 'NO ACTIVE ALERTS'),
                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1),
                 ),
               ],
@@ -151,19 +166,26 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isHindi 
-                    ? 'घग्गर नदी का जल स्तर गंभीर रूप से अधिक है। सेक्टर 4 और आसपास के निचले इलाकों को खाली करने की सलाह दी जाती है।' 
-                    : 'Ghaggar River water levels critically high. Evacuation recommended for Sector 4 and surrounding low-lying areas.',
+                  nearby
+                      ? (isHindi
+                          ? 'आपके पास किसी ने SOS भेजा है। सुरक्षित रहें और बचावकर्मियों को बताएं।'
+                          : 'Someone near you has sent an SOS. Stay safe, tell rescuers, help only if it is safe.')
+                      : (isHindi
+                          ? 'पास के फ़ोन से SOS आने पर यहाँ दिखेगा। आधिकारिक अलर्ट अभी जुड़े नहीं हैं।'
+                          : 'An SOS from a nearby phone will show here. Official alerts are not connected yet.'),
                   style: const TextStyle(fontSize: 14, color: AppColors.textPrimary, height: 1.4),
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     TextButton.icon(
-                      onPressed: () {},
+                      onPressed: nearby
+                          ? mesh.acknowledgeNeighborSos
+                          : () => ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('No safe-zone data is available yet.'))),
                       icon: const Icon(Icons.map, color: AppColors.floodBlue, size: 18),
                       label: Text(
-                        isHindi ? 'सुरक्षित क्षेत्र देखें' : 'View Safe Zones', 
+                        nearby ? 'OK' : (isHindi ? 'सुरक्षित क्षेत्र देखें' : 'View Safe Zones'),
                         style: const TextStyle(color: AppColors.floodBlue, fontWeight: FontWeight.bold)
                       ),
                       style: TextButton.styleFrom(
@@ -181,7 +203,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSOSAction(bool isHindi) {
+  Widget _buildSOSAction(BuildContext context, bool isHindi, MeshViewModel mesh) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -198,7 +220,8 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => const SosScreen())),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primaryRed,
               foregroundColor: Colors.white,
@@ -230,27 +253,42 @@ class HomeScreen extends StatelessWidget {
                 style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
               ),
             ],
-          )
+          ),
+          if (mesh.sosRequestedAt != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              isHindi
+                  ? 'SOS ${TimeOfDay.fromDateTime(mesh.sosRequestedAt!).format(context)} · '
+                      '${mesh.sosStored ? 'इस फ़ोन पर सहेजा गया' : 'सहेजा जा रहा है'} · '
+                      '${mesh.status.directPeers} फ़ोन संपर्क में · ${mesh.status.pendingUpload} अपलोड बाकी'
+                  : 'SOS ${TimeOfDay.fromDateTime(mesh.sosRequestedAt!).format(context)} · '
+                      '${mesh.sosStored ? 'saved on this phone' : 'saving'} · '
+                      '${mesh.status.directPeers} phones in contact · ${mesh.status.pendingUpload} waiting to upload',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primaryRed),
+            ),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildQuickActionsGrid(bool isHindi) {
+  Widget _buildQuickActionsGrid(BuildContext context, bool isHindi) {
+    void guides() => context.read<AppShellViewModel>().selectTab(1);
     return Row(
       children: [
-        Expanded(child: _buildActionCard(isHindi ? 'प्राथमिक चिकित्सा' : 'First Aid', Icons.medical_information, AppColors.firstAidGreen)),
+        Expanded(child: _buildActionCard(isHindi ? 'प्राथमिक चिकित्सा' : 'First Aid', Icons.medical_information, AppColors.firstAidGreen, guides)),
         const SizedBox(width: 12),
-        Expanded(child: _buildActionCard(isHindi ? 'चेकलिस्ट' : 'Checklists', Icons.checklist_rtl, AppColors.earthquakeOrange)),
+        Expanded(child: _buildActionCard(isHindi ? 'चेकलिस्ट' : 'Checklists', Icons.checklist_rtl, AppColors.earthquakeOrange, guides)),
         const SizedBox(width: 12),
-        Expanded(child: _buildActionCard(isHindi ? 'मेश चैट' : 'Mesh Chat', Icons.chat_bubble_outline, AppColors.floodBlue)),
+        Expanded(child: _buildActionCard(isHindi ? 'मेश चैट' : 'Mesh Chat', Icons.chat_bubble_outline, AppColors.floodBlue, () {})),
       ],
     );
   }
 
-  Widget _buildActionCard(String title, IconData icon, Color color) {
+  Widget _buildActionCard(String title, IconData icon, Color color, VoidCallback onTap) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
@@ -271,7 +309,9 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSystemReadinessHUD(bool isHindi) {
+  Widget _buildSystemReadinessHUD(bool isHindi, MeshViewModel mesh) {
+    final status = mesh.status;
+    final battery = mesh.device?.batteryPercent;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -284,22 +324,35 @@ class HomeScreen extends StatelessWidget {
           _buildStatusRow(
             Icons.bluetooth_connected, 
             isHindi ? 'मेश नेटवर्क' : 'Mesh Network', 
-            isHindi ? '3 नोड्स पास में' : '3 Nodes Nearby', 
-            AppColors.firstAidGreen
+            !status.running
+                ? (isHindi ? 'बंद' : 'Off')
+                : (isHindi ? '${status.directPeers} नोड्स पास में' : '${status.directPeers} Nodes Nearby'),
+            status.running ? AppColors.firstAidGreen : AppColors.earthquakeOrange
           ),
           const Divider(height: 24, color: AppColors.border),
           _buildStatusRow(
             Icons.download_done_rounded, 
             isHindi ? 'ऑफ़लाइन डेटा' : 'Offline Data', 
-            isHindi ? 'मैप्स और गाइड तैयार' : 'Maps & Guides Ready', 
+            isHindi ? 'गाइड तैयार' : 'Guides Ready',
             AppColors.firstAidGreen
           ),
           const Divider(height: 24, color: AppColors.border),
           _buildStatusRow(
             Icons.battery_charging_full, 
             isHindi ? 'डिवाइस बैटरी' : 'Device Power', 
-            isHindi ? '82% - लगभग 14 घंटे शेष' : '82% - Est. 14h remaining', 
+            battery == null
+                ? (isHindi ? 'अज्ञात' : 'Unknown')
+                : '$battery%${mesh.device?.charging == true ? ' ⚡' : ''}',
             AppColors.textPrimary
+          ),
+          const Divider(height: 24, color: AppColors.border),
+          _buildStatusRow(
+            Icons.cloud_upload_outlined,
+            isHindi ? 'सर्वर अपलोड' : 'Server Upload',
+            isHindi
+                ? '${status.pendingUpload} बाकी'
+                : '${status.pendingUpload} waiting · ${status.receipts} confirmed',
+            status.pendingUpload == 0 ? AppColors.firstAidGreen : AppColors.earthquakeOrange
           ),
         ],
       ),

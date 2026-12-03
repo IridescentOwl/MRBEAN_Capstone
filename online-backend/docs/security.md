@@ -15,7 +15,7 @@ Written 2026-10-26 from `SecurityConfig`, `JwtService`, `JwtAuthenticationFilter
 | Account passwords | Database leak | BCrypt hashes; the API never returns a password |
 | Survivor data on the server | Survivors or the public reading it | `/api/rescuer/**` needs role RESCUER or ADMIN; role re-read from the database on every request |
 | Rescuer's offline key | Captured on the network, copied to another phone | The grant is sealed to the rescuer phone's hardware-backed origin key; only that phone's Keystore can open it |
-| Linking someone else's records to my account | Claiming a stranger's phone | Posted fingerprints must equal the SHA-256 of the posted keys; a phone already linked to another account is refused (409); only an admin can unlink |
+| Linking someone else's records to my account | Claiming a stranger's phone | Posted fingerprints must equal the SHA-256 of the posted keys; a phone already linked to another account never changes owner (survivors sign in without linking it; rescuers and grants get 409); only an admin can unlink |
 | Privilege escalation | A user makes themselves rescuer/admin | Sign-up always creates SURVIVOR; only `/api/admin/**` (ADMIN) changes roles; an admin cannot change their own role or status |
 
 ## 2. Keys

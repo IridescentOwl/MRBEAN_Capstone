@@ -1,34 +1,69 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:mrbean_disaster_management/core/services/auth_service.dart';
 import '../../core/constants/app_colors.dart';
 import '../../viewmodels/app_shell_viewmodel.dart';
-import '../auth/login_screen.dart'; 
+import '../../core/ui_text.dart';
+import '../../data/models/mrbean_models.dart';
+import '../../mrbean/mrbean_engine.dart';
+import '../../viewmodels/mesh_viewmodel.dart';
+import '../../viewmodels/rescue_viewmodel.dart';
+import '../../viewmodels/session_viewmodel.dart';
+import '../auth/server_dialog.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  Future<void> _handleLogOff(BuildContext context) async {
-    final authService = AuthService();
-    await authService.logout();
-    
-    if (!context.mounted) return;
-    Navigator.of(context, rootNavigator: true).pushReplacement(
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
+  Future<void> _handleLogOff(BuildContext context, {bool removeAccess = false}) async {
+    final session = context.read<SessionViewModel>();
+    final rescue = context.read<RescueViewModel>();
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(removeAccess ? 'Log out and remove offline access?' : 'Log out?'),
+        content: Text(removeAccess
+            ? 'Cached survivor data is deleted from this phone. The mesh and automatic upload keep running.'
+            : 'The mesh and automatic upload keep running.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(dialog, true), child: const Text('Log out')),
+        ],
+      ),
     );
+    if (confirmed != true) return;
+    try {
+      if (removeAccess) await rescue.forget();
+      await session.logout(removeAccess: removeAccess);
+    } on MrbeanException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorText(e))));
+    }
+  }
+
+  Future<void> _checkRole(BuildContext context) async {
+    final session = context.read<SessionViewModel>();
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await session.refreshRole();
+      messenger.showSnackBar(SnackBar(content: Text(session.notice ?? 'Account is up to date.')));
+    } on MrbeanException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorText(e))));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final shellViewModel = context.watch<AppShellViewModel>();
     final bool isHindi = shellViewModel.currentLanguage == 'HIN';
+    final session = context.watch<SessionViewModel>().session;
+    final mesh = context.watch<MeshViewModel>();
+    final user = session?.user;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildMedicalIdCard(isHindi),
+          _buildMedicalIdCard(context, isHindi, user),
           const SizedBox(height: 24),
           Row(
             children: [
@@ -62,7 +97,7 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _buildBluetoothMeshConfig(isHindi),
+          _buildBluetoothMeshConfig(isHindi, mesh),
           const SizedBox(height: 24),
           Row(
             children: [
@@ -79,7 +114,7 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _buildEmergencyContacts(isHindi),
+          _buildEmergencyContacts(context, isHindi, user),
           const SizedBox(height: 24),
           Row(
             children: [
@@ -115,13 +150,59 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                  onPressed: () => _checkRole(context), child: Text(isHindi ? 'भूमिका जाँचें' : 'Check my role')),
+              TextButton(
+                  onPressed: () => showServerDialog(context), child: Text(isHindi ? 'सर्वर पता' : 'Server address')),
+              TextButton(
+                  onPressed: mesh.engine.openBatterySettings,
+                  child: Text(isHindi ? 'बैटरी सेटिंग' : 'Battery settings')),
+              TextButton(
+                  onPressed: () => shellViewModel.toggleLanguage(isHindi ? 'ENG' : 'HIN'),
+                  child: Text(isHindi ? 'English' : 'हिंदी')),
+              if (session?.isRescuer == true)
+                TextButton(
+                    onPressed: () => _handleLogOff(context, removeAccess: true),
+                    child: const Text('Log out and remove offline access')),
+            ],
+          ),
           const SizedBox(height: 100),
         ],
       ),
     );
   }
 
-  Widget _buildMedicalIdCard(bool isHindi) {
+  void _showMedicalId(BuildContext context, UserSummary? user) {
+    const labels = {
+      'bloodGroup': 'Blood group',
+      'conditions': 'Conditions',
+      'medications': 'Medications',
+      'allergies': 'Allergies',
+      'emergencyContactName': 'Emergency contact',
+      'emergencyContactPhone': 'Contact phone',
+      'notes': 'Notes',
+    };
+    final medical = user?.medical ?? const <String, String>{};
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(user?.fullName ?? 'Medical ID'),
+        content: SingleChildScrollView(
+          child: Text(medical.isEmpty
+              ? 'No medical information was saved with this account.'
+              : medical.entries.map((e) => '${labels[e.key] ?? e.key}: ${e.value}').join('\n')),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Close'))],
+      ),
+    );
+  }
+
+  Widget _buildMedicalIdCard(BuildContext context, bool isHindi, UserSummary? user) {
+    final medical = user?.medical ?? const <String, String>{};
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -150,9 +231,9 @@ class ProfileScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.surface, width: 2),
                       ),
-                      child: const Text(
-                        'O+',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                      child: Text(
+                        medical['bloodGroup'] ?? '?',
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
                       ),
                     ),
                   ],
@@ -163,12 +244,12 @@ class ProfileScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isHindi ? 'राहुल शर्मा' : 'Rahul Sharma',
+                        user?.fullName ?? '—',
                         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        isHindi ? 'जन्म तिथि: 14 अगस्त 1992 (33 वर्ष)' : 'DOB: 14 Aug 1992 (33y)',
+                        [user?.phoneNumber, user?.email].nonNulls.join(' · '),
                         style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
                       ),
                     ],
@@ -179,17 +260,19 @@ class ProfileScreen extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Row(
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                _buildMedicalTag(isHindi ? 'पेनिसिलिन एलर्जी' : 'Penicillin Allergy', AppColors.earthquakeOrange),
-                const SizedBox(width: 8),
-                _buildMedicalTag(isHindi ? 'अस्थमा' : 'Asthma', AppColors.floodBlue),
+                if (medical['allergies'] != null)
+                  _buildMedicalTag(medical['allergies']!, AppColors.earthquakeOrange),
+                if (medical['conditions'] != null) _buildMedicalTag(medical['conditions']!, AppColors.floodBlue),
               ],
             ),
           ),
           const SizedBox(height: 16),
           InkWell(
-            onTap: () {},
+            onTap: () => _showMedicalId(context, user),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 14),
@@ -293,7 +376,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBluetoothMeshConfig(bool isHindi) {
+  Widget _buildBluetoothMeshConfig(bool isHindi, MeshViewModel mesh) {
     return Card(
       elevation: 0,
       color: AppColors.surface,
@@ -305,8 +388,8 @@ class ProfileScreen extends StatelessWidget {
             title: Text(isHindi ? 'BLE मेश ब्रॉडकास्ट' : 'BLE Mesh Broadcast', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppColors.textPrimary)),
             subtitle: Text(isHindi ? 'सेल्युलर नेटवर्क विफल होने पर आस-पास के उपकरणों से जुड़ें।' : 'Connect with nearby devices when cellular networks fail.', style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.3)),
             trailing: Switch(
-              value: true, 
-              onChanged: (bool value) {},
+              value: mesh.status.running,
+              onChanged: (bool value) => value ? mesh.startMesh() : mesh.stopMesh(),
               activeColor: AppColors.firstAidGreen,
             ),
           ),
@@ -320,7 +403,12 @@ class ProfileScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(6)),
-                  child: const Text('NODE-8F2B', style: TextStyle(fontFamily: 'monospace', fontSize: 12, fontWeight: FontWeight.bold)),
+                  child: FutureBuilder<String?>(
+                    future: mesh.engine.sourceFingerprint().catchError((_) => null),
+                    builder: (_, id) => Text(
+                        id.data == null ? '—' : 'NODE-${id.data!.substring(0, 4).toUpperCase()}',
+                        style: const TextStyle(fontFamily: 'monospace', fontSize: 12, fontWeight: FontWeight.bold)),
+                  ),
                 ),
               ],
             ),
@@ -332,10 +420,20 @@ class ProfileScreen extends StatelessWidget {
                 Container(
                   height: 8,
                   width: 8,
-                  decoration: const BoxDecoration(color: AppColors.firstAidGreen, shape: BoxShape.circle),
+                  decoration: BoxDecoration(
+                      color: mesh.status.running ? AppColors.firstAidGreen : AppColors.earthquakeOrange,
+                      shape: BoxShape.circle),
                 ),
                 const SizedBox(width: 8),
-                Text(isHindi ? '3 नोड्स पास में खोजे गए' : '3 Nodes Discovered Nearby', style: const TextStyle(fontSize: 12, color: AppColors.firstAidGreen, fontWeight: FontWeight.bold)),
+                Text(!mesh.status.running
+                    ? (isHindi ? 'मेश बंद है' : 'Mesh is off')
+                    : (isHindi
+                        ? '${mesh.status.directPeers} नोड्स पास में खोजे गए'
+                        : '${mesh.status.directPeers} Nodes Discovered Nearby'),
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: mesh.status.running ? AppColors.firstAidGreen : AppColors.earthquakeOrange,
+                        fontWeight: FontWeight.bold)),
               ],
             ),
           )
@@ -344,31 +442,29 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmergencyContacts(bool isHindi) {
+  Widget _buildEmergencyContacts(BuildContext context, bool isHindi, UserSummary? user) {
+    final name = user?.medical['emergencyContactName'];
+    final phone = user?.medical['emergencyContactPhone'];
     return Card(
       elevation: 0,
       color: AppColors.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.border)),
       child: Column(
         children: [
-          ListTile(
-            leading: const CircleAvatar(backgroundColor: AppColors.statusHeaderBg, child: Text('S')),
-            title: Text(isHindi ? 'सुनीता शर्मा' : 'Sunita Sharma', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-            subtitle: Text(isHindi ? 'पत्नी • +91 98765 43210' : 'Wife • +91 98765 43210', style: const TextStyle(fontSize: 12)),
-            trailing: const Icon(Icons.check_circle, color: AppColors.firstAidGreen, size: 20),
-          ),
-          const Divider(height: 1, color: AppColors.border),
-          ListTile(
-            leading: const CircleAvatar(backgroundColor: AppColors.statusHeaderBg, child: Text('A')),
-            title: Text(isHindi ? 'अमित शर्मा' : 'Amit Sharma', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-            subtitle: Text(isHindi ? 'भाई • +91 98765 00000' : 'Brother • +91 98765 00000', style: const TextStyle(fontSize: 12)),
-            trailing: const Icon(Icons.check_circle, color: AppColors.firstAidGreen, size: 20),
-          ),
-          const Divider(height: 1, color: AppColors.border),
+          if (name != null || phone != null) ...[
+            ListTile(
+              leading: CircleAvatar(backgroundColor: AppColors.statusHeaderBg, child: Text((name ?? '?').substring(0, 1))),
+              title: Text(name ?? '—', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              subtitle: Text(phone ?? '—', style: const TextStyle(fontSize: 12)),
+              trailing: const Icon(Icons.check_circle, color: AppColors.firstAidGreen, size: 20),
+            ),
+            const Divider(height: 1, color: AppColors.border),
+          ],
           ListTile(
             title: Text(isHindi ? 'संपर्क जोड़ें' : 'Add Contact', style: const TextStyle(color: AppColors.primaryRed, fontWeight: FontWeight.bold, fontSize: 14)),
             leading: const Icon(Icons.person_add_alt_1, color: AppColors.primaryRed),
-            onTap: () {},
+            onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content: Text('An emergency contact can be added when creating the account. Editing is not available yet.'))),
           )
         ],
       ),
@@ -388,12 +484,12 @@ class ProfileScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(isHindi ? 'ऑफ़लाइन मैप्स और गाइड' : 'Offline Maps & Guides', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                const Text('850 MB', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                Text(isHindi ? 'केवल गाइड' : 'Guides only', style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               ],
             ),
             const SizedBox(height: 8),
             LinearProgressIndicator(
-              value: 1.0,
+              value: 0.5,
               backgroundColor: AppColors.statusHeaderBg,
               color: AppColors.firstAidGreen,
               minHeight: 6,
@@ -402,7 +498,7 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerRight,
-              child: Text(isHindi ? 'पूरी तरह से डाउनलोड किया गया' : 'Fully Downloaded', style: const TextStyle(color: AppColors.firstAidGreen, fontSize: 11, fontWeight: FontWeight.bold)),
+              child: Text(isHindi ? 'ऑफ़लाइन मैप डाउनलोड नहीं' : 'Offline maps not downloaded', style: const TextStyle(color: AppColors.firstAidGreen, fontSize: 11, fontWeight: FontWeight.bold)),
             )
           ],
         ),

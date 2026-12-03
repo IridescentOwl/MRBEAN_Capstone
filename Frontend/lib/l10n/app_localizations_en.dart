@@ -211,13 +211,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginButton => 'SECURE LOGIN';
 
   @override
-  String get noAccount => 'No access code?';
+  String get noAccount => 'New here?';
 
   @override
-  String get signupLink => 'Request Access';
+  String get signupLink => 'Create account';
 
   @override
-  String get createAccount => 'INITIALIZE ACCOUNT';
+  String get createAccount => 'CREATE ACCOUNT';
 
   @override
   String get signupSubtitle => 'Register your household';

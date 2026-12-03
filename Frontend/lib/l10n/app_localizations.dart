@@ -497,19 +497,19 @@ abstract class AppLocalizations {
   /// No description provided for @noAccount.
   ///
   /// In en, this message translates to:
-  /// **'No access code?'**
+  /// **'New here?'**
   String get noAccount;
 
   /// No description provided for @signupLink.
   ///
   /// In en, this message translates to:
-  /// **'Request Access'**
+  /// **'Create account'**
   String get signupLink;
 
   /// No description provided for @createAccount.
   ///
   /// In en, this message translates to:
-  /// **'INITIALIZE ACCOUNT'**
+  /// **'CREATE ACCOUNT'**
   String get createAccount;
 
   /// No description provided for @signupSubtitle.

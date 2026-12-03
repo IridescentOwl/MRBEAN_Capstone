@@ -213,10 +213,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get loginButton => 'सुरक्षित लॉगिन';
 
   @override
-  String get noAccount => 'कोई एक्सेस कोड नहीं?';
+  String get noAccount => 'नए हैं?';
 
   @override
-  String get signupLink => 'एक्सेस का अनुरोध करें';
+  String get signupLink => 'खाता बनाएं';
 
   @override
   String get createAccount => 'खाता बनाएं';

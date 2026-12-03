@@ -16,6 +16,7 @@ import com.mrbean.backend.common.security.SecurityUtils;
 import com.mrbean.backend.config.KeyMaterial;
 import com.mrbean.backend.config.MrbeanProperties;
 import com.mrbean.backend.device.dto.DeviceLinkRequest;
+import com.mrbean.backend.device.entity.Device;
 import com.mrbean.backend.device.service.DeviceService;
 import com.mrbean.backend.security.jwt.JwtService;
 import com.mrbean.backend.security.principal.CustomUserPrincipal;
@@ -133,7 +134,14 @@ public class AuthServiceImpl implements AuthService {
         if (device.getAppVersion() != null) {
             user.setAppVersion(device.getAppVersion());
         }
-        return deviceService.link(user.getId(), device).getSourceFingerprint();
+        // Rescuers and admins still need a phone of their own: their offline grant is bound to it.
+        if (user.getRole() != Role.SURVIVOR) {
+            return deviceService.link(user.getId(), device).getSourceFingerprint();
+        }
+        // Null when another account owns this phone: the survivor is signed in, but the phone is not theirs.
+        return deviceService.linkIfUnclaimed(user.getId(), device)
+                .map(Device::getSourceFingerprint)
+                .orElse(null);
     }
 
     private AuthResponse response(User user, String linkedSource) {

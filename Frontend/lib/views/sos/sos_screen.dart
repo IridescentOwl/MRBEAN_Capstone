@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/ui_text.dart';
+import '../../mrbean/mrbean_engine.dart';
+import '../../viewmodels/mesh_viewmodel.dart';
 import '../home/widgets/sos_slider.dart';
 
 class SosScreen extends StatelessWidget {
@@ -36,7 +40,7 @@ class SosScreen extends StatelessWidget {
               const SizedBox(height: 20),
               
               const Text(
-                'SOS Broadcast Active',
+                'SOS Requested',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w900,
@@ -47,7 +51,7 @@ class SosScreen extends StatelessWidget {
               const SizedBox(height: 12),
               
               const Text(
-                'Your emergency signal and live coordinates have been transmitted to nearby mesh nodes and your registered contacts.',
+                'Your location and battery level are being saved on this phone and passed to nearby phones. The home screen shows what has happened so far.',
                 style: TextStyle(
                   fontSize: 14,
                   color: AppColors.textSecondary,
@@ -88,6 +92,27 @@ class SosScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  void _showSosError(BuildContext context, MrbeanException error) {
+    final mesh = context.read<MeshViewModel>();
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('SOS not sent'),
+        content: Text(errorText(error)),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialog);
+              mesh.startMesh();
+            },
+            child: const Text('Start mesh'),
+          ),
+          TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Close')),
+        ],
+      ),
     );
   }
 
@@ -144,7 +169,7 @@ class SosScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Activating this will securely broadcast your live coordinates to nearby mesh network nodes, registered emergency contacts, and local authorities.',
+              'Your location and battery level are sent to phones near you. They pass it on until a rescuer or an internet connection is reached.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -156,10 +181,11 @@ class SosScreen extends StatelessWidget {
 
             SosSlider(
               onSosTriggered: () async {
-                await Future.delayed(const Duration(seconds: 1));
-                
-                if (context.mounted) {
-                  _showSosSuccessDialog(context);
+                try {
+                  await context.read<MeshViewModel>().sendSos();
+                  if (context.mounted) _showSosSuccessDialog(context);
+                } on MrbeanException catch (e) {
+                  if (context.mounted) _showSosError(context, e);
                 }
               },
             ),

@@ -135,7 +135,7 @@ The role is always `SURVIVOR`; it cannot be chosen here. Response `data`: an `Au
 { "identifier": "ravi@example.com", "password": "...", "device": { ... optional ... } }
 ```
 
-`identifier` containing `@` is treated as an email, otherwise as a phone number (normalised). Optional `device` links or re-confirms this phone (logging in on a second phone links it too). Response `data`: `AuthResponse`. Errors: 401 `INVALID_CREDENTIALS`, 403 `ACCOUNT_BLOCKED`/`ACCOUNT_INACTIVE`, 409 `DEVICE_LINKED_TO_ANOTHER_ACCOUNT`.
+`identifier` containing `@` is treated as an email, otherwise as a phone number (normalised). Optional `device` links or re-confirms this phone (logging in on a second phone links it too). If another account already owns the phone, a survivor can still register and log in: the owner does not change and `linkedSourceFingerprint` is absent. A rescuer or admin gets 409. Response `data`: `AuthResponse`. Errors: 401 `INVALID_CREDENTIALS`, 403 `ACCOUNT_BLOCKED`/`ACCOUNT_INACTIVE`, 409 `DEVICE_LINKED_TO_ANOTHER_ACCOUNT` (rescuer or admin on another account's phone).
 
 ### `GET /api/auth/me` — logged in, 200
 
@@ -231,7 +231,7 @@ An admin cannot change their own role or status (`400 CANNOT_CHANGE_OWN_ACCOUNT`
 }
 ```
 
-`token`/`expiresAt` are absent in `/me`; `linkedSourceFingerprint` only when a device was sent. The phone must check `recipientFingerprint` equals its built-in key before enabling upload (`RECIPIENT_KEY_MISMATCH` on the phone otherwise).
+`token`/`expiresAt` are absent in `/me`; `linkedSourceFingerprint` only when a device was sent and the phone is this account's. The phone must check `recipientFingerprint` equals its built-in key before enabling upload (`RECIPIENT_KEY_MISMATCH` on the phone otherwise).
 
 ### `MedicalInfo` (all optional)
 

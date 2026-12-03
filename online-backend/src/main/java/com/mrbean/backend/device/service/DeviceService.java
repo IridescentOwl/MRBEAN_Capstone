@@ -12,6 +12,7 @@ import java.security.GeneralSecurityException;
 import java.security.PublicKey;
 import java.time.Instant;
 import java.util.HexFormat;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -36,6 +37,18 @@ public class DeviceService {
         if (!Crypto.fingerprint(publicKey(request.getOriginPublicKey(), "originPublicKey")).equals(request.getOriginFingerprint())) {
             throw ApiException.badRequest("ORIGIN_FINGERPRINT_MISMATCH", "originFingerprint does not match originPublicKey.");
         }
+    }
+
+    /**
+     * Links the phone unless a different account already owns it, in which case nothing changes. Used by
+     * register and login, so several accounts can use one phone while its records stay with the first owner.
+     */
+    public Optional<Device> linkIfUnclaimed(String userId, DeviceLinkRequest request) {
+        validate(request);
+        boolean claimed = deviceRepository.findById(request.getSourceFingerprint())
+                .filter(existing -> !existing.getUserId().equals(userId))
+                .isPresent();
+        return claimed ? Optional.empty() : Optional.of(link(userId, request));
     }
 
     /**
