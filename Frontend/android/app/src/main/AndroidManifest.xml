@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="mrbean_disaster_management"
-        android:name="${applicationName}"
+        android:label="MRBEAN"
+        android:name=".MrbeanApplication"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

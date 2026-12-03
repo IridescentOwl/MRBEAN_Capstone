@@ -1,0 +1,13 @@
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException
+	at java.util.Objects.requireNonNull(Objects.java:233)
+	at java.util.TreeMap.getEntry(TreeMap.java:381)
+	at java.util.TreeMap.get(TreeMap.java:291)
+	at org.mrbean.engine.transport.AutomaticWifiContacts.failed(AutomaticWifiContacts.java:22)
+	at org.mrbean.engine.transport.WifiDirectTransport.disconnect(WifiDirectTransport.java:179)
+	at org.mrbean.engine.transport.WifiDirectTransport.close(WifiDirectTransport.java:185)
+	at org.mrbean.engine.NativeEngineService.lambda$onDestroy$37$org-mrbean-engine-NativeEngineService(NativeEngineService.java:252)
+	at org.mrbean.engine.NativeEngineService$$ExternalSyntheticLambda36.run(D8$$SyntheticClass:0)
+	at android.os.Handler.handleCallback(Handler.java:991)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)

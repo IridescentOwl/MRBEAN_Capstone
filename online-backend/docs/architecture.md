@@ -131,7 +131,7 @@ At startup (`ApplicationReadyEvent`), every envelope still `PENDING` or `FAILED`
 
 1. The app calls `POST /api/auth/register` (full name, email, phone, password, optional medical info, optional `device` = `MeshApi.identity()`), or `POST /api/auth/login` with email **or** phone plus password.
 2. The account is always created as `SURVIVOR`. Email is stored lower-case; the phone number is normalised (`+` and digits, 7–15 digits). The password is stored as a BCrypt hash.
-3. If `device` is present, `DeviceService` checks that each posted fingerprint really is the SHA-256 of the posted key, then links the phone's source fingerprint to the account. A phone already linked to another account is refused (`409`).
+3. If `device` is present, `DeviceService` checks that each posted fingerprint really is the SHA-256 of the posted key, then links the phone's source fingerprint to the account. If another account already owns the phone, a survivor is signed in without linking it; rescuers, admins and grant requests are refused (`409`). The owner never changes.
 4. The response contains the login token and an `engine` block: `serverUrl`, `uploadToken`, `recipientPublicKey`, `recipientFingerprint`. The app passes these to the engine (`configureServer`), after checking the recipient fingerprint equals the key built into the engine. From then on upload is automatic.
 
 ### 4.5 Rescuers

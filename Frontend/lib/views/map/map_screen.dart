@@ -1,22 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/ui_text.dart';
+import '../../data/geo.dart';
+import '../../data/rescue_data.dart';
 import '../../viewmodels/app_shell_viewmodel.dart';
+import '../../viewmodels/mesh_viewmodel.dart';
+import '../../viewmodels/rescue_viewmodel.dart';
+import '../rescuer/detail_sheet.dart';
 
-class RescuerMapScreen extends StatelessWidget {
+/// Green under 15 minutes, orange under an hour, grey after that or when the time is unknown.
+Color freshnessColor(int? millis) {
+  final minutes = millis == null ? null : (DateTime.now().millisecondsSinceEpoch - millis) ~/ 60000;
+  if (minutes == null || minutes < 0 || minutes >= 60) return AppColors.textMuted;
+  return minutes < 15 ? AppColors.firstAidGreen : AppColors.earthquakeOrange;
+}
+
+class RescuerMapScreen extends StatefulWidget {
   const RescuerMapScreen({super.key});
+
+  @override
+  State<RescuerMapScreen> createState() => _RescuerMapScreenState();
+}
+
+class _RescuerMapScreenState extends State<RescuerMapScreen> {
+  final _map = MapController();
+  double _zoom = 13;
+  bool _showAccuracy = true;
+
+  LatLng _at(Position p) => LatLng(p.latitude, p.longitude);
 
   @override
   Widget build(BuildContext context) {
     final shellViewModel = context.watch<AppShellViewModel>();
     final bool isHindi = shellViewModel.currentLanguage == 'HIN';
+    final rescue = context.watch<RescueViewModel>();
+    context.select<MeshViewModel, (double?, double?)>((m) => (m.device?.latitude, m.device?.longitude));
+    final me = rescuerPosition(context);
+    final located = rescue.data.survivors.values.where((s) => s.position != null).toList();
+    final nearest = _nearestOpenSos(rescue, me);
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // 1. Map Layer (Replace this container with GoogleMap or FlutterMap)
-          _buildMapPlaceholder(context, isHindi),
+          // 1. Map Layer
+          _buildMap(rescue, me, located),
 
           // 2. Top HUD Overlay
           Positioned(
@@ -27,7 +58,7 @@ class RescuerMapScreen extends StatelessWidget {
               bottom: false,
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: _buildTopHUD(isHindi, context),
+                child: _buildTopHUD(isHindi, rescue, located.length, me != null),
               ),
             ),
           ),
@@ -36,10 +67,11 @@ class RescuerMapScreen extends StatelessWidget {
           Positioned(
             right: 16,
             top: 140,
-            child: _buildMapControls(isHindi),
+            child: _buildMapControls(rescue, me),
           ),
 
           // 4. Bottom Active Target Sheet
+          if (nearest != null)
           Positioned(
             bottom: 0, // Moved to the bottom edge
             left: 16,
@@ -47,7 +79,7 @@ class RescuerMapScreen extends StatelessWidget {
             child: SafeArea( // Ensures it doesn't get hidden under iOS home indicator
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 16.0), // Keeps the floating look
-                child: _buildBottomTargetInfo(isHindi),
+                child: _buildBottomTargetInfo(isHindi, rescue, nearest, me),
               ),
             ),
           ),
@@ -56,26 +88,89 @@ class RescuerMapScreen extends StatelessWidget {
     );
   }
 
-  /// Placeholder for your actual map implementation
-  Widget _buildMapPlaceholder(BuildContext context, bool isHindi) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        image: DecorationImage(
-          image: const AssetImage('lib/core/assets/MapOverlay.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            AppColors.floodBlue.withAlpha(20),
-            BlendMode.srcATop,
+  Widget _buildMap(RescueViewModel rescue, Position? me, List<Survivor> located) {
+    final centre = located.isNotEmpty
+        ? _at(located.first.position!)
+        : (me != null ? _at(me) : const LatLng(20.59, 78.96));
+    return FlutterMap(
+      mapController: _map,
+      options: MapOptions(
+        initialCenter: centre,
+        initialZoom: located.isEmpty && me == null ? 4 : 13,
+        // Without internet there are no tiles; markers still show on this plain background.
+        backgroundColor: AppColors.statusHeaderBg,
+        onPositionChanged: (camera, _) {
+          if ((camera.zoom - _zoom).abs() >= 0.5) setState(() => _zoom = camera.zoom);
+        },
+      ),
+      children: [
+        TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'org.mrbean.app',
+        ),
+        CircleLayer(circles: [
+          if (_showAccuracy)
+            for (final s in located)
+              if (s.position!.accuracyMeters != null)
+                CircleMarker(
+                  point: _at(s.position!),
+                  radius: s.position!.accuracyMeters!,
+                  useRadiusInMeter: true,
+                  color: AppColors.floodBlue.withAlpha(30),
+                ),
+        ]),
+        MarkerLayer(markers: [
+          if (me != null) Marker(point: _at(me), child: const Icon(Icons.my_location, color: AppColors.floodBlue)),
+          for (final group in groupByGrid(located, cellDegreesForZoom(_zoom))) _marker(rescue, group),
+        ]),
+        // Left middle keeps it clear of the target card and the floating buttons.
+        const SimpleAttributionWidget(source: Text('OpenStreetMap contributors'), alignment: Alignment.centerLeft),
+      ],
+    );
+  }
+
+  Marker _marker(RescueViewModel rescue, MapGroup group) {
+    final point = LatLng(group.latitude, group.longitude);
+    final sos = group.members.fold(0, (sum, s) => sum + rescue.data.sosCount(s.fingerprint));
+    final open = group.members.any((s) => rescue.data.hasOpenSos(s.fingerprint));
+    final single = group.members.length == 1 ? group.members.first : null;
+    final newest = group.members
+        .map((s) => s.reportedMillis)
+        .nonNulls
+        .fold<int?>(null, (best, v) => best == null || v > best ? v : best);
+    return Marker(
+      point: point,
+      width: 80,
+      height: 48,
+      child: GestureDetector(
+        onTap: () => single != null ? showDetail(context, single.fingerprint) : _map.move(point, _zoom + 2),
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: open ? AppColors.primaryRed : freshnessColor(newest),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.white, width: 2),
+          ),
+          child: Text(
+            '${group.members.length}👤${sos > 0 ? ' $sos SOS' : ''}',
+            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildTopHUD(bool isHindi, BuildContext context) {
+  /// The closest open SOS, or the newest one when the rescuer's position is unknown.
+  SosEvent? _nearestOpenSos(RescueViewModel rescue, Position? me) {
+    final open = rescue.sosNewestFirst.where((e) => e.triage == Triage.open && e.position != null).toList();
+    if (me != null) {
+      open.sort((a, b) => distanceMeters(me, a.position!).compareTo(distanceMeters(me, b.position!)));
+    }
+    return open.firstOrNull;
+  }
+
+  Widget _buildTopHUD(bool isHindi, RescueViewModel rescue, int located, bool hasFix) {
+    final gps = hasFix ? AppColors.firstAidGreen : AppColors.earthquakeOrange;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -115,7 +210,7 @@ class RescuerMapScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    isHindi ? 'सेक्टर 4 निकासी' : 'Sector 4 Evac',
+                    isHindi ? '$located नक्शे पर' : '$located on map · ${rescue.openSosCount} open SOS',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
@@ -129,19 +224,18 @@ class RescuerMapScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: AppColors.firstAidGreen.withAlpha(30),
+              color: gps.withAlpha(30),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.firstAidGreen),
+              border: Border.all(color: gps),
             ),
             child: Row(
               children: [
-                const Icon(Icons.satellite_alt,
-                    color: AppColors.firstAidGreen, size: 12),
+                Icon(Icons.satellite_alt, color: gps, size: 12),
                 const SizedBox(width: 4),
                 Text(
-                  isHindi ? 'GPS लॉक' : 'GPS LOCK',
-                  style: const TextStyle(
-                      color: AppColors.firstAidGreen,
+                  hasFix ? (isHindi ? 'GPS लॉक' : 'GPS LOCK') : 'NO GPS',
+                  style: TextStyle(
+                      color: gps,
                       fontSize: 9,
                       fontWeight: FontWeight.bold),
                 ),
@@ -153,26 +247,28 @@ class RescuerMapScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMapControls(bool isHindi) {
+  Widget _buildMapControls(RescueViewModel rescue, Position? me) {
     return Column(
       children: [
         _buildFloatingIconButton(
           icon: Icons.my_location,
           color: AppColors.textPrimary,
-          onTap: () {},
+          onTap: () {
+            if (me != null) _map.move(_at(me), 15);
+          },
         ),
         const SizedBox(height: 12),
         _buildFloatingIconButton(
           icon: Icons.layers,
           color: AppColors.textPrimary,
-          onTap: () {},
+          onTap: () => setState(() => _showAccuracy = !_showAccuracy),
         ),
         const SizedBox(height: 12),
         _buildFloatingIconButton(
           icon: Icons.wifi_tethering,
           color: Colors.white,
           backgroundColor: AppColors.firstAidGreen,
-          onTap: () {},
+          onTap: rescue.scan,
         ),
       ],
     );
@@ -208,7 +304,14 @@ class RescuerMapScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomTargetInfo(bool isHindi) {
+  Widget _buildBottomTargetInfo(bool isHindi, RescueViewModel rescue, SosEvent event, Position? me) {
+    final survivor = rescue.data.survivors[event.fingerprint];
+    final distance = distanceText(me, event.position);
+    void details() {
+      _map.move(_at(event.position!), 16);
+      showDetail(context, event.fingerprint, eventId: event.eventId);
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -241,7 +344,9 @@ class RescuerMapScreen extends StatelessWidget {
                     const Icon(Icons.sos, color: Colors.white, size: 18),
                     const SizedBox(width: 8),
                     Text(
-                      isHindi ? 'निकटतम लक्ष्य: 450मी' : 'NEAREST TARGET: 450m',
+                      distance == null
+                          ? (isHindi ? 'नवीनतम SOS' : 'LATEST SOS')
+                          : (isHindi ? 'निकटतम लक्ष्य: $distance' : 'NEAREST TARGET: $distance'),
                       style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -250,9 +355,9 @@ class RescuerMapScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Text(
-                  'ETA: 4 min',
-                  style: TextStyle(
+                Text(
+                  ageText(event.raisedMillis),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
@@ -279,7 +384,7 @@ class RescuerMapScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            isHindi ? 'अज्ञात उत्तरजीवी (3 का समूह)' : 'Unknown Survivor (Group of 3)',
+                            survivor?.displayName ?? (isHindi ? 'अज्ञात उत्तरजीवी' : 'Unknown Survivor'),
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
@@ -288,7 +393,7 @@ class RescuerMapScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            isHindi ? 'स्विफ्ट-वाटर गियर की आवश्यकता है' : 'Requires swift-water gear',
+                            event.batteryPercent == null ? 'Battery unknown' : 'Battery at SOS: ${event.batteryPercent}%',
                             style: const TextStyle(
                               fontSize: 12,
                               color: AppColors.textSecondary,
@@ -303,10 +408,10 @@ class RescuerMapScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
-                    onPressed: () {},
+                    onPressed: details,
                     icon: const Icon(Icons.navigation),
                     label: Text(
-                      isHindi ? 'मार्ग प्रारंभ करें' : 'START ROUTE',
+                      isHindi ? 'विवरण देखें' : 'VIEW DETAILS',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(

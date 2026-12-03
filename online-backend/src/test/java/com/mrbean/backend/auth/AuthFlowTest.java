@@ -86,17 +86,29 @@ class AuthFlowTest extends IntegrationTestBase {
     }
 
     @Test
-    void deviceIsLinkedAndCannotBeClaimedByAnotherAccount() throws Exception {
+    void anotherAccountCanUseALinkedPhoneButDoesNotTakeItOver() throws Exception {
         Phone phone = new Phone();
         registerSurvivor("owner@example.com", "+919444444444", phone);
         assertThat(devices.findById(phone.sourceFingerprint()).orElseThrow().getUserId())
                 .isEqualTo(users.findByEmail("owner@example.com").orElseThrow().getId());
 
-        Map<String, Object> thief = registration("Thief", "thief@example.com", "+919555555555");
-        thief.put("device", phone.identity());
-        MvcResult claimed = postJson("/api/auth/register", thief, null);
-        assertThat(claimed.getResponse().getStatus()).isEqualTo(409);
-        assertThat(body(claimed).get("code").asText()).isEqualTo("DEVICE_LINKED_TO_ANOTHER_ACCOUNT");
+        String ownerId = users.findByEmail("owner@example.com").orElseThrow().getId();
+        Map<String, Object> second = registration("Second", "second@example.com", "+919555555555");
+        second.put("device", phone.identity());
+        MvcResult registered = postJson("/api/auth/register", second, null);
+        assertThat(registered.getResponse().getStatus()).isEqualTo(201);
+        assertThat(body(registered).at("/data/token").asText()).isNotBlank();
+        assertThat(body(registered).at("/data/linkedSourceFingerprint").asText()).isEmpty();
+        MvcResult secondLogin = postJson("/api/auth/login", Map.of("identifier", "second@example.com", "password", "correct-horse-battery", "device", phone.identity()), null);
+        assertThat(secondLogin.getResponse().getStatus()).isEqualTo(200);
+        assertThat(devices.findById(phone.sourceFingerprint()).orElseThrow().getUserId()).isEqualTo(ownerId);
+        users.findByEmail("second@example.com").ifPresent(user -> {
+            user.setRole(com.mrbean.backend.auth.entity.Role.RESCUER);
+            users.save(user);
+        });
+        MvcResult rescuer = postJson("/api/auth/login", Map.of("identifier", "second@example.com", "password", "correct-horse-battery", "device", phone.identity()), null);
+        assertThat(rescuer.getResponse().getStatus()).isEqualTo(409);
+        assertThat(body(rescuer).get("code").asText()).isEqualTo("DEVICE_LINKED_TO_ANOTHER_ACCOUNT");
 
         // Same owner logging in again from the same phone is fine.
         MvcResult again = postJson("/api/auth/login", Map.of("identifier", "owner@example.com", "password", "correct-horse-battery", "device", phone.identity()), null);

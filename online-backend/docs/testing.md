@@ -24,7 +24,7 @@ Run one class: `.\mvnw.cmd test -Dtest=DuplicateUploadTest`.
 | `registerNeedsPhoneEmailPasswordAndAlwaysCreatesSurvivor` | Required fields; email/phone normalised; role always SURVIVOR |
 | `duplicateEmailOrPhoneIsRefused` | 409 on duplicate email or phone |
 | `loginByEmailOrPhoneAndWrongPasswordIsRejected` | Login by either identifier; wrong password 401 |
-| `deviceIsLinkedAndCannotBeClaimedByAnotherAccount` | A phone links once; another account gets 409 |
+| `anotherAccountCanUseALinkedPhoneButDoesNotTakeItOver` | A phone links once; a second survivor can sign in on it without becoming its owner; a rescuer cannot |
 | `forgedDeviceFingerprintIsRejectedAndNoAccountIsLeftBehind` | Fingerprint must match the key; no half-created account |
 | `rolesComeFromTheDatabaseAndTakeEffectImmediately` | Promotion/demotion applies on the same token |
 | `blockedAccountCannotLogInAndItsTokenStopsWorking` | Block = no login, old token rejected |

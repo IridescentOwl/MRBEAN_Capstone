@@ -17,7 +17,9 @@ public final class AutomaticWifiContacts {
         for(Map.Entry<String,Candidate> entry:peers.entrySet()) {Candidate c=entry.getValue(); if(c.id.equals(excludedId)||now<c.seen||now-c.seen>180000||now<c.retry||local.compareTo(c.id)>=0) continue; Long last=served.get(c.id); long rank=last==null?Long.MIN_VALUE:last; if(best==null||rank<oldest) {best=entry.getKey(); oldest=rank;}}
         return best;
     }
-    public String expected(String address) {Candidate c=peers.get(address); return c==null?null:c.id;}
-    public void attempted(String address,long now) {Candidate c=peers.get(address); if(c!=null) {c.retry=now+30000; served.put(c.id,now); if(served.size()>64) served.clear();}}
-    public void failed(String address,long now) {Candidate c=peers.get(address); if(c!=null) {c.failures=Math.min(3,c.failures+1); c.retry=now+Math.min(180000,30000L*(1<<c.failures));}}
+    public String expected(String address) {Candidate c=candidate(address); return c==null?null:c.id;}
+    public void attempted(String address,long now) {Candidate c=candidate(address); if(c!=null) {c.retry=now+30000; served.put(c.id,now); if(served.size()>64) served.clear();}}
+    public void failed(String address,long now) {Candidate c=candidate(address); if(c!=null) {c.failures=Math.min(3,c.failures+1); c.retry=now+Math.min(180000,30000L*(1<<c.failures));}}
+    /** No address (nothing selected at disconnect or stop) matches nothing; TreeMap rejects a null key. */
+    private Candidate candidate(String address) {return address==null?null:peers.get(address);}
 }

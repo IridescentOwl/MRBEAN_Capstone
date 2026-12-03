@@ -15,12 +15,6 @@ class AppShellViewModel extends ChangeNotifier {
   String _currentLanguage = 'ENG';
   String get currentLanguage => _currentLanguage;
 
-  bool _isMeshActive = true;
-  bool get isMeshActive => _isMeshActive;
-
-  int _connectedPeersCount = 4;
-  int get connectedPeersCount => _connectedPeersCount;
-
   void selectTab(int index) {
     _selectedTabIndex = index;
     notifyListeners();
@@ -29,11 +23,6 @@ class AppShellViewModel extends ChangeNotifier {
   void toggleLanguage(String languageCode) {
     _currentLanguage = languageCode;
     _storageService.setLanguage(languageCode);
-    notifyListeners();
-  }
-
-  void openVoiceAssistant() {
-    // Triggers voice command modal sheet
     notifyListeners();
   }
 }
