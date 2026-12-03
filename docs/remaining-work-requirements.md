@@ -8,6 +8,9 @@ Priorities: **P0** = blocks the end-to-end demo; **P1** = needed for a complete 
 
 Each requirement has an ID so it can be assigned and ticked off.
 
+The detailed, screen-by-screen specification for the Flutter app (bridge contract, data models, SOS alerts, map,
+error messages, acceptance scenarios) is in [frontend-integration-requirements.md](frontend-integration-requirements.md).
+
 ---
 
 ## 1. What the audit found
